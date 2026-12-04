@@ -48,6 +48,18 @@ workflows:
   - dot_plot
   - group_heatmap
   - interactive_violin_plot
+  - pseudotime_gene_heatmap
+  - pseudotime_curve_plot
+  - trajectory_dim_plot
+  - trajectory_method_grid
+  - composition_test_dotplot
+  - cell_communication_network
+  - cell_communication_heatmap
+  - signaling_role_plot
+  - metacell_dim_plot
+  - metacell_qc_plot
+  - module_trait_heatmap
+  - module_network_plot
 - id: differential-enrichment
   name: Differential effects and pathway enrichment
   skill: skills/omicscanvas-enrichment/SKILL.md

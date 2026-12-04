@@ -1,0 +1,7 @@
+{
+  "input_mode": "samples",
+  "statistic": "group_mean_z",
+  "group_column": "cell_type",
+  "cell_text": "r",
+  "legend_title": "Eigengene Z"
+}

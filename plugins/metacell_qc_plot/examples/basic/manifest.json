@@ -1,0 +1,15 @@
+{
+  "id": "basic",
+  "label": "Metacell QC per sample",
+  "plugin_id": "metacell_qc_plot",
+  "plot_type": "basic",
+  "mode": "box",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/metacells.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/metacell_qc_plot/plot.R --input plugins/metacell_qc_plot/examples/basic/input/metacells.csv --params plugins/metacell_qc_plot/examples/basic/params.json --output /tmp/metacell_qc_plot_basic_out"
+  }
+}

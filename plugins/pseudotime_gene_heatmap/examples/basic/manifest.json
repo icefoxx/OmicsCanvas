@@ -1,0 +1,15 @@
+{
+  "id": "basic",
+  "label": "Basic: one lineage with cell-type bar",
+  "plugin_id": "pseudotime_gene_heatmap",
+  "plot_type": "pseudotime_gene_heatmap",
+  "mode": "wide_one_lineage",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells_wide.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/pseudotime_gene_heatmap/plot.R --input plugins/pseudotime_gene_heatmap/examples/basic/input/cells_wide.csv --params plugins/pseudotime_gene_heatmap/examples/basic/params.json --output /tmp/pseudotime_gene_heatmap_basic_out"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "input_mode": "cells",
+  "row_column": "cell_type",
+  "column_column": "condition",
+  "sample_column": "sample",
+  "stat_method": "sample_logit_t",
+  "p_adjust": "BH",
+  "stars_show": true,
+  "title": "Sample-level test (3 replicates per condition)"
+}

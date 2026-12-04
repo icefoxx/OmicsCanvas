@@ -1,0 +1,16 @@
+{
+  "id": "velocity_grid",
+  "label": "Velocity arrows on a grid",
+  "plugin_id": "trajectory_dim_plot",
+  "plot_type": "velocity_grid",
+  "mode": "velocity",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells.csv",
+    "velocity": "input/velocity.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/trajectory_dim_plot/plot.R --input plugins/trajectory_dim_plot/examples/velocity_grid/input/cells.csv --velocity plugins/trajectory_dim_plot/examples/velocity_grid/input/velocity.csv --params plugins/trajectory_dim_plot/examples/velocity_grid/params.json --output /tmp/trajectory_dim_plot_velocity_grid"
+  }
+}

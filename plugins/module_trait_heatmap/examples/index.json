@@ -1,0 +1,73 @@
+{
+  "plugin_id": "module_trait_heatmap",
+  "examples": [
+    {
+      "id": "basic",
+      "label": "Module-trait correlations",
+      "plugin_id": "module_trait_heatmap",
+      "plot_type": "basic",
+      "mode": "correlation",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/metacell_eigengenes.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/module_trait_heatmap/plot.R --input plugins/module_trait_heatmap/examples/basic/input/metacell_eigengenes.csv --params plugins/module_trait_heatmap/examples/basic/params.json --output /tmp/module_trait_heatmap_basic_out"
+      },
+      "blurb": "Pearson correlation of each module eigengene with condition, cell-type indicators and metacell size; stars give BH-adjusted p.",
+      "howto": "statistic=correlation \u00b7 cell_text=r_stars \u00b7 cluster_rows=true"
+    },
+    {
+      "id": "r_and_p_values",
+      "label": "r and p in each cell",
+      "plugin_id": "module_trait_heatmap",
+      "plot_type": "r_and_p_values",
+      "mode": "correlation",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/metacell_eigengenes.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/module_trait_heatmap/plot.R --input plugins/module_trait_heatmap/examples/r_and_p_values/input/metacell_eigengenes.csv --params plugins/module_trait_heatmap/examples/r_and_p_values/params.json --output /tmp/module_trait_heatmap_r_and_p_values_out"
+      },
+      "blurb": "Spearman r with the adjusted p below it, fixed module order and clustered traits.",
+      "howto": "cell_text=r_p \u00b7 correlation_method=spearman \u00b7 cluster_columns=true"
+    },
+    {
+      "id": "group_mean_z",
+      "label": "Mean eigengene by cell type",
+      "plugin_id": "module_trait_heatmap",
+      "plot_type": "group_mean_z",
+      "mode": "group_mean_z",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/metacell_eigengenes.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/module_trait_heatmap/plot.R --input plugins/module_trait_heatmap/examples/group_mean_z/input/metacell_eigengenes.csv --params plugins/module_trait_heatmap/examples/group_mean_z/params.json --output /tmp/module_trait_heatmap_group_mean_z_out"
+      },
+      "blurb": "Mean eigengene per cell type, Z-scored across cell types (no test).",
+      "howto": "statistic=group_mean_z \u00b7 group_column=cell_type"
+    },
+    {
+      "id": "precomputed_long",
+      "label": "Precomputed correlations",
+      "plugin_id": "module_trait_heatmap",
+      "plot_type": "precomputed_long",
+      "mode": "long",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/module_trait_correlations.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/module_trait_heatmap/plot.R --input plugins/module_trait_heatmap/examples/precomputed_long/input/module_trait_correlations.csv --params plugins/module_trait_heatmap/examples/precomputed_long/params.json --output /tmp/module_trait_heatmap_precomputed_long_out"
+      },
+      "blurb": "A long module x trait table with r, p and adjusted p; text only where adjusted p < 0.05.",
+      "howto": "input_mode=long \u00b7 nonsig_text_hide=true"
+    }
+  ]
+}

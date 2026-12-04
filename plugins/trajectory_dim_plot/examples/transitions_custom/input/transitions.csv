@@ -1,0 +1,7 @@
+from,to,weight
+HSPC,GMP,0.91
+GMP,cMoP,0.48
+GMP,Promyelocyte,0.44
+cMoP,Monocyte,0.83
+Promyelocyte,Neutrophil,0.86
+cMoP,GMP,0.06

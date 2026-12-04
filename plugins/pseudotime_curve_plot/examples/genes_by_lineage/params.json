@@ -1,0 +1,12 @@
+{
+  "id_column": "cell",
+  "pseudotime_columns": ["Lineage1", "Lineage2"],
+  "facet_by": "lineage",
+  "features_include": ["Ly6c2", "Egr1", "Cd74", "C1qa", "Treml4"],
+  "point_show": false,
+  "line_palette": "Set1",
+  "line_width": 1,
+  "title": "Gene order of events on each lineage",
+  "width": 9,
+  "height": 4
+}

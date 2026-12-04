@@ -1,6 +1,6 @@
 # Classification report
 
-Counts: demo=99, export=2, legacy_alias=21, parameter=25, preset=2, rendering=1, variant=145
+Counts: demo=111, export=2, legacy_alias=21, parameter=25, preset=2, rendering=1, variant=185
 
 | plugin | example | class | maps_to | notes |
 |---|---|---|---|---|
@@ -70,6 +70,16 @@ Counts: demo=99, export=2, legacy_alias=21, parameter=25, preset=2, rendering=1,
 | `binary_evaluation_plot` | `supplied_curve` | variant | supplied_curve/recommended | Supplied evaluation curves |
 | `bland_altman_plot` | `basic` | demo | basic/recommended | Paired measurement agreement |
 | `bland_altman_plot` | `percent` | variant | percent/recommended | Relative measurement agreement |
+| `cell_communication_heatmap` | `basic` | demo | basic/recommended | Interaction counts by condition |
+| `cell_communication_heatmap` | `strength_single` | variant | strength_single/recommended | Interaction strength with values |
+| `cell_communication_heatmap` | `differential` | variant | differential/recommended | Differential interaction strength |
+| `cell_communication_heatmap` | `lr_bubble` | variant | lr_bubble/recommended | Ligand-receptor bubbles by pathway |
+| `cell_communication_heatmap` | `lr_bubble_comparison` | variant | lr_bubble_comparison/recommended | Macrophage signals in two conditions |
+| `cell_communication_network` | `basic` | demo | basic/recommended | Number of interactions by condition |
+| `cell_communication_network` | `strength_single` | variant | strength_single/recommended | Strongest links in one condition |
+| `cell_communication_network` | `differential` | variant | differential/recommended | Differential number of interactions |
+| `cell_communication_network` | `pathway_panels` | variant | pathway_panels/recommended | Pathway networks by condition |
+| `cell_communication_network` | `chord` | variant | chord/recommended | Chord diagram of CXCL and CCL |
 | `circular_bar_plot` | `basic` | demo | basic/recommended | Basic |
 | `circular_bar_plot` | `single` | variant | single/recommended | Single series |
 | `circular_distribution_plot` | `basic` | demo | basic/recommended | Scores across reference groups |
@@ -100,6 +110,10 @@ Counts: demo=99, export=2, legacy_alias=21, parameter=25, preset=2, rendering=1,
 | `combo_bar_line_plot` | `CAB_demo` | variant | cab_demo/recommended | CAB_demo |
 | `combo_bar_line_plot` | `labeled` | parameter | labels | labeled |
 | `combo_bar_line_plot` | `long` | variant | long/recommended | long |
+| `composition_test_dotplot` | `basic` | demo | basic/recommended | Per-cell Fisher test |
+| `composition_test_dotplot` | `stars_percent` | variant | stars_percent/recommended | Stars and percentages, clustered rows |
+| `composition_test_dotplot` | `sample_replicates` | variant | sample_replicates/recommended | Sample-level test with replicates |
+| `composition_test_dotplot` | `count_matrix` | variant | count_matrix/recommended | Count matrix, Ro/e |
 | `den_plot` | `basic` | demo | basic/recommended | basic |
 | `den_plot` | `colored_labels` | parameter | labels | colored_labels |
 | `den_plot` | `subset` | variant | subset/recommended | subset |
@@ -241,6 +255,22 @@ Counts: demo=99, export=2, legacy_alias=21, parameter=25, preset=2, rendering=1,
 | `manhattan_qq_plot` | `basic` | demo | basic/recommended | Association overview |
 | `manhattan_qq_plot` | `manhattan` | variant | manhattan/recommended | Genomic association signals |
 | `manhattan_qq_plot` | `qq` | variant | qq/recommended | Expected and observed probabilities |
+| `metacell_dim_plot` | `basic` | demo | basic/recommended | Metacells on the cell embedding |
+| `metacell_dim_plot` | `purity_links` | variant | purity_links/recommended | Purity with cell-to-metacell lines |
+| `metacell_dim_plot` | `precomputed_centroids` | variant | precomputed_centroids/recommended | Precomputed metacell table |
+| `metacell_dim_plot` | `custom_style` | variant | custom_style/recommended | Monocyte lineage, styled |
+| `metacell_qc_plot` | `basic` | demo | basic/recommended | Metacell QC per sample |
+| `metacell_qc_plot` | `by_cell_type_violin` | variant | by_cell_type_violin/recommended | By cell type and condition |
+| `metacell_qc_plot` | `histogram_thresholds` | variant | histogram_thresholds/recommended | Histograms with thresholds |
+| `metacell_qc_plot` | `from_cells` | variant | from_cells/recommended | Metrics computed from cells |
+| `module_network_plot` | `basic` | demo | basic/recommended | Hub genes of all modules |
+| `module_network_plot` | `separate_modules` | variant | separate_modules/recommended | One panel per module |
+| `module_network_plot` | `connectivity_kk` | variant | connectivity_kk/recommended | Connectivity hubs with cross-module edges |
+| `module_network_plot` | `edges_only` | variant | edges_only/recommended | Edge table only |
+| `module_trait_heatmap` | `basic` | demo | basic/recommended | Module-trait correlations |
+| `module_trait_heatmap` | `r_and_p_values` | variant | r_and_p_values/recommended | r and p in each cell |
+| `module_trait_heatmap` | `group_mean_z` | variant | group_mean_z/recommended | Mean eigengene by cell type |
+| `module_trait_heatmap` | `precomputed_long` | variant | precomputed_long/recommended | Precomputed correlations |
 | `nomogram_plot` | `basic` | demo | basic/recommended | Supplied predictor point scales |
 | `nomogram_plot` | `compact` | variant | compact/recommended | Supplied total-point outcome mapping |
 | `oncoprint_plot` | `basic` | demo | basic/recommended | Multi-hit alteration matrix |
@@ -250,6 +280,14 @@ Counts: demo=99, export=2, legacy_alias=21, parameter=25, preset=2, rendering=1,
 | `pie_dot_matrix` | `correlation` | variant | correlation/recommended | correlation |
 | `protein_variant_plot` | `basic` | demo | basic/recommended | Protein variants and domains |
 | `protein_variant_plot` | `variants_only` | variant | variants_only/recommended | Variant count profile |
+| `pseudotime_curve_plot` | `basic` | demo | basic/recommended | Basic: genes on two lineages |
+| `pseudotime_curve_plot` | `genes_by_lineage` | variant | genes_by_lineage/recommended | Order of genes on each lineage |
+| `pseudotime_curve_plot` | `module_trends` | variant | module_trends/recommended | Module trends |
+| `pseudotime_curve_plot` | `fitted_curves` | variant | fitted_curves/recommended | Pre-fitted curves with bands |
+| `pseudotime_gene_heatmap` | `basic` | demo | basic/recommended | Basic: one lineage with cell-type bar |
+| `pseudotime_gene_heatmap` | `branches` | variant | branches/recommended | Two branches with marks and module terms |
+| `pseudotime_gene_heatmap` | `fitted_curves` | variant | fitted_curves/recommended | Pre-fitted curves, 0-1 scaling |
+| `pseudotime_gene_heatmap` | `long_input` | variant | long_input/recommended | Long-format cells, loess fit |
 | `quadrant_correlation_scatter` | `params` | demo | params/recommended | params |
 | `radviz_plot` | `basic` | demo | basic/recommended | Feature-weight wheel |
 | `radviz_plot` | `minmax` | variant | minmax/recommended | Feature-scaled wheel |
@@ -266,6 +304,11 @@ Counts: demo=99, export=2, legacy_alias=21, parameter=25, preset=2, rendering=1,
 | `sca_volcano_plot` | `regions` | variant | regions/recommended | regions |
 | `sequence_alignment_plot` | `basic` | demo | basic/recommended | Aligned nucleotide sequences |
 | `sequence_alignment_plot` | `protein` | variant | protein/recommended | Aligned protein sequences |
+| `signaling_role_plot` | `basic` | demo | basic/recommended | Outgoing signaling patterns by condition |
+| `signaling_role_plot` | `incoming_single` | variant | incoming_single/recommended | Incoming signaling patterns |
+| `signaling_role_plot` | `role_scatter` | variant | role_scatter/recommended | Dominant senders and receivers |
+| `signaling_role_plot` | `scatter_comparison` | variant | scatter_comparison/recommended | Role shifts between conditions |
+| `signaling_role_plot` | `role_table` | variant | role_table/recommended | Overall roles from a role table |
 | `spatial_region_plot` | `basic` | demo | basic/recommended | Measured tissue regions |
 | `spatial_region_plot` | `tissue` | variant | tissue/recommended | Regions over a synthetic tissue background |
 | `spatial_region_plot` | `spots` | variant | spots/recommended | Measured spatial spots |
@@ -292,6 +335,15 @@ Counts: demo=99, export=2, legacy_alias=21, parameter=25, preset=2, rendering=1,
 | `swimmer_plot` | `staggered` | variant | staggered/recommended | Staggered observation windows |
 | `ternary_plot` | `basic` | demo | basic/recommended | Basic |
 | `threshold_matrix_heatmap` | `params` | demo | params/recommended | params |
+| `trajectory_dim_plot` | `basic` | demo | basic/recommended | Pseudotime with lineage curves |
+| `trajectory_dim_plot` | `group_graph` | variant | group_graph/recommended | Group connectivity graph |
+| `trajectory_dim_plot` | `velocity_grid` | variant | velocity_grid/recommended | Velocity arrows on a grid |
+| `trajectory_dim_plot` | `loess_lineages` | variant | loess_lineages/recommended | Lineages fitted through pseudotime |
+| `trajectory_dim_plot` | `principal_graph` | variant | principal_graph/recommended | Principal graph on pseudotime |
+| `trajectory_dim_plot` | `transitions_custom` | variant | transitions_custom/recommended | Directed transitions and cell arrows |
+| `trajectory_method_grid` | `basic` | demo | basic/recommended | Four methods, two roots |
+| `trajectory_method_grid` | `shared_scale` | variant | shared_scale/recommended | Shared pseudotime scale |
+| `trajectory_method_grid` | `method_scale_custom` | variant | method_scale_custom/recommended | Scaled per method, custom layout |
 | `treemap_plot` | `basic` | demo | basic/recommended | Basic |
 | `violin_plot` | `anno` | variant | anno/recommended | anno |
 | `violin_plot` | `basic` | demo | basic/recommended | basic |

@@ -1,0 +1,15 @@
+{
+  "id": "basic",
+  "label": "Module-trait correlations",
+  "plugin_id": "module_trait_heatmap",
+  "plot_type": "basic",
+  "mode": "correlation",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/metacell_eigengenes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/module_trait_heatmap/plot.R --input plugins/module_trait_heatmap/examples/basic/input/metacell_eigengenes.csv --params plugins/module_trait_heatmap/examples/basic/params.json --output /tmp/module_trait_heatmap_basic_out"
+  }
+}

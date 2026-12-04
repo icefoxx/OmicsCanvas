@@ -1,0 +1,23 @@
+id: signaling_role_plot
+name: Signaling Role Plot
+version: 1.0.0
+description: Outgoing and incoming signaling strength of cell groups per pathway as a role heatmap, or as a sender-receiver scatter with changes between conditions.
+language: R
+entrypoint: plot.R
+category: Heatmap
+subcategory: Matrix
+status: beta
+inputs:
+- id: input
+  type: table
+  formats: [csv, tsv, txt]
+  required: true
+  description: Long communication table (source, target, ligand, receptor, pathway_name, prob, pval, optional condition) or a role table (group, pathway, outgoing, incoming, optional condition).
+- id: group_sizes
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+  description: Optional cells per group (columns group, n_cells, optional condition); used by the min_cells filter (interaction input only).
+outputs: [result.svg, result.pdf, result.png, figure.json, run.log, data_used.csv]
+runtime:
+  command: Rscript plugins/signaling_role_plot/plot.R --input input.csv --params params.json --output output_dir [--group_sizes group_sizes.csv]

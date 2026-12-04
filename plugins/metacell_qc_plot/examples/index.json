@@ -1,0 +1,73 @@
+{
+  "plugin_id": "metacell_qc_plot",
+  "examples": [
+    {
+      "id": "basic",
+      "label": "Metacell QC per sample",
+      "plugin_id": "metacell_qc_plot",
+      "plot_type": "basic",
+      "mode": "box",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/metacells.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/metacell_qc_plot/plot.R --input plugins/metacell_qc_plot/examples/basic/input/metacells.csv --params plugins/metacell_qc_plot/examples/basic/params.json --output /tmp/metacell_qc_plot_basic_out"
+      },
+      "blurb": "Size, purity, compactness and separation per sample; the dashed line marks purity 0.8 and red numbers give the share of metacells below it.",
+      "howto": "plot_type=box \u00b7 purity_threshold=0.8"
+    },
+    {
+      "id": "by_cell_type_violin",
+      "label": "By cell type and condition",
+      "plugin_id": "metacell_qc_plot",
+      "plot_type": "by_cell_type_violin",
+      "mode": "violin",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/metacells.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/metacell_qc_plot/plot.R --input plugins/metacell_qc_plot/examples/by_cell_type_violin/input/metacells.csv --params plugins/metacell_qc_plot/examples/by_cell_type_violin/params.json --output /tmp/metacell_qc_plot_by_cell_type_violin_out"
+      },
+      "blurb": "Violins by majority cell type, split by condition, with purity and compactness thresholds.",
+      "howto": "group_column=cell_type \u00b7 split_column=condition \u00b7 plot_type=violin"
+    },
+    {
+      "id": "histogram_thresholds",
+      "label": "Histograms with thresholds",
+      "plugin_id": "metacell_qc_plot",
+      "plot_type": "histogram_thresholds",
+      "mode": "histogram",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/metacells.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/metacell_qc_plot/plot.R --input plugins/metacell_qc_plot/examples/histogram_thresholds/input/metacells.csv --params plugins/metacell_qc_plot/examples/histogram_thresholds/params.json --output /tmp/metacell_qc_plot_histogram_thresholds_out"
+      },
+      "blurb": "Stacked histograms of metacell size and purity coloured by sample, with minimum size and purity marked.",
+      "howto": "plot_type=histogram \u00b7 color_by=group \u00b7 metrics_show=[size, purity]"
+    },
+    {
+      "id": "from_cells",
+      "label": "Metrics computed from cells",
+      "plugin_id": "metacell_qc_plot",
+      "plot_type": "from_cells",
+      "mode": "cells",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/cells.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/metacell_qc_plot/plot.R --input plugins/metacell_qc_plot/examples/from_cells/input/cells.csv --params plugins/metacell_qc_plot/examples/from_cells/params.json --output /tmp/metacell_qc_plot_from_cells_out"
+      },
+      "blurb": "One row per cell: the plugin computes size, purity, compactness and separation (within each sample) before plotting.",
+      "howto": "input_mode=cells \u00b7 annotation_column=cell_type \u00b7 feature_columns"
+    }
+  ]
+}

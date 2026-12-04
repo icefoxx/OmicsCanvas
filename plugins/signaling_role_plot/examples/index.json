@@ -1,0 +1,94 @@
+{
+  "plugin_id": "signaling_role_plot",
+  "examples": [
+    {
+      "id": "basic",
+      "label": "Outgoing signaling patterns by condition",
+      "plugin_id": "signaling_role_plot",
+      "plot_type": "heatmap",
+      "mode": "heatmap",
+      "params": "basic/params.json",
+      "inputs": {
+        "input": "basic/input/interactions.csv",
+        "group_sizes": "basic/input/group_sizes.csv"
+      },
+      "expected": "basic/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/signaling_role_plot/plot.R --input plugins/signaling_role_plot/examples/basic/input/interactions.csv --group_sizes plugins/signaling_role_plot/examples/basic/input/group_sizes.csv --params plugins/signaling_role_plot/examples/basic/params.json --output /tmp/signaling_role_plot_basic"
+      },
+      "blurb": "Pathways x groups, row-scaled per condition; top bars = total outgoing strength per group, right bars = per pathway.",
+      "howto": "plot_type=heatmap; pattern=outgoing; two conditions"
+    },
+    {
+      "id": "incoming_single",
+      "label": "Incoming signaling patterns",
+      "plugin_id": "signaling_role_plot",
+      "plot_type": "heatmap",
+      "mode": "heatmap",
+      "params": "incoming_single/params.json",
+      "inputs": {
+        "input": "incoming_single/input/interactions.csv",
+        "group_sizes": "incoming_single/input/group_sizes.csv"
+      },
+      "expected": "incoming_single/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/signaling_role_plot/plot.R --input plugins/signaling_role_plot/examples/incoming_single/input/interactions.csv --group_sizes plugins/signaling_role_plot/examples/incoming_single/input/group_sizes.csv --params plugins/signaling_role_plot/examples/incoming_single/params.json --output /tmp/signaling_role_plot_incoming_single"
+      },
+      "blurb": "Receiving role of each group per pathway in one condition.",
+      "howto": "pattern=incoming"
+    },
+    {
+      "id": "role_scatter",
+      "label": "Dominant senders and receivers",
+      "plugin_id": "signaling_role_plot",
+      "plot_type": "scatter",
+      "mode": "scatter",
+      "params": "role_scatter/params.json",
+      "inputs": {
+        "input": "role_scatter/input/interactions.csv",
+        "group_sizes": "role_scatter/input/group_sizes.csv"
+      },
+      "expected": "role_scatter/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/signaling_role_plot/plot.R --input plugins/signaling_role_plot/examples/role_scatter/input/interactions.csv --group_sizes plugins/signaling_role_plot/examples/role_scatter/input/group_sizes.csv --params plugins/signaling_role_plot/examples/role_scatter/params.json --output /tmp/signaling_role_plot_role_scatter"
+      },
+      "blurb": "Total outgoing vs incoming strength per group; point size = number of interactions.",
+      "howto": "plot_type=scatter"
+    },
+    {
+      "id": "scatter_comparison",
+      "label": "Role shifts between conditions",
+      "plugin_id": "signaling_role_plot",
+      "plot_type": "scatter",
+      "mode": "scatter",
+      "params": "scatter_comparison/params.json",
+      "inputs": {
+        "input": "scatter_comparison/input/interactions.csv",
+        "group_sizes": "scatter_comparison/input/group_sizes.csv"
+      },
+      "expected": "scatter_comparison/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/signaling_role_plot/plot.R --input plugins/signaling_role_plot/examples/scatter_comparison/input/interactions.csv --group_sizes plugins/signaling_role_plot/examples/scatter_comparison/input/group_sizes.csv --params plugins/signaling_role_plot/examples/scatter_comparison/params.json --output /tmp/signaling_role_plot_scatter_comparison"
+      },
+      "blurb": "Arrows from Control to Mutant position of each group.",
+      "howto": "plot_type=scatter; comparison_layout=arrows; condition_order=[Control, Mutant]"
+    },
+    {
+      "id": "role_table",
+      "label": "Overall roles from a role table",
+      "plugin_id": "signaling_role_plot",
+      "plot_type": "heatmap",
+      "mode": "heatmap",
+      "params": "role_table/params.json",
+      "inputs": {
+        "input": "role_table/input/signaling_roles.csv"
+      },
+      "expected": "role_table/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/signaling_role_plot/plot.R --input plugins/signaling_role_plot/examples/role_table/input/signaling_roles.csv --params plugins/signaling_role_plot/examples/role_table/params.json --output /tmp/signaling_role_plot_role_table"
+      },
+      "blurb": "Pre-computed role table (group, pathway, outgoing, incoming, condition) drawn as overall (sum) roles, top 12 pathways.",
+      "howto": "input_mode auto-detects roles; pattern=overall; top_n=12"
+    }
+  ]
+}

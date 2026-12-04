@@ -1,0 +1,95 @@
+{
+  "plugin_id": "cell_communication_network",
+  "examples": [
+    {
+      "id": "basic",
+      "label": "Number of interactions by condition",
+      "plugin_id": "cell_communication_network",
+      "plot_type": "circle",
+      "mode": "circle",
+      "params": "basic/params.json",
+      "inputs": {
+        "input": "basic/input/interactions.csv",
+        "group_sizes": "basic/input/group_sizes.csv"
+      },
+      "expected": "basic/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/cell_communication_network/plot.R --input plugins/cell_communication_network/examples/basic/input/interactions.csv --group_sizes plugins/cell_communication_network/examples/basic/input/group_sizes.csv --params plugins/cell_communication_network/examples/basic/params.json --output /tmp/cell_communication_network_basic"
+      },
+      "blurb": "Control and Mutant side by side on one edge-width scale: edges = number of significant ligand-receptor pairs from sender to receiver, node area = cells per group.",
+      "howto": "plot_type=circle; measure=count; condition column detected; group_sizes for node size"
+    },
+    {
+      "id": "strength_single",
+      "label": "Strongest links in one condition",
+      "plugin_id": "cell_communication_network",
+      "plot_type": "circle",
+      "mode": "circle",
+      "params": "strength_single/params.json",
+      "inputs": {
+        "input": "strength_single/input/interactions.csv",
+        "group_sizes": "strength_single/input/group_sizes.csv"
+      },
+      "expected": "strength_single/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/cell_communication_network/plot.R --input plugins/cell_communication_network/examples/strength_single/input/interactions.csv --group_sizes plugins/cell_communication_network/examples/strength_single/input/group_sizes.csv --params plugins/cell_communication_network/examples/strength_single/params.json --output /tmp/cell_communication_network_strength_single"
+      },
+      "blurb": "Interaction strength in one condition, keeping the strongest 60% of links.",
+      "howto": "measure=strength; edge_top_fraction=0.6"
+    },
+    {
+      "id": "differential",
+      "label": "Differential number of interactions",
+      "plugin_id": "cell_communication_network",
+      "plot_type": "differential",
+      "mode": "differential",
+      "params": "differential/params.json",
+      "inputs": {
+        "input": "differential/input/interactions.csv",
+        "group_sizes": "differential/input/group_sizes.csv"
+      },
+      "expected": "differential/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/cell_communication_network/plot.R --input plugins/cell_communication_network/examples/differential/input/interactions.csv --group_sizes plugins/cell_communication_network/examples/differential/input/group_sizes.csv --params plugins/cell_communication_network/examples/differential/params.json --output /tmp/cell_communication_network_differential"
+      },
+      "blurb": "Mutant minus Control: red edges gained, blue edges lost; width = absolute change.",
+      "howto": "plot_type=differential; condition_order=[Control, Mutant]"
+    },
+    {
+      "id": "pathway_panels",
+      "label": "Pathway networks by condition",
+      "plugin_id": "cell_communication_network",
+      "plot_type": "circle",
+      "mode": "circle",
+      "params": "pathway_panels/params.json",
+      "inputs": {
+        "input": "pathway_panels/input/interactions.csv",
+        "group_sizes": "pathway_panels/input/group_sizes.csv"
+      },
+      "expected": "pathway_panels/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/cell_communication_network/plot.R --input plugins/cell_communication_network/examples/pathway_panels/input/interactions.csv --group_sizes plugins/cell_communication_network/examples/pathway_panels/input/group_sizes.csv --params plugins/cell_communication_network/examples/pathway_panels/params.json --output /tmp/cell_communication_network_pathway_panels"
+      },
+      "blurb": "One row per pathway (CCL, VEGF, SPP1), one column per condition, shared scale.",
+      "howto": "split_pathways=true; pathways_include=[CCL, VEGF, SPP1]; measure=strength"
+    },
+    {
+      "id": "chord",
+      "label": "Chord diagram of CXCL and CCL",
+      "plugin_id": "cell_communication_network",
+      "plot_type": "chord",
+      "mode": "chord",
+      "params": "chord/params.json",
+      "inputs": {
+        "input": "chord/input/interactions.csv",
+        "group_sizes": "chord/input/group_sizes.csv"
+      },
+      "expected": "chord/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/cell_communication_network/plot.R --input plugins/cell_communication_network/examples/chord/input/interactions.csv --group_sizes plugins/cell_communication_network/examples/chord/input/group_sizes.csv --params plugins/cell_communication_network/examples/chord/params.json --output /tmp/cell_communication_network_chord"
+      },
+      "blurb": "Chord layout of the summed CXCL and CCL strength; sector width = total signal sent and received.",
+      "howto": "plot_type=chord; pathways_include=[CXCL, CCL]"
+    }
+  ]
+}

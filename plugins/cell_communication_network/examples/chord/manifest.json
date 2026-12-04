@@ -1,0 +1,18 @@
+{
+  "id": "chord",
+  "label": "Chord diagram of CXCL and CCL",
+  "plugin_id": "cell_communication_network",
+  "plot_type": "chord",
+  "mode": "chord",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/cell_communication_network/plot.R --input plugins/cell_communication_network/examples/chord/input/interactions.csv --group_sizes plugins/cell_communication_network/examples/chord/input/group_sizes.csv --params plugins/cell_communication_network/examples/chord/params.json --output /tmp/cell_communication_network_chord"
+  },
+  "blurb": "Chord layout of the summed CXCL and CCL strength; sector width = total signal sent and received.",
+  "howto": "plot_type=chord; pathways_include=[CXCL, CCL]"
+}

@@ -1,0 +1,22 @@
+id: module_network_plot
+name: Module Hub Network
+version: 1.0.0
+description: Hub genes of co-expression modules linked by their strongest co-expression edges, sized by module membership and coloured by module.
+language: R
+entrypoint: plot.R
+category: Network
+subcategory: General
+status: beta
+inputs:
+- id: input
+  type: table
+  formats: [csv, tsv, txt]
+  required: true
+- id: nodes
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+  flag: --nodes
+outputs: [result.svg, result.pdf, result.png, figure.json, run.log, data_used.csv, nodes_used.csv]
+runtime:
+  command: Rscript plugins/module_network_plot/plot.R --input edges.csv --nodes nodes.csv --params params.json --output output_dir

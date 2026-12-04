@@ -1,0 +1,19 @@
+{
+  "input_mode": "fitted",
+  "feature_column": "gene",
+  "lineage_column": "lineage",
+  "pseudotime_column": "pseudotime",
+  "fit_column": "fit",
+  "se_column": "se",
+  "lineages_flip": ["Lineage1"],
+  "top_n": 40,
+  "module_method": "hclust",
+  "n_modules": 6,
+  "scale_method": "minmax",
+  "heatmap_colors": ["#FFFFE5", "#FE9929", "#662506"],
+  "label_show": true,
+  "selected_labels": ["Ccr2", "Ly6c2", "Egr1", "Cd74", "C1qa", "Lyve1", "Timd4", "Nr4a1", "Treml4", "Cx3cr1"],
+  "title": "Pre-fitted curves, scaled 0-1 per gene",
+  "width": 10,
+  "height": 7
+}

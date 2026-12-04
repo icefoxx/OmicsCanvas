@@ -1,0 +1,23 @@
+id: cell_communication_heatmap
+name: Cell Communication Heatmap
+version: 1.0.0
+description: Sender by receiver heatmap of predicted interaction count or strength with marginal sums, its difference between conditions, or a ligand-receptor bubble matrix.
+language: R
+entrypoint: plot.R
+category: Heatmap
+subcategory: Matrix
+status: beta
+inputs:
+- id: input
+  type: table
+  formats: [csv, tsv, txt]
+  required: true
+  description: Long communication table (source, target, ligand, receptor, pathway_name, prob, pval, optional condition) or an aggregated sender-receiver table.
+- id: group_sizes
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+  description: Optional cells per group (columns group, n_cells, optional condition); used by the min_cells filter.
+outputs: [result.svg, result.pdf, result.png, figure.json, run.log, data_used.csv]
+runtime:
+  command: Rscript plugins/cell_communication_heatmap/plot.R --input input.csv --params params.json --output output_dir [--group_sizes group_sizes.csv]

@@ -1,0 +1,74 @@
+{
+  "plugin_id": "pseudotime_gene_heatmap",
+  "examples": [
+    {
+      "id": "basic",
+      "label": "Basic: one lineage with cell-type bar",
+      "plugin_id": "pseudotime_gene_heatmap",
+      "plot_type": "pseudotime_gene_heatmap",
+      "mode": "wide_one_lineage",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/cells_wide.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/pseudotime_gene_heatmap/plot.R --input plugins/pseudotime_gene_heatmap/examples/basic/input/cells_wide.csv --params plugins/pseudotime_gene_heatmap/examples/basic/params.json --output /tmp/pseudotime_gene_heatmap_basic_out"
+      },
+      "blurb": "Genes fitted along the macrophage lineage, split into six modules that peak in order, with the dominant cell type of each pseudotime bin above.",
+      "howto": "input_mode=wide · pseudotime_columns=[Lineage1] · annotation_columns=[cell_type]"
+    },
+    {
+      "id": "branches",
+      "label": "Two branches with marks and module terms",
+      "plugin_id": "pseudotime_gene_heatmap",
+      "plot_type": "pseudotime_gene_heatmap",
+      "mode": "two_lineages",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/cells_wide.csv",
+        "gene_sets": "input/gene_sets.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/pseudotime_gene_heatmap/plot.R --input plugins/pseudotime_gene_heatmap/examples/branches/input/cells_wide.csv --gene_sets plugins/pseudotime_gene_heatmap/examples/branches/input/gene_sets.csv --params plugins/pseudotime_gene_heatmap/examples/branches/params.json --output /tmp/pseudotime_gene_heatmap_branches_out"
+      },
+      "blurb": "Macrophage lineage flipped so both branches start in the middle; TF and surface tick columns, top genes called out and enriched gene-set terms per module.",
+      "howto": "pseudotime_columns=[Lineage1, Lineage2] · lineages_flip=[Lineage1] · feature_marks · --gene_sets"
+    },
+    {
+      "id": "fitted_curves",
+      "label": "Pre-fitted curves, 0-1 scaling",
+      "plugin_id": "pseudotime_gene_heatmap",
+      "plot_type": "pseudotime_gene_heatmap",
+      "mode": "fitted",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/fitted_curves.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/pseudotime_gene_heatmap/plot.R --input plugins/pseudotime_gene_heatmap/examples/fitted_curves/input/fitted_curves.csv --params plugins/pseudotime_gene_heatmap/examples/fitted_curves/params.json --output /tmp/pseudotime_gene_heatmap_fitted_curves_out"
+      },
+      "blurb": "Curves fitted elsewhere (gene, lineage, pseudotime, fit) drawn without refitting; modules by hierarchical clustering and genes chosen to label.",
+      "howto": "input_mode=fitted · scale_method=minmax · module_method=hclust · selected_labels"
+    },
+    {
+      "id": "long_input",
+      "label": "Long-format cells, loess fit",
+      "plugin_id": "pseudotime_gene_heatmap",
+      "plot_type": "pseudotime_gene_heatmap",
+      "mode": "long",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/cells_long.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/pseudotime_gene_heatmap/plot.R --input plugins/pseudotime_gene_heatmap/examples/long_input/input/cells_long.csv --params plugins/pseudotime_gene_heatmap/examples/long_input/params.json --output /tmp/pseudotime_gene_heatmap_long_input_out"
+      },
+      "blurb": "One row per cell, lineage and gene; loess smoothing on 60 bins, every gene name printed, legends below.",
+      "howto": "input_mode=long · fit_method=loess · row_names_show=true · legend_position=bottom"
+    }
+  ]
+}

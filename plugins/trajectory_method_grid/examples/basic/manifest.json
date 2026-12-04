@@ -1,0 +1,18 @@
+{
+  "id": "basic",
+  "label": "Four methods, two roots",
+  "plugin_id": "trajectory_method_grid",
+  "plot_type": "basic",
+  "mode": "panel_scale",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/pseudotime_long.csv",
+    "curves": "input/curves.csv",
+    "graph": "input/graph.csv",
+    "group_edges": "input/group_edges.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/trajectory_method_grid/plot.R --input plugins/trajectory_method_grid/examples/basic/input/pseudotime_long.csv --curves plugins/trajectory_method_grid/examples/basic/input/curves.csv --graph plugins/trajectory_method_grid/examples/basic/input/graph.csv --group_edges plugins/trajectory_method_grid/examples/basic/input/group_edges.csv --params plugins/trajectory_method_grid/examples/basic/params.json --output /tmp/trajectory_method_grid_basic"
+  }
+}

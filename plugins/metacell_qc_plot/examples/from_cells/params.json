@@ -1,0 +1,11 @@
+{
+  "input_mode": "cells",
+  "metacell_column": "metacell",
+  "annotation_column": "cell_type",
+  "group_column": "sample",
+  "feature_columns": [
+    "UMAP_1",
+    "UMAP_2"
+  ],
+  "separation_threshold": 0.8
+}

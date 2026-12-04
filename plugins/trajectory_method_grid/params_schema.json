@@ -1,0 +1,376 @@
+{
+  "data_mapping": {
+    "method_column": {
+      "type": "column",
+      "label": "Method column",
+      "default": "method",
+      "help": "One grid row per method."
+    },
+    "root_column": {
+      "type": "column",
+      "label": "Root column",
+      "default": "root",
+      "help": "One pseudotime column per root (the chosen start group)."
+    },
+    "id_column": {
+      "type": "column",
+      "label": "Cell id column",
+      "default": "cell",
+      "help": "Cells are matched across methods and roots by this id."
+    },
+    "x_column": {
+      "type": "column",
+      "label": "Embedding X column",
+      "default": "UMAP_1",
+      "help": "Same embedding for every method and root."
+    },
+    "y_column": {
+      "type": "column",
+      "label": "Embedding Y column",
+      "default": "UMAP_2"
+    },
+    "value_column": {
+      "type": "column",
+      "label": "Pseudotime column",
+      "default": "pseudotime",
+      "help": "NA = cell without pseudotime (drawn in na_color, counted in the subtitle)."
+    },
+    "group_column": {
+      "type": "column",
+      "label": "Group column",
+      "default": "cell_type",
+      "help": "Needed for outlines, names, medians, the start check and group_edges."
+    },
+    "methods_include": {
+      "type": "string_array",
+      "label": "Methods to show",
+      "default": [],
+      "help": "Empty = all methods in the table."
+    },
+    "method_order": {
+      "type": "string_array",
+      "label": "Method order",
+      "default": [],
+      "help": "Row order; unlisted methods follow in table order."
+    },
+    "root_order": {
+      "type": "string_array",
+      "label": "Root order",
+      "default": [],
+      "help": "Column order; unlisted roots follow in table order."
+    },
+    "group_order": {
+      "type": "string_array",
+      "label": "Group order",
+      "default": [],
+      "help": "Colour and median order; unlisted groups follow alphabetically."
+    }
+  },
+  "marks": {
+    "point_size": {
+      "type": "number",
+      "label": "Point size",
+      "default": 0.6,
+      "min": 0.05,
+      "max": 5,
+      "step": 0.05
+    },
+    "point_alpha": {
+      "type": "number",
+      "label": "Point opacity",
+      "default": 0.85,
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    },
+    "curve_line_width": {
+      "type": "number",
+      "label": "Path line width",
+      "default": 0.9,
+      "help": "Curves and graph edges (curves/graph tables).",
+      "min": 0.2,
+      "max": 4,
+      "step": 0.1
+    },
+    "curve_color": {
+      "type": "color",
+      "label": "Path colour",
+      "default": "#000000",
+      "help": "Only with a curves or graph table."
+    },
+    "line_bg": {
+      "type": "color",
+      "label": "Path halo colour",
+      "default": "#FFFFFF",
+      "help": "Only with a curves or graph table."
+    },
+    "line_bg_stroke": {
+      "type": "number",
+      "label": "Path halo extra width",
+      "default": 0.9,
+      "help": "Only with a curves or graph table; 0 = no halo.",
+      "min": 0,
+      "max": 4,
+      "step": 0.1
+    },
+    "lineage_arrow": {
+      "type": "boolean",
+      "label": "Arrows on curves",
+      "default": true,
+      "help": "In pseudotime panels only (reference column has none). Only with a curves table."
+    },
+    "lineage_arrow_length_mm": {
+      "type": "number",
+      "label": "Arrow length (mm)",
+      "default": 2.5,
+      "help": "Only with a curves table and lineage_arrow.",
+      "min": 0.5,
+      "max": 8,
+      "step": 0.5
+    }
+  },
+  "colors": {
+    "palette": {
+      "type": "select",
+      "label": "Group palette",
+      "default": "Paired",
+      "help": "Reference points, outlines and names.",
+      "options": [
+        "Paired",
+        "Spectral",
+        "Set1",
+        "Set2",
+        "Dark2",
+        "Set3",
+        "npg",
+        "jco",
+        "d3-category20"
+      ]
+    },
+    "group_colors": {
+      "type": "object",
+      "label": "Colour per group",
+      "default": {},
+      "help": "{\"group\": \"#hex\"}; overrides the palette."
+    },
+    "pseudotime_palette": {
+      "type": "select",
+      "label": "Pseudotime palette",
+      "default": "Spectral",
+      "help": "Low (near the root) to high; Spectral runs blue to red.",
+      "options": [
+        "Spectral",
+        "viridis",
+        "magma",
+        "plasma",
+        "cividis",
+        "RdYlBu",
+        "YlOrRd",
+        "YlGnBu"
+      ]
+    },
+    "na_color": {
+      "type": "color",
+      "label": "Colour of cells without pseudotime",
+      "default": "#D9D9D9",
+      "help": "Only when some cells have NA pseudotime."
+    }
+  },
+  "statistics": {
+    "pseudotime_scale": {
+      "type": "select",
+      "label": "Pseudotime scaling",
+      "default": "panel",
+      "help": "panel = 0-1 within each panel (orders comparable, ranges not); method = 0-1 within each method (roots of a method comparable); none = raw values on one shared colour scale.",
+      "options": [
+        "panel",
+        "method",
+        "none"
+      ]
+    },
+    "drop_failed_root": {
+      "type": "boolean",
+      "label": "Hide panels that do not start at the root",
+      "default": true,
+      "help": "Replace a panel by a note when the root group does not have the lowest median pseudotime. Needs group_column and roots named as groups."
+    },
+    "outline_level": {
+      "type": "number",
+      "label": "Outline cell fraction",
+      "default": 0.85,
+      "help": "Only with outline_show.",
+      "min": 0.3,
+      "max": 0.99,
+      "step": 0.01
+    },
+    "group_graph_threshold": {
+      "type": "number",
+      "label": "Group-graph edge threshold",
+      "default": 0.01,
+      "help": "Only with a group_edges table (reference column): edges with weight at or below this are dropped. Very weak edges are thin and may hide under stronger ones.",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    }
+  },
+  "annotation": {
+    "reference_column_show": {
+      "type": "boolean",
+      "label": "Reference column",
+      "default": true,
+      "help": "First column: cells coloured by group with each method's path. Off = pseudotime panels only."
+    },
+    "outline_show": {
+      "type": "boolean",
+      "label": "Group outlines",
+      "default": true,
+      "help": "Density contour per group on every panel."
+    },
+    "outline_line_width": {
+      "type": "number",
+      "label": "Outline width",
+      "default": 0.6,
+      "help": "Only with outline_show.",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1
+    },
+    "outline_darken": {
+      "type": "number",
+      "label": "Outline and name darkening",
+      "default": 0.65,
+      "help": "Group colour x this factor.",
+      "min": 0.2,
+      "max": 1,
+      "step": 0.05
+    },
+    "group_graph_edge_color": {
+      "type": "color",
+      "label": "Group-graph edge colour",
+      "default": "#333333",
+      "help": "Reference column only; only with a group_edges table."
+    },
+    "group_graph_label_min": {
+      "type": "number",
+      "label": "Smallest printed weight",
+      "default": 0.1,
+      "help": "Reference column only; only with a group_edges table.",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "group_graph_label_size": {
+      "type": "number",
+      "label": "Edge weight text size",
+      "default": 2.6,
+      "help": "Only with a group_edges table.",
+      "min": 1,
+      "max": 6,
+      "step": 0.1
+    }
+  },
+  "labels": {
+    "label_show": {
+      "type": "boolean",
+      "label": "Group names",
+      "default": true,
+      "help": "Names at the group medians on every panel."
+    },
+    "label_size": {
+      "type": "number",
+      "label": "Group name size",
+      "default": 3,
+      "help": "Only with label_show.",
+      "min": 1,
+      "max": 8,
+      "step": 0.1
+    },
+    "median_subtitle_show": {
+      "type": "boolean",
+      "label": "Median pseudotime per group",
+      "default": true,
+      "help": "Subtitle of each pseudotime panel. Needs group_column."
+    },
+    "subtitle_wrap": {
+      "type": "integer",
+      "label": "Subtitle wrap width (characters)",
+      "default": 46,
+      "help": "Only with median_subtitle_show.",
+      "min": 30,
+      "max": 120,
+      "step": 1
+    },
+    "caption_show": {
+      "type": "boolean",
+      "label": "Caption",
+      "default": true,
+      "help": "Explains the outlines and that the root is chosen."
+    },
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "default": ""
+    },
+    "title_size": {
+      "type": "number",
+      "label": "Title size",
+      "default": 14,
+      "min": 6,
+      "max": 30
+    },
+    "xlab": {
+      "type": "string",
+      "label": "X axis title",
+      "default": "",
+      "help": "Empty = x column name."
+    },
+    "ylab": {
+      "type": "string",
+      "label": "Y axis title",
+      "default": "",
+      "help": "Empty = y column name."
+    }
+  },
+  "theme": {
+    "font_family": {
+      "type": "string",
+      "label": "Font family",
+      "default": "sans"
+    },
+    "base_size": {
+      "type": "number",
+      "label": "Base font size",
+      "default": 11,
+      "help": "Panel titles; subtitles and axes are 2-3 pt smaller.",
+      "min": 6,
+      "max": 20
+    }
+  },
+  "export": {
+    "width": {
+      "type": "number",
+      "label": "Width (in)",
+      "default": 0,
+      "help": "0 = automatic: 4 x number of columns (roots + reference column).",
+      "min": 0,
+      "max": 60,
+      "step": 0.5
+    },
+    "height": {
+      "type": "number",
+      "label": "Height (in)",
+      "default": 0,
+      "help": "0 = automatic: 4.5 x number of methods + 0.8.",
+      "min": 0,
+      "max": 60,
+      "step": 0.5
+    },
+    "dpi": {
+      "type": "number",
+      "label": "PNG dpi",
+      "default": 300,
+      "min": 72,
+      "max": 1200
+    }
+  }
+}

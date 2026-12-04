@@ -1,0 +1,60 @@
+term,gene
+Monocyte recruitment,Ccr2
+Monocyte recruitment,Ly6c2
+Monocyte recruitment,Sell
+Monocyte recruitment,Plac8
+Monocyte recruitment,Chil3
+Monocyte recruitment,Cxcl2
+Monocyte recruitment,Il1b
+Monocyte recruitment,S100a4
+Monocyte recruitment,Itgam
+Monocyte recruitment,Ccl2
+Immediate early response,Fos
+Immediate early response,Egr1
+Immediate early response,Ier3
+Immediate early response,Klf4
+Immediate early response,Nfkbia
+Immediate early response,Jun
+Immediate early response,Junb
+Immediate early response,Atf3
+Immediate early response,Dusp1
+MHC class II antigen presentation,Cd74
+MHC class II antigen presentation,H2-Aa
+MHC class II antigen presentation,H2-Ab1
+MHC class II antigen presentation,H2-Eb1
+MHC class II antigen presentation,H2-DMa
+MHC class II antigen presentation,Ctss
+Complement cascade,C1qa
+Complement cascade,C1qb
+Complement cascade,C1qc
+Complement cascade,C3
+Complement cascade,C4b
+Complement cascade,Cfh
+Tissue-resident macrophage identity,Lyve1
+Tissue-resident macrophage identity,Folr2
+Tissue-resident macrophage identity,Timd4
+Tissue-resident macrophage identity,Mrc1
+Tissue-resident macrophage identity,Cd163
+Tissue-resident macrophage identity,Maf
+Tissue-resident macrophage identity,Selenop
+Tissue-resident macrophage identity,F13a1
+Lipid handling,Apoe
+Lipid handling,Cd36
+Lipid handling,Pparg
+Lipid handling,Lpl
+Lipid handling,Lipa
+Lipid handling,Trem2
+Lipid handling,Spp1
+Patrolling monocyte programme,Nr4a1
+Patrolling monocyte programme,Itgal
+Patrolling monocyte programme,Ace
+Patrolling monocyte programme,Treml4
+Patrolling monocyte programme,Spn
+Patrolling monocyte programme,Ear2
+Patrolling monocyte programme,Cebpb
+Patrolling monocyte programme,Adgre4
+Macrophage survival signalling,Csf1r
+Macrophage survival signalling,Mafb
+Macrophage survival signalling,Cx3cr1
+Macrophage survival signalling,Tgfbr1
+Macrophage survival signalling,Lgals3

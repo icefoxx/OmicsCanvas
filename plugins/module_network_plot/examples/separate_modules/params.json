@@ -1,0 +1,14 @@
+{
+  "source_column": "gene1",
+  "target_column": "gene2",
+  "weight_column": "weight",
+  "node_id_column": "gene",
+  "group_column": "module",
+  "kme_column": "kME",
+  "module_layout": "separate",
+  "top_n": 8,
+  "edge_color_by": "module",
+  "label_top_n": 5,
+  "width": 9,
+  "height": 6.5
+}

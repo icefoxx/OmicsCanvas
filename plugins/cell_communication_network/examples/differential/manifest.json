@@ -1,0 +1,18 @@
+{
+  "id": "differential",
+  "label": "Differential number of interactions",
+  "plugin_id": "cell_communication_network",
+  "plot_type": "differential",
+  "mode": "differential",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/cell_communication_network/plot.R --input plugins/cell_communication_network/examples/differential/input/interactions.csv --group_sizes plugins/cell_communication_network/examples/differential/input/group_sizes.csv --params plugins/cell_communication_network/examples/differential/params.json --output /tmp/cell_communication_network_differential"
+  },
+  "blurb": "Mutant minus Control: red edges gained, blue edges lost; width = absolute change.",
+  "howto": "plot_type=differential; condition_order=[Control, Mutant]"
+}

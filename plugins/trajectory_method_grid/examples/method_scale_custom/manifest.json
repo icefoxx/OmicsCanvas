@@ -1,0 +1,16 @@
+{
+  "id": "method_scale_custom",
+  "label": "Scaled per method, custom layout",
+  "plugin_id": "trajectory_method_grid",
+  "plot_type": "method_scale_custom",
+  "mode": "custom",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/pseudotime_long.csv",
+    "group_edges": "input/group_edges.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/trajectory_method_grid/plot.R --input plugins/trajectory_method_grid/examples/method_scale_custom/input/pseudotime_long.csv --group_edges plugins/trajectory_method_grid/examples/method_scale_custom/input/group_edges.csv --params plugins/trajectory_method_grid/examples/method_scale_custom/params.json --output /tmp/trajectory_method_grid_method_scale_custom"
+  }
+}

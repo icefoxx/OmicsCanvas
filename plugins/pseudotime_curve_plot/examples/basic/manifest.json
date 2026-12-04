@@ -1,0 +1,15 @@
+{
+  "id": "basic",
+  "label": "Basic: genes on two lineages",
+  "plugin_id": "pseudotime_curve_plot",
+  "plot_type": "pseudotime_curve_plot",
+  "mode": "facet_gene",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells_wide.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/pseudotime_curve_plot/plot.R --input plugins/pseudotime_curve_plot/examples/basic/input/cells_wide.csv --params plugins/pseudotime_curve_plot/examples/basic/params.json --output /tmp/pseudotime_curve_plot_basic_out"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "from_cells",
+  "label": "Metrics computed from cells",
+  "plugin_id": "metacell_qc_plot",
+  "plot_type": "from_cells",
+  "mode": "cells",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/metacell_qc_plot/plot.R --input plugins/metacell_qc_plot/examples/from_cells/input/cells.csv --params plugins/metacell_qc_plot/examples/from_cells/params.json --output /tmp/metacell_qc_plot_from_cells_out"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "histogram_thresholds",
+  "label": "Histograms with thresholds",
+  "plugin_id": "metacell_qc_plot",
+  "plot_type": "histogram_thresholds",
+  "mode": "histogram",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/metacells.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/metacell_qc_plot/plot.R --input plugins/metacell_qc_plot/examples/histogram_thresholds/input/metacells.csv --params plugins/metacell_qc_plot/examples/histogram_thresholds/params.json --output /tmp/metacell_qc_plot_histogram_thresholds_out"
+  }
+}

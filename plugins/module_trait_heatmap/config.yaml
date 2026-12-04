@@ -1,0 +1,17 @@
+id: module_trait_heatmap
+name: Module-Trait Heatmap
+version: 1.0.0
+description: Correlation of co-expression module eigengenes with sample or metacell traits, with r and p (or stars) in each cell.
+language: R
+entrypoint: plot.R
+category: Heatmap
+subcategory: Matrix
+status: beta
+inputs:
+- id: input
+  type: table
+  formats: [csv, tsv, txt]
+  required: true
+outputs: [result.svg, result.pdf, result.png, figure.json, run.log, data_used.csv]
+runtime:
+  command: Rscript plugins/module_trait_heatmap/plot.R --input eigengenes.csv --params params.json --output output_dir

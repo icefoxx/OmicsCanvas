@@ -1,0 +1,16 @@
+{
+  "input_mode": "fitted",
+  "feature_column": "gene",
+  "lineage_column": "lineage",
+  "pseudotime_column": "pseudotime",
+  "fit_column": "fit",
+  "se_column": "se",
+  "features_include": ["Ccr2", "Egr1", "C1qa", "Treml4", "Cx3cr1", "Csf1r"],
+  "facet_ncol": 3,
+  "facet_scales": "free_y",
+  "confidence_level": 0.99,
+  "band_alpha": 0.3,
+  "title": "Pre-fitted curves with 99% bands",
+  "width": 9,
+  "height": 5
+}

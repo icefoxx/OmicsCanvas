@@ -1,0 +1,95 @@
+{
+  "plugin_id": "cell_communication_heatmap",
+  "examples": [
+    {
+      "id": "basic",
+      "label": "Interaction counts by condition",
+      "plugin_id": "cell_communication_heatmap",
+      "plot_type": "matrix",
+      "mode": "matrix",
+      "params": "basic/params.json",
+      "inputs": {
+        "input": "basic/input/interactions.csv",
+        "group_sizes": "basic/input/group_sizes.csv"
+      },
+      "expected": "basic/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/cell_communication_heatmap/plot.R --input plugins/cell_communication_heatmap/examples/basic/input/interactions.csv --group_sizes plugins/cell_communication_heatmap/examples/basic/input/group_sizes.csv --params plugins/cell_communication_heatmap/examples/basic/params.json --output /tmp/cell_communication_heatmap_basic"
+      },
+      "blurb": "Number of significant ligand-receptor pairs per sender (rows) and receiver (columns) in Control and Mutant on one colour scale; bars give incoming (top) and outgoing (right) totals.",
+      "howto": "plot_type=matrix; measure=count; condition column detected"
+    },
+    {
+      "id": "strength_single",
+      "label": "Interaction strength with values",
+      "plugin_id": "cell_communication_heatmap",
+      "plot_type": "matrix",
+      "mode": "matrix",
+      "params": "strength_single/params.json",
+      "inputs": {
+        "input": "strength_single/input/interactions.csv",
+        "group_sizes": "strength_single/input/group_sizes.csv"
+      },
+      "expected": "strength_single/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/cell_communication_heatmap/plot.R --input plugins/cell_communication_heatmap/examples/strength_single/input/interactions.csv --group_sizes plugins/cell_communication_heatmap/examples/strength_single/input/group_sizes.csv --params plugins/cell_communication_heatmap/examples/strength_single/params.json --output /tmp/cell_communication_heatmap_strength_single"
+      },
+      "blurb": "Summed communication probability in one condition with the value in each cell.",
+      "howto": "measure=strength; show_value=true; heatmap_palette=OrRd"
+    },
+    {
+      "id": "differential",
+      "label": "Differential interaction strength",
+      "plugin_id": "cell_communication_heatmap",
+      "plot_type": "differential",
+      "mode": "differential",
+      "params": "differential/params.json",
+      "inputs": {
+        "input": "differential/input/interactions.csv",
+        "group_sizes": "differential/input/group_sizes.csv"
+      },
+      "expected": "differential/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/cell_communication_heatmap/plot.R --input plugins/cell_communication_heatmap/examples/differential/input/interactions.csv --group_sizes plugins/cell_communication_heatmap/examples/differential/input/group_sizes.csv --params plugins/cell_communication_heatmap/examples/differential/params.json --output /tmp/cell_communication_heatmap_differential"
+      },
+      "blurb": "Mutant minus Control on a diverging scale centred at zero; signed marginal sums.",
+      "howto": "plot_type=differential; measure=strength; condition_order=[Control, Mutant]"
+    },
+    {
+      "id": "lr_bubble",
+      "label": "Ligand-receptor bubbles by pathway",
+      "plugin_id": "cell_communication_heatmap",
+      "plot_type": "bubble",
+      "mode": "bubble",
+      "params": "lr_bubble/params.json",
+      "inputs": {
+        "input": "lr_bubble/input/interactions.csv",
+        "group_sizes": "lr_bubble/input/group_sizes.csv"
+      },
+      "expected": "lr_bubble/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/cell_communication_heatmap/plot.R --input plugins/cell_communication_heatmap/examples/lr_bubble/input/interactions.csv --group_sizes plugins/cell_communication_heatmap/examples/lr_bubble/input/group_sizes.csv --params plugins/cell_communication_heatmap/examples/lr_bubble/params.json --output /tmp/cell_communication_heatmap_lr_bubble"
+      },
+      "blurb": "Ligand-receptor pairs (rows, grouped by pathway) for selected senders and receivers; colour = probability, size = p-value class.",
+      "howto": "plot_type=bubble; sources_include; targets_include; split_pathways=true"
+    },
+    {
+      "id": "lr_bubble_comparison",
+      "label": "Macrophage signals in two conditions",
+      "plugin_id": "cell_communication_heatmap",
+      "plot_type": "bubble",
+      "mode": "bubble",
+      "params": "lr_bubble_comparison/params.json",
+      "inputs": {
+        "input": "lr_bubble_comparison/input/interactions.csv",
+        "group_sizes": "lr_bubble_comparison/input/group_sizes.csv"
+      },
+      "expected": "lr_bubble_comparison/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/cell_communication_heatmap/plot.R --input plugins/cell_communication_heatmap/examples/lr_bubble_comparison/input/interactions.csv --group_sizes plugins/cell_communication_heatmap/examples/lr_bubble_comparison/input/group_sizes.csv --params plugins/cell_communication_heatmap/examples/lr_bubble_comparison/params.json --output /tmp/cell_communication_heatmap_lr_bubble_comparison"
+      },
+      "blurb": "Macrophage-sent ligand-receptor pairs, Control and Mutant next to each other for every receiver.",
+      "howto": "plot_type=bubble; sources_include=[Macrophage]; condition_order=[Control, Mutant]"
+    }
+  ]
+}

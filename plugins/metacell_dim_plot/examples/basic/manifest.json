@@ -1,0 +1,15 @@
+{
+  "id": "basic",
+  "label": "Metacells on the cell embedding",
+  "plugin_id": "metacell_dim_plot",
+  "plot_type": "basic",
+  "mode": "group",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/metacell_dim_plot/plot.R --input plugins/metacell_dim_plot/examples/basic/input/cells.csv --params plugins/metacell_dim_plot/examples/basic/params.json --output /tmp/metacell_dim_plot_basic_out"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "method_column": "method",
+  "root_column": "root",
+  "id_column": "cell",
+  "x_column": "UMAP_1",
+  "y_column": "UMAP_2",
+  "group_column": "cell_type",
+  "value_column": "pseudotime",
+  "group_order": [
+    "HSPC",
+    "GMP",
+    "cMoP",
+    "Monocyte",
+    "Promyelocyte",
+    "Neutrophil"
+  ],
+  "methods_include": [
+    "Principal curves",
+    "Waypoint walk"
+  ],
+  "pseudotime_scale": "none",
+  "drop_failed_root": false,
+  "pseudotime_palette": "viridis",
+  "title": "Raw pseudotime on one colour scale",
+  "dpi": 200
+}

@@ -1,0 +1,10 @@
+{
+  "x_column": "UMAP_1",
+  "y_column": "UMAP_2",
+  "group_column": "cell_type",
+  "metacell_column": "metacell",
+  "size_column": "size",
+  "purity_column": "purity",
+  "metacell_color_by": "none",
+  "size_legend_title": "Metacell size"
+}

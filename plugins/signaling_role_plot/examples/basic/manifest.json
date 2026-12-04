@@ -1,0 +1,18 @@
+{
+  "id": "basic",
+  "label": "Outgoing signaling patterns by condition",
+  "plugin_id": "signaling_role_plot",
+  "plot_type": "heatmap",
+  "mode": "heatmap",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/signaling_role_plot/plot.R --input plugins/signaling_role_plot/examples/basic/input/interactions.csv --group_sizes plugins/signaling_role_plot/examples/basic/input/group_sizes.csv --params plugins/signaling_role_plot/examples/basic/params.json --output /tmp/signaling_role_plot_basic"
+  },
+  "blurb": "Pathways x groups, row-scaled per condition; top bars = total outgoing strength per group, right bars = per pathway.",
+  "howto": "plot_type=heatmap; pattern=outgoing; two conditions"
+}

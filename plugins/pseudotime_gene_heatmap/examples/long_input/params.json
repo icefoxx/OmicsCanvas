@@ -1,0 +1,21 @@
+{
+  "input_mode": "long",
+  "id_column": "cell",
+  "pseudotime_column": "pseudotime",
+  "lineage_column": "lineage",
+  "feature_column": "gene",
+  "value_column": "expression",
+  "annotation_columns": ["cell_type"],
+  "lineages_include": ["Lineage2", "Lineage1"],
+  "fit_method": "loess",
+  "loess_span": 0.6,
+  "n_bins": 60,
+  "n_modules": 4,
+  "row_names_show": true,
+  "row_name_size": 8,
+  "label_show": false,
+  "legend_position": "bottom",
+  "title": "Long-format input, loess fit",
+  "width": 9,
+  "height": 6
+}

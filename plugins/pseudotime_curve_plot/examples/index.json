@@ -1,0 +1,73 @@
+{
+  "plugin_id": "pseudotime_curve_plot",
+  "examples": [
+    {
+      "id": "basic",
+      "label": "Basic: genes on two lineages",
+      "plugin_id": "pseudotime_curve_plot",
+      "plot_type": "pseudotime_curve_plot",
+      "mode": "facet_gene",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/cells_wide.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/pseudotime_curve_plot/plot.R --input plugins/pseudotime_curve_plot/examples/basic/input/cells_wide.csv --params plugins/pseudotime_curve_plot/examples/basic/params.json --output /tmp/pseudotime_curve_plot_basic_out"
+      },
+      "blurb": "One panel per gene with the GAM curve and 95% band of each lineage over the cells coloured by cell type.",
+      "howto": "pseudotime_columns=[Lineage1, Lineage2] · group_column=cell_type · features_include"
+    },
+    {
+      "id": "genes_by_lineage",
+      "label": "Order of genes on each lineage",
+      "plugin_id": "pseudotime_curve_plot",
+      "plot_type": "pseudotime_curve_plot",
+      "mode": "facet_lineage",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/cells_wide.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/pseudotime_curve_plot/plot.R --input plugins/pseudotime_curve_plot/examples/genes_by_lineage/input/cells_wide.csv --params plugins/pseudotime_curve_plot/examples/genes_by_lineage/params.json --output /tmp/pseudotime_curve_plot_genes_by_lineage_out"
+      },
+      "blurb": "One panel per lineage with several genes overlaid, showing the sequence in which they switch on and off.",
+      "howto": "facet_by=lineage · point_show=false · line_palette=Set1"
+    },
+    {
+      "id": "module_trends",
+      "label": "Module trends",
+      "plugin_id": "pseudotime_curve_plot",
+      "plot_type": "pseudotime_curve_plot",
+      "mode": "facet_module",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/cells_wide.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/pseudotime_curve_plot/plot.R --input plugins/pseudotime_curve_plot/examples/module_trends/input/cells_wide.csv --params plugins/pseudotime_curve_plot/examples/module_trends/params.json --output /tmp/pseudotime_curve_plot_module_trends_out"
+      },
+      "blurb": "The 40 strongest genes clustered into modules by their z-scored curves; thin lines are genes, thick lines the module mean per lineage.",
+      "howto": "facet_by=module · top_n=40 · n_modules=6 · line_colors"
+    },
+    {
+      "id": "fitted_curves",
+      "label": "Pre-fitted curves with bands",
+      "plugin_id": "pseudotime_curve_plot",
+      "plot_type": "pseudotime_curve_plot",
+      "mode": "fitted",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/fitted_curves.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/pseudotime_curve_plot/plot.R --input plugins/pseudotime_curve_plot/examples/fitted_curves/input/fitted_curves.csv --params plugins/pseudotime_curve_plot/examples/fitted_curves/params.json --output /tmp/pseudotime_curve_plot_fitted_curves_out"
+      },
+      "blurb": "Curves and standard errors from an earlier fit drawn without the cells, with 99% pointwise bands.",
+      "howto": "input_mode=fitted · se_column=se · confidence_level=0.99 · facet_scales=free_y"
+    }
+  ]
+}

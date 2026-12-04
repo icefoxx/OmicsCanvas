@@ -1,0 +1,57 @@
+module,trait,r,p_val,p_val_adj
+turquoise,Mutant vs Control,-0.0131,0.9085,0.9257
+turquoise,Cells per metacell,-0.0952,0.401,0.7485
+turquoise,Classical monocytes,0.5749,2.446e-08,3.359e-07
+turquoise,Non-classical monocytes,-0.1433,0.2048,0.616
+turquoise,Macrophages,-0.1805,0.1091,0.3819
+turquoise,cDC2,-0.0801,0.4799,0.768
+turquoise,NK cells,-0.1377,0.2233,0.616
+turquoise,B cells,-0.0567,0.6171,0.8324
+blue,Mutant vs Control,0.1279,0.2582,0.6287
+blue,Cells per metacell,0.0649,0.5674,0.8147
+blue,Classical monocytes,0.0285,0.8016,0.9107
+blue,Non-classical monocytes,-0.1933,0.08577,0.3431
+blue,Macrophages,-0.1181,0.2968,0.6648
+blue,cDC2,-0.0532,0.6392,0.8324
+blue,NK cells,-0.194,0.08465,0.3431
+blue,B cells,0.5553,8.998e-08,8.398e-07
+yellow,Mutant vs Control,-0.0594,0.6005,0.8324
+yellow,Cells per metacell,-0.1143,0.3128,0.6737
+yellow,Classical monocytes,-0.2262,0.04364,0.2037
+yellow,Non-classical monocytes,-0.1082,0.3395,0.7041
+yellow,Macrophages,0.0541,0.6334,0.8324
+yellow,cDC2,-0.0787,0.4875,0.768
+yellow,NK cells,0.5373,2.773e-07,2.218e-06
+yellow,B cells,-0.1469,0.1936,0.616
+green,Mutant vs Control,0.0343,0.7626,0.9086
+green,Cells per metacell,0.1054,0.3523,0.7046
+green,Classical monocytes,-0.1231,0.2765,0.6452
+green,Non-classical monocytes,-0.1354,0.231,0.616
+green,Macrophages,0.6681,1.282e-11,3.59e-10
+green,cDC2,-0.0148,0.8966,0.9257
+green,NK cells,-0.1822,0.1057,0.3819
+green,B cells,-0.3069,0.005622,0.03935
+red,Mutant vs Control,0.0135,0.9057,0.9257
+red,Cells per metacell,-0.0376,0.7402,0.9011
+red,Classical monocytes,-0.2376,0.03382,0.173
+red,Non-classical monocytes,-0.0919,0.4176,0.7544
+red,Macrophages,-0.0468,0.6801,0.8577
+red,cDC2,0.5719,2.999e-08,3.359e-07
+red,NK cells,0.013,0.9092,0.9257
+red,B cells,-0.0756,0.505,0.768
+brown,Mutant vs Control,0.6574,3.505e-11,6.543e-10
+brown,Cells per metacell,-0.0714,0.5289,0.7794
+brown,Classical monocytes,0.3005,0.006766,0.0421
+brown,Non-classical monocytes,-0.0454,0.6892,0.8577
+brown,Macrophages,-0.0853,0.4519,0.768
+brown,cDC2,-0.0091,0.9361,0.9361
+brown,NK cells,-0.0974,0.3899,0.7485
+brown,B cells,-0.0762,0.5016,0.768
+black,Mutant vs Control,-0.0317,0.7803,0.9103
+black,Cells per metacell,0.8468,4.346e-23,2.434e-21
+black,Classical monocytes,-0.0269,0.8131,0.9107
+black,Non-classical monocytes,-0.1368,0.2264,0.616
+black,Macrophages,0.0752,0.5074,0.768
+black,cDC2,-0.0182,0.8729,0.9257
+black,NK cells,-0.1322,0.2425,0.6173
+black,B cells,0.2374,0.03399,0.173

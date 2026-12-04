@@ -1,0 +1,131 @@
+group,pathway,outgoing,incoming,condition
+B cell,CCL,0.0,0.014434,Control
+B cell,CXCL,0.0,0.020632,Control
+B cell,IL16,0.008731,0.0,Control
+B cell,MIF,0.01741,0.024467,Control
+BEC,ANGPT,0.012081,0.012623,Control
+BEC,BMP,0.0,0.005326,Control
+BEC,CXCL,0.03403,0.006566,Control
+BEC,GALECTIN,0.00295,0.0,Control
+BEC,PDGF,0.013972,0.0,Control
+BEC,SEMA3,0.0,0.002683,Control
+BEC,TGFb,0.0,0.006956,Control
+BEC,VEGF,0.0,0.020087,Control
+DC,CCL,0.0,0.032182,Control
+DC,CSF,0.0,0.005678,Control
+DC,CXCL,0.0,0.015958,Control
+DC,GALECTIN,0.0,0.005872,Control
+DC,IL16,0.0,0.007132,Control
+DC,MIF,0.0,0.018848,Control
+DC,TGFb,0.009328,0.0,Control
+Fibroblast,BMP,0.008199,0.0,Control
+Fibroblast,CCL,0.045345,0.0,Control
+Fibroblast,CSF,0.010842,0.0,Control
+Fibroblast,CXCL,0.058889,0.0,Control
+Fibroblast,GALECTIN,0.0,0.005713,Control
+Fibroblast,MIF,0.006555,0.0,Control
+Fibroblast,PDGF,0.0,0.006671,Control
+Fibroblast,SEMA3,0.006362,0.0,Control
+Fibroblast,SPP1,0.0,0.003425,Control
+Fibroblast,TGFb,0.0,0.016899,Control
+Fibroblast,VEGF,0.01827,0.0,Control
+LEC,ANGPT,0.012475,0.011933,Control
+LEC,BMP,0.0,0.002771,Control
+LEC,CCL,0.028102,0.0,Control
+LEC,CSF,0.003427,0.0,Control
+LEC,CXCL,0.012395,0.014638,Control
+LEC,GALECTIN,0.012509,0.0,Control
+LEC,SEMA3,0.0,0.003679,Control
+LEC,TGFb,0.0,0.009276,Control
+LEC,VEGF,0.0,0.023348,Control
+Macrophage,CCL,0.009809,0.010426,Control
+Macrophage,CSF,0.0,0.013456,Control
+Macrophage,CXCL,0.0,0.009493,Control
+Macrophage,GALECTIN,0.021183,0.006367,Control
+Macrophage,IL16,0.0,0.007818,Control
+Macrophage,MIF,0.01362,0.017766,Control
+Macrophage,PDGF,0.002621,0.0,Control
+Macrophage,SPP1,0.003425,0.0,Control
+Macrophage,TGFb,0.020704,0.0,Control
+Macrophage,VEGF,0.012129,0.0,Control
+Neutrophil,CCL,0.0,0.002763,Control
+Neutrophil,CXCL,0.0,0.012201,Control
+SMC,BMP,0.004065,0.004167,Control
+SMC,CCL,0.004941,0.0,Control
+SMC,CSF,0.004865,0.0,Control
+SMC,CXCL,0.0,0.004288,Control
+SMC,PDGF,0.0,0.009922,Control
+SMC,TGFb,0.0,0.015516,Control
+SMC,VEGF,0.013036,0.0,Control
+T cell,CCL,0.0,0.028392,Control
+T cell,CXCL,0.0,0.021538,Control
+T cell,GALECTIN,0.0,0.01869,Control
+T cell,IL16,0.014276,0.008057,Control
+T cell,MIF,0.023496,0.0,Control
+T cell,TGFb,0.018615,0.0,Control
+B cell,CCL,0.0,0.009647,Mutant
+B cell,CXCL,0.0,0.016991,Mutant
+B cell,IL16,0.006047,0.0,Mutant
+B cell,MIF,0.015295,0.025201,Mutant
+BEC,ANGPT,0.009188,0.011231,Mutant
+BEC,BMP,0.0,0.00549,Mutant
+BEC,CXCL,0.021774,0.002348,Mutant
+BEC,GALECTIN,0.004079,0.0,Mutant
+BEC,PDGF,0.017781,0.0,Mutant
+BEC,SEMA3,0.0,0.005021,Mutant
+BEC,TGFb,0.0,0.00635,Mutant
+BEC,VEGF,0.0,0.025237,Mutant
+DC,CCL,0.0,0.02996,Mutant
+DC,CSF,0.0,0.004607,Mutant
+DC,CXCL,0.0,0.006485,Mutant
+DC,GALECTIN,0.0,0.003975,Mutant
+DC,IL16,0.0,0.006478,Mutant
+DC,MIF,0.0,0.022475,Mutant
+DC,SEMA3,0.0,0.002588,Mutant
+DC,TGFb,0.008516,0.0,Mutant
+Fibroblast,BMP,0.006614,0.0,Mutant
+Fibroblast,CCL,0.042143,0.0,Mutant
+Fibroblast,CSF,0.013985,0.0,Mutant
+Fibroblast,CXCL,0.032675,0.0,Mutant
+Fibroblast,GALECTIN,0.0,0.005574,Mutant
+Fibroblast,MIF,0.009152,0.0,Mutant
+Fibroblast,PDGF,0.0,0.008955,Mutant
+Fibroblast,SEMA3,0.008872,0.0,Mutant
+Fibroblast,SPP1,0.0,0.013071,Mutant
+Fibroblast,TGFb,0.0,0.028288,Mutant
+Fibroblast,VEGF,0.014184,0.0,Mutant
+LEC,ANGPT,0.01086,0.008817,Mutant
+LEC,BMP,0.0,0.006781,Mutant
+LEC,CCL,0.012745,0.0,Mutant
+LEC,CSF,0.003765,0.0,Mutant
+LEC,CXCL,0.011959,0.009556,Mutant
+LEC,GALECTIN,0.0052,0.0,Mutant
+LEC,SEMA3,0.002142,0.003405,Mutant
+LEC,SPP1,0.0,0.004028,Mutant
+LEC,TGFb,0.0,0.008358,Mutant
+LEC,VEGF,0.0,0.010786,Mutant
+Macrophage,CCL,0.027932,0.022528,Mutant
+Macrophage,CSF,0.0,0.015756,Mutant
+Macrophage,CXCL,0.0,0.006517,Mutant
+Macrophage,GALECTIN,0.028075,0.009292,Mutant
+Macrophage,IL16,0.0,0.0048,Mutant
+Macrophage,MIF,0.014083,0.017723,Mutant
+Macrophage,PDGF,0.00659,0.0,Mutant
+Macrophage,SPP1,0.030248,0.005594,Mutant
+Macrophage,TGFb,0.038461,0.0,Mutant
+Macrophage,VEGF,0.011994,0.0,Mutant
+Neutrophil,CCL,0.0,0.004737,Mutant
+Neutrophil,CXCL,0.0,0.008118,Mutant
+SMC,BMP,0.005657,0.0,Mutant
+SMC,CCL,0.002327,0.0,Mutant
+SMC,CSF,0.002613,0.0,Mutant
+SMC,PDGF,0.0,0.015416,Mutant
+SMC,TGFb,0.0,0.017526,Mutant
+SMC,VEGF,0.009845,0.0,Mutant
+T cell,CCL,0.0,0.018275,Mutant
+T cell,CXCL,0.0,0.016393,Mutant
+T cell,GALECTIN,0.0,0.018513,Mutant
+T cell,IL16,0.014859,0.009628,Mutant
+T cell,MIF,0.026869,0.0,Mutant
+T cell,SPP1,0.0,0.007555,Mutant
+T cell,TGFb,0.013545,0.0,Mutant

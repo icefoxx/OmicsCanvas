@@ -1,0 +1,25 @@
+{
+  "id_column": "cell",
+  "x_column": "UMAP_1",
+  "y_column": "UMAP_2",
+  "group_column": "cell_type",
+  "group_order": [
+    "HSPC",
+    "GMP",
+    "cMoP",
+    "Monocyte",
+    "Promyelocyte",
+    "Neutrophil"
+  ],
+  "color_by": "group",
+  "lineage_columns": [
+    "monocyte_pseudotime",
+    "neutrophil_pseudotime"
+  ],
+  "whiskers": true,
+  "whiskers_alpha": 0.25,
+  "span": 0.6,
+  "outline_show": true,
+  "label_show": false,
+  "title": "Loess lineages with whiskers"
+}

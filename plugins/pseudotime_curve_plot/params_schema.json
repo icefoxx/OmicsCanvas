@@ -1,0 +1,464 @@
+{
+  "data_mapping": {
+    "input_mode": {
+      "type": "select",
+      "label": "Input shape",
+      "default": "auto",
+      "help": "auto detects: fitted (gene + fit columns, no expression), long (gene + expression columns), else wide (one column per gene). Same figure as the explicit mode it detects.",
+      "options": [
+        "auto",
+        "wide",
+        "long",
+        "fitted"
+      ]
+    },
+    "pseudotime_columns": {
+      "type": "columns",
+      "label": "Pseudotime column per lineage",
+      "default": [],
+      "help": "Several lineage pseudotime columns (Slingshot style, NA for cells off the lineage); each column is one lineage. Overrides pseudotime_column and lineage_column for per-cell input."
+    },
+    "pseudotime_column": {
+      "type": "column",
+      "label": "Pseudotime column",
+      "default": "pseudotime",
+      "help": "Numeric pseudotime (cells, or the grid of a fitted table)."
+    },
+    "lineage_column": {
+      "type": "column",
+      "label": "Lineage column",
+      "default": "",
+      "help": "Lineage of each row; empty = one lineage named after the pseudotime column."
+    },
+    "id_column": {
+      "type": "column",
+      "label": "Cell id column",
+      "default": "",
+      "help": "Cell id; in long input it identifies cells for the group bars. Empty = auto (cell, cell_id, barcode)."
+    },
+    "feature_columns": {
+      "type": "columns",
+      "label": "Gene columns",
+      "default": [],
+      "help": "Wide input: gene columns. Empty = every fully numeric column that is not mapped."
+    },
+    "feature_column": {
+      "type": "column",
+      "label": "Gene column",
+      "default": "gene",
+      "help": "Long or fitted input: gene name column."
+    },
+    "value_column": {
+      "type": "column",
+      "label": "Expression column",
+      "default": "expression",
+      "help": "Long input: expression value column (log-normalised)."
+    },
+    "fit_column": {
+      "type": "column",
+      "label": "Fitted value column",
+      "default": "fit",
+      "help": "Fitted input (or the --fit table): fitted expression column."
+    },
+    "se_column": {
+      "type": "column",
+      "label": "Standard error column",
+      "default": "se",
+      "help": "Fitted input: standard error of the fit (optional)."
+    },
+    "lineages_include": {
+      "type": "string_array",
+      "label": "Lineages and order",
+      "default": [],
+      "help": "Lineages to draw, in panel order. Empty = all, in data order."
+    },
+    "features_include": {
+      "type": "string_array",
+      "label": "Genes to draw",
+      "default": [],
+      "help": "Genes to draw, in panel order; replaces the top_n selection (only these genes are fitted)."
+    },
+    "features_exclude": {
+      "type": "string_array",
+      "label": "Genes to drop",
+      "default": [],
+      "help": "Genes removed before fitting and selection."
+    },
+    "group_column": {
+      "type": "column",
+      "label": "Cell group column",
+      "default": "",
+      "help": "Categorical per-cell column that colours the cells (e.g. cell type). Empty = grey cells."
+    },
+    "top_n": {
+      "type": "integer",
+      "label": "Number of genes",
+      "default": 6,
+      "help": "Genes with the highest deviance explained (else amplitude) when features_include is empty; facet_by = module usually needs 20-60. Ignored when features_include is set.",
+      "min": 1,
+      "max": 500,
+      "step": 1
+    }
+  },
+  "statistics": {
+    "fit_method": {
+      "type": "select",
+      "label": "Smoother",
+      "default": "gam",
+      "help": "gam: mgcv GAM y ~ s(pseudotime, k = spline_df), REML, gives P values. loess: local regression, no P values. Ignored with fitted input.",
+      "options": [
+        "gam",
+        "loess"
+      ]
+    },
+    "spline_df": {
+      "type": "integer",
+      "label": "Spline basis size (k)",
+      "default": 5,
+      "help": "GAM basis dimension; larger = wigglier curves. Only for fit_method = gam.",
+      "min": 3,
+      "max": 20,
+      "step": 1
+    },
+    "loess_span": {
+      "type": "number",
+      "label": "Loess span",
+      "default": 0.75,
+      "help": "Fraction of cells in each local fit; smaller = wigglier. Only for fit_method = loess.",
+      "min": 0.1,
+      "max": 2,
+      "step": 0.05
+    },
+    "n_bins": {
+      "type": "integer",
+      "label": "Pseudotime bins",
+      "default": 100,
+      "help": "Points of the even pseudotime grid each curve is predicted on (fitted tables are interpolated onto it).",
+      "min": 10,
+      "max": 500,
+      "step": 10
+    },
+    "padj_cutoff": {
+      "type": "number",
+      "label": "Adjusted P cutoff",
+      "default": 0.05,
+      "help": "Genes need BH-adjusted P below this on every lineage to be picked by top_n. Ignored without P values and with features_include.",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "confidence_level": {
+      "type": "number",
+      "label": "Band confidence level",
+      "default": 0.95,
+      "help": "Pointwise band = fit +/- z * se (band_show).",
+      "min": 0.5,
+      "max": 0.999,
+      "step": 0.01
+    },
+    "value_cap_quantile": {
+      "type": "number",
+      "label": "Cap cells at quantile",
+      "default": 0.995,
+      "help": "Cell values above this quantile are drawn at the cap so outliers do not stretch the y axis; 1 = no cap.",
+      "min": 0.9,
+      "max": 1,
+      "step": 0.001
+    }
+  },
+  "layout": {
+    "facet_by": {
+      "type": "select",
+      "label": "Panels",
+      "default": "gene",
+      "help": "gene: one panel per gene, lineages coloured. lineage: one panel per lineage, genes coloured. module: genes clustered into modules by their z-scored curves; thin gene lines and the module mean.",
+      "options": [
+        "gene",
+        "lineage",
+        "module"
+      ]
+    },
+    "n_modules": {
+      "type": "integer",
+      "label": "Number of modules",
+      "default": 4,
+      "help": "facet_by = module only.",
+      "min": 2,
+      "max": 20,
+      "step": 1
+    },
+    "facet_ncol": {
+      "type": "integer",
+      "label": "Panel columns",
+      "default": 0,
+      "help": "0 = automatic.",
+      "min": 0,
+      "max": 12,
+      "step": 1
+    },
+    "facet_scales": {
+      "type": "select",
+      "label": "Panel axes",
+      "default": "free",
+      "help": "free: each panel its own x and y; free_y: shared x; free_x: shared y; fixed: all shared. With facet_by = module y is always shared.",
+      "options": [
+        "free",
+        "free_y",
+        "free_x",
+        "fixed"
+      ]
+    }
+  },
+  "marks": {
+    "point_show": {
+      "type": "boolean",
+      "label": "Show cells",
+      "default": true,
+      "help": "Cells behind the curves (per-cell input; not with facet_by = module)."
+    },
+    "point_size": {
+      "type": "number",
+      "label": "Cell size",
+      "default": 0.6,
+      "min": 0.05,
+      "max": 5,
+      "step": 0.05
+    },
+    "point_alpha": {
+      "type": "number",
+      "label": "Cell opacity",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "point_color": {
+      "type": "color",
+      "label": "Cell colour",
+      "default": "#BFBFBF",
+      "help": "Cell colour when group_column is empty."
+    },
+    "band_show": {
+      "type": "boolean",
+      "label": "Confidence band",
+      "default": true,
+      "help": "Needs standard errors (plugin fit or se_column); not with facet_by = module."
+    },
+    "band_alpha": {
+      "type": "number",
+      "label": "Band opacity",
+      "default": 0.25,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "line_width": {
+      "type": "number",
+      "label": "Curve width",
+      "default": 0.8,
+      "min": 0.1,
+      "max": 5,
+      "step": 0.1
+    },
+    "module_line_alpha": {
+      "type": "number",
+      "label": "Gene line opacity",
+      "default": 0.3,
+      "help": "Opacity of single-gene lines behind the module mean (facet_by = module).",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    }
+  },
+  "colors": {
+    "line_palette": {
+      "type": "select",
+      "label": "Curve palette",
+      "default": "Dark2",
+      "help": "Colours of lineages (or genes with facet_by = lineage).",
+      "options": [
+        "Dark2",
+        "Set1",
+        "Set2",
+        "Paired",
+        "npg",
+        "nejm",
+        "lancet",
+        "jco",
+        "d3-category20",
+        "Spectral"
+      ]
+    },
+    "line_colors": {
+      "type": "object",
+      "label": "Curve colours",
+      "default": {},
+      "help": "{lineage or gene: colour}; overrides the curve palette."
+    },
+    "palette": {
+      "type": "select",
+      "label": "Cell group palette",
+      "default": "Spectral",
+      "help": "Colours of the group_column levels.",
+      "options": [
+        "Spectral",
+        "Paired",
+        "Set1",
+        "Set2",
+        "Set3",
+        "Dark2",
+        "Accent",
+        "npg",
+        "nejm",
+        "lancet",
+        "jco",
+        "d3-category20"
+      ]
+    },
+    "group_colors": {
+      "type": "object",
+      "label": "Cell group colours",
+      "default": {},
+      "help": "{group: colour}; overrides the palette."
+    }
+  },
+  "labels": {
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": "Subtitle",
+      "default": ""
+    },
+    "xlab": {
+      "type": "string",
+      "label": "X axis title",
+      "default": "",
+      "help": "Empty = Pseudotime."
+    },
+    "ylab": {
+      "type": "string",
+      "label": "Y axis title",
+      "default": "",
+      "help": "Empty = Expression (Scaled expression (z-score) for modules)."
+    },
+    "title_size": {
+      "type": "number",
+      "label": "Title size",
+      "default": 13,
+      "min": 6,
+      "max": 30,
+      "step": 0.5
+    },
+    "axis_label_size": {
+      "type": "number",
+      "label": "Axis title size",
+      "default": 11,
+      "min": 6,
+      "max": 24,
+      "step": 0.5
+    },
+    "facet_text_x_size": {
+      "type": "number",
+      "label": "Panel title size",
+      "default": 10,
+      "min": 5,
+      "max": 20,
+      "step": 0.5
+    }
+  },
+  "legend": {
+    "legend_show": {
+      "type": "boolean",
+      "label": "Show legend",
+      "default": true
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "Legend position",
+      "default": "right",
+      "options": [
+        "right",
+        "bottom",
+        "top",
+        "left"
+      ]
+    },
+    "legend_title": {
+      "type": "string",
+      "label": "Curve legend title",
+      "default": "",
+      "help": "Empty = Lineage (Gene with facet_by = lineage)."
+    },
+    "legend_title_size": {
+      "type": "number",
+      "label": "Legend title size",
+      "default": 11,
+      "min": 5,
+      "max": 20,
+      "step": 0.5
+    },
+    "legend_text_size": {
+      "type": "number",
+      "label": "Legend text size",
+      "default": 9,
+      "min": 4,
+      "max": 20,
+      "step": 0.5
+    }
+  },
+  "theme": {
+    "font_family": {
+      "type": "string",
+      "label": "Font family",
+      "default": "sans"
+    },
+    "base_size": {
+      "type": "number",
+      "label": "Base font size",
+      "default": 11,
+      "min": 6,
+      "max": 24,
+      "step": 0.5
+    },
+    "panel_border_show": {
+      "type": "boolean",
+      "label": "Panel border",
+      "default": true
+    },
+    "grid_show": {
+      "type": "boolean",
+      "label": "Grid lines",
+      "default": false
+    }
+  },
+  "export": {
+    "width": {
+      "type": "number",
+      "label": "Width (in)",
+      "default": 8,
+      "min": 3,
+      "max": 30,
+      "step": 0.5
+    },
+    "height": {
+      "type": "number",
+      "label": "Height (in)",
+      "default": 5.5,
+      "min": 2,
+      "max": 30,
+      "step": 0.5
+    },
+    "dpi": {
+      "type": "number",
+      "label": "PNG dpi",
+      "default": 300,
+      "min": 72,
+      "max": 600,
+      "step": 1
+    }
+  }
+}

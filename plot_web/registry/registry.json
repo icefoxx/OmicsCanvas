@@ -375,7 +375,7 @@
           "id": "group_names_insitu",
           "name": "Group Names On The Map",
           "description": "Cell-type names drawn at each group centre; names near the panel edge stay inside it.",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/group_names_insitu.png",
           "recommended_for": [],
           "parameter_groups": [
             "data_mapping",
@@ -397,7 +397,7 @@
           "id": "numbered_from_zero",
           "name": "Numbered Groups From 0",
           "description": "Numbers on the map and 'n: name' legend keys starting at 0, matching zero-based cluster ids.",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/numbered_from_zero.png",
           "recommended_for": [],
           "parameter_groups": [
             "data_mapping",
@@ -531,7 +531,7 @@
           "preset": "recommended",
           "example_id": "basic_umap",
           "plugin_id": "advanced_dim_plot",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/basic_umap.png",
           "parameters": {},
           "gallery_visible": false
         },
@@ -542,7 +542,7 @@
           "preset": "recommended",
           "example_id": "bg_condition",
           "plugin_id": "advanced_dim_plot",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/bg_condition.png",
           "parameters": {
             "background_mode": "category"
           },
@@ -555,7 +555,7 @@
           "preset": "recommended",
           "example_id": "bg_cutoff",
           "plugin_id": "advanced_dim_plot",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/bg_cutoff.png",
           "parameters": {
             "background_mode": "cutoff"
           },
@@ -579,7 +579,7 @@
           "preset": "recommended",
           "example_id": "cluster_composition_ring",
           "plugin_id": "advanced_dim_plot",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/cluster_composition_ring.png",
           "parameters": {
             "composition_glyph": "ring"
           },
@@ -644,7 +644,7 @@
           "preset": "recommended",
           "example_id": "ellipse_mark",
           "plugin_id": "advanced_dim_plot",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/ellipse_mark.png",
           "parameters": {},
           "gallery_visible": false
         },
@@ -690,7 +690,7 @@
           "preset": "recommended",
           "example_id": "highlight_cells",
           "plugin_id": "advanced_dim_plot",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/highlight_cells.png",
           "parameters": {},
           "gallery_visible": false
         },
@@ -784,7 +784,7 @@
           "preset": "recommended",
           "example_id": "split_samples",
           "plugin_id": "advanced_dim_plot",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/split_samples.png",
           "parameters": {},
           "gallery_visible": false
         },
@@ -806,7 +806,7 @@
           "preset": "recommended",
           "example_id": "group_names_insitu",
           "plugin_id": "advanced_dim_plot",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/group_names_insitu.png",
           "parameters": {},
           "gallery_visible": true
         },
@@ -817,7 +817,7 @@
           "preset": "recommended",
           "example_id": "numbered_from_zero",
           "plugin_id": "advanced_dim_plot",
-          "preview_asset": null,
+          "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/numbered_from_zero.png",
           "parameters": {},
           "gallery_visible": true
         }
@@ -2527,6 +2527,434 @@
       "version": "1.0.0"
     },
     {
+      "id": "cell_communication_heatmap",
+      "engine_plugin_id": "cell_communication_heatmap",
+      "name": "Cell Communication Heatmap",
+      "short_name": "Cell Communication Heatmap",
+      "description": "Sender by receiver heatmap of interaction count or strength, its difference, or ligand-receptor bubbles.",
+      "aliases": [
+        "interaction heatmap",
+        "ligand receptor bubble",
+        "sender receiver heatmap"
+      ],
+      "categories": [
+        "Heatmap"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "network"
+      ],
+      "tasks": [
+        "network",
+        "heatmap"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "source",
+          "target"
+        ],
+        "optional_roles": [
+          "weight",
+          "pvalue",
+          "condition"
+        ],
+        "accepted_types": {
+          "source": "categorical",
+          "target": "categorical",
+          "weight": "numeric",
+          "pvalue": "numeric",
+          "condition": "categorical"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Interaction counts by condition",
+          "short_description": "Number of significant ligand-receptor pairs per sender (rows) and receiver (columns) in Control and Mutant on one colour",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "strength_single",
+          "name": "Interaction strength with values",
+          "short_description": "Summed communication probability in one condition with the value in each cell.",
+          "representative_example": "strength_single",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "strength_single"
+          ],
+          "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/strength_single.png"
+        },
+        {
+          "id": "differential",
+          "name": "Differential interaction strength",
+          "short_description": "Mutant minus Control on a diverging scale centred at zero; signed marginal sums.",
+          "representative_example": "differential",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "differential"
+          ],
+          "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/differential.png"
+        },
+        {
+          "id": "lr_bubble",
+          "name": "Ligand-receptor bubbles by pathway",
+          "short_description": "Ligand-receptor pairs (rows, grouped by pathway) for selected senders and receivers; colour = probability, size = p-valu",
+          "representative_example": "lr_bubble",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "lr_bubble"
+          ],
+          "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/lr_bubble.png"
+        },
+        {
+          "id": "lr_bubble_comparison",
+          "name": "Macrophage signals in two conditions",
+          "short_description": "Macrophage-sent ligand-receptor pairs, Control and Mutant next to each other for every receiver.",
+          "representative_example": "lr_bubble_comparison",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 5
+          },
+          "legacy_ids": [
+            "lr_bubble_comparison"
+          ],
+          "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/lr_bubble_comparison.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Interaction counts by condition",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "cell_communication_heatmap",
+          "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "strength_single",
+          "name": "Interaction strength with values",
+          "variant": "strength_single",
+          "preset": "recommended",
+          "example_id": "strength_single",
+          "plugin_id": "cell_communication_heatmap",
+          "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/strength_single.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "differential",
+          "name": "Differential interaction strength",
+          "variant": "differential",
+          "preset": "recommended",
+          "example_id": "differential",
+          "plugin_id": "cell_communication_heatmap",
+          "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/differential.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "lr_bubble",
+          "name": "Ligand-receptor bubbles by pathway",
+          "variant": "lr_bubble",
+          "preset": "recommended",
+          "example_id": "lr_bubble",
+          "plugin_id": "cell_communication_heatmap",
+          "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/lr_bubble.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "lr_bubble_comparison",
+          "name": "Macrophage signals in two conditions",
+          "variant": "lr_bubble_comparison",
+          "preset": "recommended",
+          "example_id": "lr_bubble_comparison",
+          "plugin_id": "cell_communication_heatmap",
+          "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/lr_bubble_comparison.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
+      "id": "cell_communication_network",
+      "engine_plugin_id": "cell_communication_network",
+      "name": "Cell Communication Network",
+      "short_name": "Cell Communication Network",
+      "description": "Circle or chord network of interaction count or strength between cell groups, per condition or as a difference.",
+      "aliases": [
+        "cell-cell communication",
+        "ligand receptor network",
+        "interaction circle plot"
+      ],
+      "categories": [
+        "Network"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "network"
+      ],
+      "tasks": [
+        "network",
+        "sample_comparison"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "source",
+          "target"
+        ],
+        "optional_roles": [
+          "weight",
+          "condition"
+        ],
+        "accepted_types": {
+          "source": "categorical",
+          "target": "categorical",
+          "weight": "numeric",
+          "condition": "categorical"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Number of interactions by condition",
+          "short_description": "Control and Mutant side by side on one edge-width scale: edges = number of significant ligand-receptor pairs from sender",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/cell_communication_network/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "strength_single",
+          "name": "Strongest links in one condition",
+          "short_description": "Interaction strength in one condition, keeping the strongest 60% of links.",
+          "representative_example": "strength_single",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "strength_single"
+          ],
+          "preview_asset": "plugins/cell_communication_network/all_examples_gallery/strength_single.png"
+        },
+        {
+          "id": "differential",
+          "name": "Differential number of interactions",
+          "short_description": "Mutant minus Control: red edges gained, blue edges lost; width = absolute change.",
+          "representative_example": "differential",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "differential"
+          ],
+          "preview_asset": "plugins/cell_communication_network/all_examples_gallery/differential.png"
+        },
+        {
+          "id": "pathway_panels",
+          "name": "Pathway networks by condition",
+          "short_description": "One row per pathway (CCL, VEGF, SPP1), one column per condition, shared scale.",
+          "representative_example": "pathway_panels",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "pathway_panels"
+          ],
+          "preview_asset": "plugins/cell_communication_network/all_examples_gallery/pathway_panels.png"
+        },
+        {
+          "id": "chord",
+          "name": "Chord diagram of CXCL and CCL",
+          "short_description": "Chord layout of the summed CXCL and CCL strength; sector width = total signal sent and received.",
+          "representative_example": "chord",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 5
+          },
+          "legacy_ids": [
+            "chord"
+          ],
+          "preview_asset": "plugins/cell_communication_network/all_examples_gallery/chord.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Number of interactions by condition",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "cell_communication_network",
+          "preview_asset": "plugins/cell_communication_network/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "strength_single",
+          "name": "Strongest links in one condition",
+          "variant": "strength_single",
+          "preset": "recommended",
+          "example_id": "strength_single",
+          "plugin_id": "cell_communication_network",
+          "preview_asset": "plugins/cell_communication_network/all_examples_gallery/strength_single.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "differential",
+          "name": "Differential number of interactions",
+          "variant": "differential",
+          "preset": "recommended",
+          "example_id": "differential",
+          "plugin_id": "cell_communication_network",
+          "preview_asset": "plugins/cell_communication_network/all_examples_gallery/differential.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "pathway_panels",
+          "name": "Pathway networks by condition",
+          "variant": "pathway_panels",
+          "preset": "recommended",
+          "example_id": "pathway_panels",
+          "plugin_id": "cell_communication_network",
+          "preview_asset": "plugins/cell_communication_network/all_examples_gallery/pathway_panels.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "chord",
+          "name": "Chord diagram of CXCL and CCL",
+          "variant": "chord",
+          "preset": "recommended",
+          "example_id": "chord",
+          "plugin_id": "cell_communication_network",
+          "preview_asset": "plugins/cell_communication_network/all_examples_gallery/chord.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
       "id": "circular_bar_plot",
       "engine_plugin_id": "circular_bar_plot",
       "name": "Circular Bar Plot",
@@ -4024,6 +4452,193 @@
       "gallery": {
         "visible": false
       }
+    },
+    {
+      "id": "composition_test_dotplot",
+      "engine_plugin_id": "composition_test_dotplot",
+      "name": "Composition Enrichment Test",
+      "short_name": "Composition Enrichment Test",
+      "description": "Cluster by condition dot matrix of composition enrichment (odds ratio or Ro/e) with Fisher or sample-level test p values.",
+      "aliases": [
+        "composition test",
+        "cell proportion enrichment",
+        "odds ratio dot plot",
+        "Ro/e"
+      ],
+      "categories": [
+        "Expression / Statistics"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "cell_composition",
+        "composition"
+      ],
+      "tasks": [
+        "cell_composition",
+        "sample_comparison"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "cluster",
+          "condition"
+        ],
+        "optional_roles": [
+          "sample"
+        ],
+        "accepted_types": {
+          "cluster": "categorical",
+          "condition": "categorical",
+          "sample": "categorical"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Per-cell Fisher test",
+          "short_description": "Ten cell types in three conditions: log2 odds ratio as colour, -log10 BH-adjusted p as dot size, cell totals in the marg",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "stars_percent",
+          "name": "Stars and percentages, clustered rows",
+          "short_description": "Equal-size dots with the share of each cell type per condition written inside, stars for adjusted p, faded non-significa",
+          "representative_example": "stars_percent",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "stars_percent"
+          ],
+          "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/stars_percent.png"
+        },
+        {
+          "id": "sample_replicates",
+          "name": "Sample-level test with replicates",
+          "short_description": "Same cells tested at the sample level (three replicates per condition): only the consistent shifts stay significant; the",
+          "representative_example": "sample_replicates",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "sample_replicates"
+          ],
+          "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/sample_replicates.png"
+        },
+        {
+          "id": "count_matrix",
+          "name": "Count matrix, Ro/e",
+          "short_description": "Clusters x tissues count matrix: observed/expected ratio as colour, counts in the cells, rows and columns clustered.",
+          "representative_example": "count_matrix",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "count_matrix"
+          ],
+          "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/count_matrix.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Per-cell Fisher test",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "composition_test_dotplot",
+          "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "stars_percent",
+          "name": "Stars and percentages, clustered rows",
+          "variant": "stars_percent",
+          "preset": "recommended",
+          "example_id": "stars_percent",
+          "plugin_id": "composition_test_dotplot",
+          "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/stars_percent.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "sample_replicates",
+          "name": "Sample-level test with replicates",
+          "variant": "sample_replicates",
+          "preset": "recommended",
+          "example_id": "sample_replicates",
+          "plugin_id": "composition_test_dotplot",
+          "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/sample_replicates.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "count_matrix",
+          "name": "Count matrix, Ro/e",
+          "variant": "count_matrix",
+          "preset": "recommended",
+          "example_id": "count_matrix",
+          "plugin_id": "composition_test_dotplot",
+          "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/count_matrix.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
     },
     {
       "id": "den_plot",
@@ -5877,7 +6492,7 @@
           "id": "hierarchical_dotplot",
           "name": "Treatment Within Cell Type",
           "description": "Cell type x treatment dot plot; each gene is z-scored across treatments inside each cell type, with separators and label tracks.",
-          "preview_asset": null,
+          "preview_asset": "plugins/group_heatmap/all_examples_gallery/hierarchical_dotplot.png",
           "recommended_for": [],
           "parameter_groups": [
             "data_mapping",
@@ -5899,7 +6514,7 @@
           "id": "dotplot_annotation_colors",
           "name": "Per-Annotation Colours",
           "description": "Each annotation track gets its own colours; z-score colours fixed to [-2, 2] on a diverging palette.",
-          "preview_asset": null,
+          "preview_asset": "plugins/group_heatmap/all_examples_gallery/dotplot_annotation_colors.png",
           "recommended_for": [],
           "parameter_groups": [
             "data_mapping",
@@ -5970,7 +6585,7 @@
           "preset": "recommended",
           "example_id": "hierarchical_dotplot",
           "plugin_id": "group_heatmap",
-          "preview_asset": null,
+          "preview_asset": "plugins/group_heatmap/all_examples_gallery/hierarchical_dotplot.png",
           "parameters": {},
           "gallery_visible": true
         },
@@ -5981,7 +6596,7 @@
           "preset": "recommended",
           "example_id": "dotplot_annotation_colors",
           "plugin_id": "group_heatmap",
-          "preview_asset": null,
+          "preview_asset": "plugins/group_heatmap/all_examples_gallery/dotplot_annotation_colors.png",
           "parameters": {},
           "gallery_visible": true
         }
@@ -10637,6 +11252,750 @@
       "version": "1.0.0"
     },
     {
+      "id": "metacell_dim_plot",
+      "engine_plugin_id": "metacell_dim_plot",
+      "name": "Metacell Embedding",
+      "short_name": "Metacell Embedding",
+      "description": "Cells on an embedding with metacell centroids sized by metacell size and coloured by group or purity.",
+      "aliases": [
+        "metacell UMAP",
+        "metacell centroids",
+        "SEACells plot"
+      ],
+      "categories": [
+        "Dimension"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "cell_clustering"
+      ],
+      "tasks": [
+        "cell_clustering",
+        "highlighting"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "x_embedding",
+          "y_embedding"
+        ],
+        "optional_roles": [
+          "group",
+          "size"
+        ],
+        "accepted_types": {
+          "x_embedding": "numeric",
+          "y_embedding": "numeric",
+          "group": "categorical",
+          "size": "numeric"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Metacells on the cell embedding",
+          "short_description": "Cells coloured by cell type with metacell centroids sized by the number of cells; low-purity metacells are outlined in r",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "purity_links",
+          "name": "Purity with cell-to-metacell lines",
+          "short_description": "Grey cells joined to their metacell; centroids filled by purity so mixed metacells at cell-type borders stand out.",
+          "representative_example": "purity_links",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "purity_links"
+          ],
+          "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/purity_links.png"
+        },
+        {
+          "id": "precomputed_centroids",
+          "name": "Precomputed metacell table",
+          "short_description": "Centroids, sizes and purity read from a metacell table exported with the analysis; hollow circles as in the classic meta",
+          "representative_example": "precomputed_centroids",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "precomputed_centroids"
+          ],
+          "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/precomputed_centroids.png"
+        },
+        {
+          "id": "custom_style",
+          "name": "Monocyte lineage, styled",
+          "short_description": "A subset of groups with lines coloured by cell type, larger centroids and the legend below the panel.",
+          "representative_example": "custom_style",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "custom_style"
+          ],
+          "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/custom_style.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Metacells on the cell embedding",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "metacell_dim_plot",
+          "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "purity_links",
+          "name": "Purity with cell-to-metacell lines",
+          "variant": "purity_links",
+          "preset": "recommended",
+          "example_id": "purity_links",
+          "plugin_id": "metacell_dim_plot",
+          "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/purity_links.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "precomputed_centroids",
+          "name": "Precomputed metacell table",
+          "variant": "precomputed_centroids",
+          "preset": "recommended",
+          "example_id": "precomputed_centroids",
+          "plugin_id": "metacell_dim_plot",
+          "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/precomputed_centroids.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "custom_style",
+          "name": "Monocyte lineage, styled",
+          "variant": "custom_style",
+          "preset": "recommended",
+          "example_id": "custom_style",
+          "plugin_id": "metacell_dim_plot",
+          "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/custom_style.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
+      "id": "metacell_qc_plot",
+      "engine_plugin_id": "metacell_qc_plot",
+      "name": "Metacell QC",
+      "short_name": "Metacell QC",
+      "description": "Distributions of metacell size, purity, compactness and separation with thresholds marked.",
+      "aliases": [
+        "metacell quality",
+        "metacell purity",
+        "metacell size distribution"
+      ],
+      "categories": [
+        "Distribution"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "cell_clustering"
+      ],
+      "tasks": [
+        "distribution",
+        "summary"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "group"
+        ],
+        "optional_roles": [
+          "metadata"
+        ],
+        "accepted_types": {
+          "group": "categorical",
+          "metadata": "numeric"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Metacell QC per sample",
+          "short_description": "Size, purity, compactness and separation per sample; the dashed line marks purity 0.8 and red numbers give the share of ",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "by_cell_type_violin",
+          "name": "By cell type and condition",
+          "short_description": "Violins by majority cell type, split by condition, with purity and compactness thresholds.",
+          "representative_example": "by_cell_type_violin",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "by_cell_type_violin"
+          ],
+          "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/by_cell_type_violin.png"
+        },
+        {
+          "id": "histogram_thresholds",
+          "name": "Histograms with thresholds",
+          "short_description": "Stacked histograms of metacell size and purity coloured by sample, with minimum size and purity marked.",
+          "representative_example": "histogram_thresholds",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "histogram_thresholds"
+          ],
+          "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/histogram_thresholds.png"
+        },
+        {
+          "id": "from_cells",
+          "name": "Metrics computed from cells",
+          "short_description": "One row per cell: the plugin computes size, purity, compactness and separation (within each sample) before plotting.",
+          "representative_example": "from_cells",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "from_cells"
+          ],
+          "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/from_cells.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Metacell QC per sample",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "metacell_qc_plot",
+          "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "by_cell_type_violin",
+          "name": "By cell type and condition",
+          "variant": "by_cell_type_violin",
+          "preset": "recommended",
+          "example_id": "by_cell_type_violin",
+          "plugin_id": "metacell_qc_plot",
+          "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/by_cell_type_violin.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "histogram_thresholds",
+          "name": "Histograms with thresholds",
+          "variant": "histogram_thresholds",
+          "preset": "recommended",
+          "example_id": "histogram_thresholds",
+          "plugin_id": "metacell_qc_plot",
+          "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/histogram_thresholds.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "from_cells",
+          "name": "Metrics computed from cells",
+          "variant": "from_cells",
+          "preset": "recommended",
+          "example_id": "from_cells",
+          "plugin_id": "metacell_qc_plot",
+          "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/from_cells.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
+      "id": "module_network_plot",
+      "engine_plugin_id": "module_network_plot",
+      "name": "Module Hub Network",
+      "short_name": "Module Hub Network",
+      "description": "Hub-gene co-expression network per module from an edge table, sized by kME or connectivity.",
+      "aliases": [
+        "WGCNA network",
+        "hub genes",
+        "co-expression network"
+      ],
+      "categories": [
+        "Network"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "gene_expression",
+        "network"
+      ],
+      "tasks": [
+        "network",
+        "gene_clustering"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "source",
+          "target"
+        ],
+        "optional_roles": [
+          "weight",
+          "group"
+        ],
+        "accepted_types": {
+          "source": "categorical",
+          "target": "categorical",
+          "weight": "numeric",
+          "group": "categorical"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Hub genes of all modules",
+          "short_description": "Top 10 hub genes per module by kME in one force-directed layout; nodes sized by kME, edges by weight.",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/module_network_plot/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "separate_modules",
+          "name": "One panel per module",
+          "short_description": "Each module laid out on its own, edges in the module colour and only the five strongest hubs labelled.",
+          "representative_example": "separate_modules",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "separate_modules"
+          ],
+          "preview_asset": "plugins/module_network_plot/all_examples_gallery/separate_modules.png"
+        },
+        {
+          "id": "connectivity_kk",
+          "name": "Connectivity hubs with cross-module edges",
+          "short_description": "Three modules ranked by intramodular connectivity in a Kamada-Kawai layout; weak interferon-monocyte edges are kept.",
+          "representative_example": "connectivity_kk",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "connectivity_kk"
+          ],
+          "preview_asset": "plugins/module_network_plot/all_examples_gallery/connectivity_kk.png"
+        },
+        {
+          "id": "edges_only",
+          "name": "Edge table only",
+          "short_description": "Without a node table: modules come from the edge table and hubs are ranked and sized by summed within-module edge weight",
+          "representative_example": "edges_only",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "edges_only"
+          ],
+          "preview_asset": "plugins/module_network_plot/all_examples_gallery/edges_only.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Hub genes of all modules",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "module_network_plot",
+          "preview_asset": "plugins/module_network_plot/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "separate_modules",
+          "name": "One panel per module",
+          "variant": "separate_modules",
+          "preset": "recommended",
+          "example_id": "separate_modules",
+          "plugin_id": "module_network_plot",
+          "preview_asset": "plugins/module_network_plot/all_examples_gallery/separate_modules.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "connectivity_kk",
+          "name": "Connectivity hubs with cross-module edges",
+          "variant": "connectivity_kk",
+          "preset": "recommended",
+          "example_id": "connectivity_kk",
+          "plugin_id": "module_network_plot",
+          "preview_asset": "plugins/module_network_plot/all_examples_gallery/connectivity_kk.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "edges_only",
+          "name": "Edge table only",
+          "variant": "edges_only",
+          "preset": "recommended",
+          "example_id": "edges_only",
+          "plugin_id": "module_network_plot",
+          "preview_asset": "plugins/module_network_plot/all_examples_gallery/edges_only.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
+      "id": "module_trait_heatmap",
+      "engine_plugin_id": "module_trait_heatmap",
+      "name": "Module-Trait Heatmap",
+      "short_name": "Module-Trait Heatmap",
+      "description": "Correlation of co-expression module eigengenes with traits, with r and p in the cells.",
+      "aliases": [
+        "WGCNA module trait",
+        "eigengene correlation",
+        "module trait relationship"
+      ],
+      "categories": [
+        "Heatmap"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "gene_expression",
+        "network"
+      ],
+      "tasks": [
+        "correlation",
+        "gene_clustering"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "feature",
+          "metadata"
+        ],
+        "optional_roles": [
+          "pvalue"
+        ],
+        "accepted_types": {
+          "feature": "categorical",
+          "metadata": "numeric",
+          "pvalue": "numeric"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Module-trait correlations",
+          "short_description": "Pearson correlation of each module eigengene with condition, cell-type indicators and metacell size; stars give BH-adjus",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "r_and_p_values",
+          "name": "r and p in each cell",
+          "short_description": "Spearman r with the adjusted p below it, fixed module order and clustered traits.",
+          "representative_example": "r_and_p_values",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "r_and_p_values"
+          ],
+          "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/r_and_p_values.png"
+        },
+        {
+          "id": "group_mean_z",
+          "name": "Mean eigengene by cell type",
+          "short_description": "Mean eigengene per cell type, Z-scored across cell types (no test).",
+          "representative_example": "group_mean_z",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "group_mean_z"
+          ],
+          "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/group_mean_z.png"
+        },
+        {
+          "id": "precomputed_long",
+          "name": "Precomputed correlations",
+          "short_description": "A long module x trait table with r, p and adjusted p; text only where adjusted p < 0.05.",
+          "representative_example": "precomputed_long",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "precomputed_long"
+          ],
+          "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/precomputed_long.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Module-trait correlations",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "module_trait_heatmap",
+          "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "r_and_p_values",
+          "name": "r and p in each cell",
+          "variant": "r_and_p_values",
+          "preset": "recommended",
+          "example_id": "r_and_p_values",
+          "plugin_id": "module_trait_heatmap",
+          "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/r_and_p_values.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "group_mean_z",
+          "name": "Mean eigengene by cell type",
+          "variant": "group_mean_z",
+          "preset": "recommended",
+          "example_id": "group_mean_z",
+          "plugin_id": "module_trait_heatmap",
+          "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/group_mean_z.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "precomputed_long",
+          "name": "Precomputed correlations",
+          "variant": "precomputed_long",
+          "preset": "recommended",
+          "example_id": "precomputed_long",
+          "plugin_id": "module_trait_heatmap",
+          "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/precomputed_long.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
       "id": "nomogram_plot",
       "engine_plugin_id": "nomogram_plot",
       "name": "Nomogram Scales",
@@ -11170,6 +12529,379 @@
           "example_id": "variants_only",
           "plugin_id": "protein_variant_plot",
           "preview_asset": "plugins/protein_variant_plot/all_examples_gallery/variants_only.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pseudotime_curve_plot",
+      "engine_plugin_id": "pseudotime_curve_plot",
+      "name": "Pseudotime Gene Curves",
+      "short_name": "Pseudotime Gene Curves",
+      "description": "Fitted expression curves along pseudotime per gene, lineage or module, over the cells.",
+      "aliases": [
+        "pseudotime curves",
+        "gene trends",
+        "expression along trajectory"
+      ],
+      "categories": [
+        "Dimension"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "trajectory",
+        "gene_expression"
+      ],
+      "tasks": [
+        "trajectory",
+        "expression_pattern"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "feature",
+          "expression"
+        ],
+        "optional_roles": [
+          "group"
+        ],
+        "accepted_types": {
+          "feature": "categorical",
+          "expression": "numeric",
+          "group": "categorical"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Basic: genes on two lineages",
+          "short_description": "One panel per gene with the GAM curve and 95% band of each lineage over the cells coloured by cell type.",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "genes_by_lineage",
+          "name": "Order of genes on each lineage",
+          "short_description": "One panel per lineage with several genes overlaid, showing the sequence in which they switch on and off.",
+          "representative_example": "genes_by_lineage",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "genes_by_lineage"
+          ],
+          "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/genes_by_lineage.png"
+        },
+        {
+          "id": "module_trends",
+          "name": "Module trends",
+          "short_description": "The 40 strongest genes clustered into modules by their z-scored curves; thin lines are genes, thick lines the module mea",
+          "representative_example": "module_trends",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "module_trends"
+          ],
+          "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/module_trends.png"
+        },
+        {
+          "id": "fitted_curves",
+          "name": "Pre-fitted curves with bands",
+          "short_description": "Curves and standard errors from an earlier fit drawn without the cells, with 99% pointwise bands.",
+          "representative_example": "fitted_curves",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "fitted_curves"
+          ],
+          "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/fitted_curves.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Basic: genes on two lineages",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "pseudotime_curve_plot",
+          "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "genes_by_lineage",
+          "name": "Order of genes on each lineage",
+          "variant": "genes_by_lineage",
+          "preset": "recommended",
+          "example_id": "genes_by_lineage",
+          "plugin_id": "pseudotime_curve_plot",
+          "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/genes_by_lineage.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "module_trends",
+          "name": "Module trends",
+          "variant": "module_trends",
+          "preset": "recommended",
+          "example_id": "module_trends",
+          "plugin_id": "pseudotime_curve_plot",
+          "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/module_trends.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "fitted_curves",
+          "name": "Pre-fitted curves with bands",
+          "variant": "fitted_curves",
+          "preset": "recommended",
+          "example_id": "fitted_curves",
+          "plugin_id": "pseudotime_curve_plot",
+          "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/fitted_curves.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pseudotime_gene_heatmap",
+      "engine_plugin_id": "pseudotime_gene_heatmap",
+      "name": "Pseudotime Gene Heatmap",
+      "short_name": "Pseudotime Gene Heatmap",
+      "description": "Genes that change along pseudotime, binned per lineage and split into expression modules.",
+      "aliases": [
+        "pseudotime heatmap",
+        "gene dynamics heatmap",
+        "trajectory gene modules"
+      ],
+      "categories": [
+        "Heatmap"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "trajectory",
+        "gene_expression"
+      ],
+      "tasks": [
+        "trajectory",
+        "expression_pattern",
+        "gene_clustering"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "feature",
+          "expression"
+        ],
+        "optional_roles": [
+          "group"
+        ],
+        "accepted_types": {
+          "feature": "categorical",
+          "expression": "numeric",
+          "group": "categorical"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "branches",
+          "name": "Two branches with marks and module terms",
+          "short_description": "Macrophage lineage flipped so both branches start in the middle; TF and surface tick columns, top genes called out and e",
+          "representative_example": "branches",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 2
+          },
+          "legacy_ids": [
+            "branches"
+          ],
+          "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/branches.png"
+        },
+        {
+          "id": "basic",
+          "name": "Basic: one lineage with cell-type bar",
+          "short_description": "Genes fitted along the macrophage lineage, split into six modules that peak in order, with the dominant cell type of eac",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "fitted_curves",
+          "name": "Pre-fitted curves, 0-1 scaling",
+          "short_description": "Curves fitted elsewhere (gene, lineage, pseudotime, fit) drawn without refitting; modules by hierarchical clustering and",
+          "representative_example": "fitted_curves",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "fitted_curves"
+          ],
+          "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/fitted_curves.png"
+        },
+        {
+          "id": "long_input",
+          "name": "Long-format cells, loess fit",
+          "short_description": "One row per cell, lineage and gene; loess smoothing on 60 bins, every gene name printed, legends below.",
+          "representative_example": "long_input",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "long_input"
+          ],
+          "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/long_input.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Basic: one lineage with cell-type bar",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "pseudotime_gene_heatmap",
+          "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "branches",
+          "name": "Two branches with marks and module terms",
+          "variant": "branches",
+          "preset": "recommended",
+          "example_id": "branches",
+          "plugin_id": "pseudotime_gene_heatmap",
+          "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/branches.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "fitted_curves",
+          "name": "Pre-fitted curves, 0-1 scaling",
+          "variant": "fitted_curves",
+          "preset": "recommended",
+          "example_id": "fitted_curves",
+          "plugin_id": "pseudotime_gene_heatmap",
+          "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/fitted_curves.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "long_input",
+          "name": "Long-format cells, loess fit",
+          "variant": "long_input",
+          "preset": "recommended",
+          "example_id": "long_input",
+          "plugin_id": "pseudotime_gene_heatmap",
+          "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/long_input.png",
           "parameters": {},
           "gallery_visible": true
         }
@@ -12168,6 +13900,219 @@
           "example_id": "protein",
           "plugin_id": "sequence_alignment_plot",
           "preview_asset": "plugins/sequence_alignment_plot/all_examples_gallery/protein.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
+      "id": "signaling_role_plot",
+      "engine_plugin_id": "signaling_role_plot",
+      "name": "Signaling Role Plot",
+      "short_name": "Signaling Role Plot",
+      "description": "Outgoing and incoming signaling strength per cell group and pathway as a heatmap or scatter.",
+      "aliases": [
+        "signaling role",
+        "sender receiver role",
+        "outgoing incoming"
+      ],
+      "categories": [
+        "Heatmap"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "network"
+      ],
+      "tasks": [
+        "network",
+        "ranking"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "source",
+          "target"
+        ],
+        "optional_roles": [
+          "weight",
+          "condition"
+        ],
+        "accepted_types": {
+          "source": "categorical",
+          "target": "categorical",
+          "weight": "numeric",
+          "condition": "categorical"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Outgoing signaling patterns by condition",
+          "short_description": "Pathways x groups, row-scaled per condition; top bars = total outgoing strength per group, right bars = per pathway.",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "incoming_single",
+          "name": "Incoming signaling patterns",
+          "short_description": "Receiving role of each group per pathway in one condition.",
+          "representative_example": "incoming_single",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "incoming_single"
+          ],
+          "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/incoming_single.png"
+        },
+        {
+          "id": "role_scatter",
+          "name": "Dominant senders and receivers",
+          "short_description": "Total outgoing vs incoming strength per group; point size = number of interactions.",
+          "representative_example": "role_scatter",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "role_scatter"
+          ],
+          "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/role_scatter.png"
+        },
+        {
+          "id": "scatter_comparison",
+          "name": "Role shifts between conditions",
+          "short_description": "Arrows from Control to Mutant position of each group.",
+          "representative_example": "scatter_comparison",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "scatter_comparison"
+          ],
+          "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/scatter_comparison.png"
+        },
+        {
+          "id": "role_table",
+          "name": "Overall roles from a role table",
+          "short_description": "Pre-computed role table (group, pathway, outgoing, incoming, condition) drawn as overall (sum) roles, top 12 pathways.",
+          "representative_example": "role_table",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 5
+          },
+          "legacy_ids": [
+            "role_table"
+          ],
+          "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/role_table.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Outgoing signaling patterns by condition",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "signaling_role_plot",
+          "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "incoming_single",
+          "name": "Incoming signaling patterns",
+          "variant": "incoming_single",
+          "preset": "recommended",
+          "example_id": "incoming_single",
+          "plugin_id": "signaling_role_plot",
+          "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/incoming_single.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "role_scatter",
+          "name": "Dominant senders and receivers",
+          "variant": "role_scatter",
+          "preset": "recommended",
+          "example_id": "role_scatter",
+          "plugin_id": "signaling_role_plot",
+          "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/role_scatter.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "scatter_comparison",
+          "name": "Role shifts between conditions",
+          "variant": "scatter_comparison",
+          "preset": "recommended",
+          "example_id": "scatter_comparison",
+          "plugin_id": "signaling_role_plot",
+          "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/scatter_comparison.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "role_table",
+          "name": "Overall roles from a role table",
+          "variant": "role_table",
+          "preset": "recommended",
+          "example_id": "role_table",
+          "plugin_id": "signaling_role_plot",
+          "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/role_table.png",
           "parameters": {},
           "gallery_visible": true
         }
@@ -13497,6 +15442,404 @@
       "version": "1.0.0"
     },
     {
+      "id": "trajectory_dim_plot",
+      "engine_plugin_id": "trajectory_dim_plot",
+      "name": "Trajectory Embedding",
+      "short_name": "Trajectory Embedding",
+      "description": "Embedding coloured by pseudotime or group with lineage curves, graph, velocity arrows and outlines.",
+      "aliases": [
+        "pseudotime UMAP",
+        "lineage curves",
+        "trajectory graph",
+        "velocity arrows"
+      ],
+      "categories": [
+        "Dimension"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "trajectory"
+      ],
+      "tasks": [
+        "trajectory"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "x_embedding",
+          "y_embedding"
+        ],
+        "optional_roles": [
+          "group",
+          "weight"
+        ],
+        "accepted_types": {
+          "x_embedding": "numeric",
+          "y_embedding": "numeric",
+          "group": "categorical",
+          "weight": "numeric"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Pseudotime with lineage curves",
+          "short_description": "Cells coloured by pseudotime, two fitted lineage curves with arrows, root and terminal states marked.",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "group_graph",
+          "name": "Group connectivity graph",
+          "short_description": "Cell types as nodes at their median position, edges weighted by connectivity, weights above 0.1 printed.",
+          "representative_example": "group_graph",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "group_graph"
+          ],
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/group_graph.png"
+        },
+        {
+          "id": "velocity_grid",
+          "name": "Velocity arrows on a grid",
+          "short_description": "Per-cell velocity averaged on a 20 x 20 grid; grid points with kernel mass below 6 are left empty (Gaussian kernel), wit",
+          "representative_example": "velocity_grid",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "velocity_grid"
+          ],
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/velocity_grid.png"
+        },
+        {
+          "id": "loess_lineages",
+          "name": "Lineages fitted through pseudotime",
+          "short_description": "A loess curve through the cells of each pseudotime column, whiskers join each cell to its fitted position.",
+          "representative_example": "loess_lineages",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 4
+          },
+          "legacy_ids": [
+            "loess_lineages"
+          ],
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/loess_lineages.png"
+        },
+        {
+          "id": "principal_graph",
+          "name": "Principal graph on pseudotime",
+          "short_description": "Edges of a learned tree drawn as segments over cells coloured by pseudotime scaled to 0-1.",
+          "representative_example": "principal_graph",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 5
+          },
+          "legacy_ids": [
+            "principal_graph"
+          ],
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/principal_graph.png"
+        },
+        {
+          "id": "transitions_custom",
+          "name": "Directed transitions and cell arrows",
+          "short_description": "Transition probabilities drawn as arrows between cell types, 350 per-cell velocity arrows, legend below.",
+          "representative_example": "transitions_custom",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 6
+          },
+          "legacy_ids": [
+            "transitions_custom"
+          ],
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/transitions_custom.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Pseudotime with lineage curves",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "trajectory_dim_plot",
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "group_graph",
+          "name": "Group connectivity graph",
+          "variant": "group_graph",
+          "preset": "recommended",
+          "example_id": "group_graph",
+          "plugin_id": "trajectory_dim_plot",
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/group_graph.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "velocity_grid",
+          "name": "Velocity arrows on a grid",
+          "variant": "velocity_grid",
+          "preset": "recommended",
+          "example_id": "velocity_grid",
+          "plugin_id": "trajectory_dim_plot",
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/velocity_grid.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "loess_lineages",
+          "name": "Lineages fitted through pseudotime",
+          "variant": "loess_lineages",
+          "preset": "recommended",
+          "example_id": "loess_lineages",
+          "plugin_id": "trajectory_dim_plot",
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/loess_lineages.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "principal_graph",
+          "name": "Principal graph on pseudotime",
+          "variant": "principal_graph",
+          "preset": "recommended",
+          "example_id": "principal_graph",
+          "plugin_id": "trajectory_dim_plot",
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/principal_graph.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "transitions_custom",
+          "name": "Directed transitions and cell arrows",
+          "variant": "transitions_custom",
+          "preset": "recommended",
+          "example_id": "transitions_custom",
+          "plugin_id": "trajectory_dim_plot",
+          "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/transitions_custom.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
+      "id": "trajectory_method_grid",
+      "engine_plugin_id": "trajectory_method_grid",
+      "name": "Trajectory Method Grid",
+      "short_name": "Trajectory Method Grid",
+      "description": "Grid of embeddings comparing trajectory methods (rows) and start points (columns).",
+      "aliases": [
+        "trajectory comparison",
+        "root comparison",
+        "method comparison grid"
+      ],
+      "categories": [
+        "Dimension"
+      ],
+      "analysis_contexts": [
+        "single_cell",
+        "trajectory"
+      ],
+      "tasks": [
+        "trajectory",
+        "sample_comparison"
+      ],
+      "data_requirements": {
+        "required_roles": [
+          "x_embedding",
+          "y_embedding"
+        ],
+        "optional_roles": [
+          "group"
+        ],
+        "accepted_types": {
+          "x_embedding": "numeric",
+          "y_embedding": "numeric",
+          "group": "categorical"
+        }
+      },
+      "parameter_groups": [
+        "data_mapping",
+        "marks",
+        "colors",
+        "labels",
+        "legend",
+        "axes",
+        "theme",
+        "layout",
+        "statistics",
+        "export"
+      ],
+      "presets": [
+        {
+          "id": "recommended",
+          "name": "Recommended"
+        },
+        {
+          "id": "publication",
+          "name": "Publication"
+        },
+        {
+          "id": "minimal",
+          "name": "Minimal"
+        },
+        {
+          "id": "blank",
+          "name": "Blank"
+        },
+        {
+          "id": "large_dataset",
+          "name": "Large dataset"
+        }
+      ],
+      "variants": [
+        {
+          "id": "basic",
+          "name": "Four methods, two roots",
+          "short_description": "Rows are methods, columns the group reference plus one pseudotime panel per root; a panel whose root group does not have",
+          "representative_example": "basic",
+          "gallery": {
+            "visible": true,
+            "section": "recommended",
+            "order": 1
+          },
+          "legacy_ids": [
+            "basic"
+          ],
+          "preview_asset": "plugins/trajectory_method_grid/all_examples_gallery/basic.png"
+        },
+        {
+          "id": "shared_scale",
+          "name": "Shared pseudotime scale",
+          "short_description": "Two methods on one unscaled colour bar, so the range of each method can be compared; nothing is hidden.",
+          "representative_example": "shared_scale",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 2
+          },
+          "legacy_ids": [
+            "shared_scale"
+          ],
+          "preview_asset": "plugins/trajectory_method_grid/all_examples_gallery/shared_scale.png"
+        },
+        {
+          "id": "method_scale_custom",
+          "name": "Scaled per method, custom layout",
+          "short_description": "Pseudotime rescaled once per method (both roots share the range), reference column, outlines and median subtitles off, r",
+          "representative_example": "method_scale_custom",
+          "gallery": {
+            "visible": true,
+            "section": "more",
+            "order": 3
+          },
+          "legacy_ids": [
+            "method_scale_custom"
+          ],
+          "preview_asset": "plugins/trajectory_method_grid/all_examples_gallery/method_scale_custom.png"
+        }
+      ],
+      "demos": [
+        {
+          "id": "basic",
+          "name": "Four methods, two roots",
+          "variant": "basic",
+          "preset": "recommended",
+          "example_id": "basic",
+          "plugin_id": "trajectory_method_grid",
+          "preview_asset": "plugins/trajectory_method_grid/all_examples_gallery/basic.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "shared_scale",
+          "name": "Shared pseudotime scale",
+          "variant": "shared_scale",
+          "preset": "recommended",
+          "example_id": "shared_scale",
+          "plugin_id": "trajectory_method_grid",
+          "preview_asset": "plugins/trajectory_method_grid/all_examples_gallery/shared_scale.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "method_scale_custom",
+          "name": "Scaled per method, custom layout",
+          "variant": "method_scale_custom",
+          "preset": "recommended",
+          "example_id": "method_scale_custom",
+          "plugin_id": "trajectory_method_grid",
+          "preview_asset": "plugins/trajectory_method_grid/all_examples_gallery/method_scale_custom.png",
+          "parameters": {},
+          "gallery_visible": true
+        }
+      ],
+      "legacy_presets": {},
+      "recommendation_rules": [],
+      "entrypoint": "plot.R",
+      "language": "R",
+      "status": "beta",
+      "version": "1.0.0"
+    },
+    {
       "id": "treemap_plot",
       "engine_plugin_id": "treemap_plot",
       "name": "Treemap Plot",
@@ -14067,7 +16410,7 @@
         "preset": "recommended"
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/basic_umap.png"
     },
     {
       "plugin_id": "advanced_dim_plot",
@@ -14084,7 +16427,7 @@
         }
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/bg_condition.png"
     },
     {
       "plugin_id": "advanced_dim_plot",
@@ -14101,7 +16444,7 @@
         }
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/bg_cutoff.png"
     },
     {
       "plugin_id": "advanced_dim_plot",
@@ -14132,7 +16475,7 @@
         }
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/cluster_composition_ring.png"
     },
     {
       "plugin_id": "advanced_dim_plot",
@@ -14214,7 +16557,7 @@
         "preset": "recommended"
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/ellipse_mark.png"
     },
     {
       "plugin_id": "advanced_dim_plot",
@@ -14273,7 +16616,7 @@
         "preset": "recommended"
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/highlight_cells.png"
     },
     {
       "plugin_id": "advanced_dim_plot",
@@ -14396,7 +16739,7 @@
         "preset": "recommended"
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/split_samples.png"
     },
     {
       "plugin_id": "advanced_dim_plot",
@@ -14424,7 +16767,7 @@
         "preset": "recommended"
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/group_names_insitu.png"
     },
     {
       "plugin_id": "advanced_dim_plot",
@@ -14438,7 +16781,7 @@
         "preset": "recommended"
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/numbered_from_zero.png"
     },
     {
       "plugin_id": "advanced_dim_plot",
@@ -14449,7 +16792,7 @@
       "classification": "parameter",
       "maps_to": null,
       "parameter_group": "labels",
-      "preview_asset": null
+      "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/background_legend_off.png"
     },
     {
       "plugin_id": "advanced_feature_plot",
@@ -14932,6 +17275,146 @@
       "preview_asset": "plugins/bland_altman_plot/all_examples_gallery/percent.png"
     },
     {
+      "plugin_id": "cell_communication_heatmap",
+      "family_id": "cell_communication_heatmap",
+      "example_id": "basic",
+      "label": "Interaction counts by condition",
+      "plot_type": "matrix",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "cell_communication_heatmap",
+      "family_id": "cell_communication_heatmap",
+      "example_id": "strength_single",
+      "label": "Interaction strength with values",
+      "plot_type": "matrix",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "strength_single",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/strength_single.png"
+    },
+    {
+      "plugin_id": "cell_communication_heatmap",
+      "family_id": "cell_communication_heatmap",
+      "example_id": "differential",
+      "label": "Differential interaction strength",
+      "plot_type": "differential",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "differential",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/differential.png"
+    },
+    {
+      "plugin_id": "cell_communication_heatmap",
+      "family_id": "cell_communication_heatmap",
+      "example_id": "lr_bubble",
+      "label": "Ligand-receptor bubbles by pathway",
+      "plot_type": "bubble",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "lr_bubble",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/lr_bubble.png"
+    },
+    {
+      "plugin_id": "cell_communication_heatmap",
+      "family_id": "cell_communication_heatmap",
+      "example_id": "lr_bubble_comparison",
+      "label": "Macrophage signals in two conditions",
+      "plot_type": "bubble",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "lr_bubble_comparison",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/cell_communication_heatmap/all_examples_gallery/lr_bubble_comparison.png"
+    },
+    {
+      "plugin_id": "cell_communication_network",
+      "family_id": "cell_communication_network",
+      "example_id": "basic",
+      "label": "Number of interactions by condition",
+      "plot_type": "circle",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/cell_communication_network/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "cell_communication_network",
+      "family_id": "cell_communication_network",
+      "example_id": "strength_single",
+      "label": "Strongest links in one condition",
+      "plot_type": "circle",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "strength_single",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/cell_communication_network/all_examples_gallery/strength_single.png"
+    },
+    {
+      "plugin_id": "cell_communication_network",
+      "family_id": "cell_communication_network",
+      "example_id": "differential",
+      "label": "Differential number of interactions",
+      "plot_type": "differential",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "differential",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/cell_communication_network/all_examples_gallery/differential.png"
+    },
+    {
+      "plugin_id": "cell_communication_network",
+      "family_id": "cell_communication_network",
+      "example_id": "pathway_panels",
+      "label": "Pathway networks by condition",
+      "plot_type": "circle",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "pathway_panels",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/cell_communication_network/all_examples_gallery/pathway_panels.png"
+    },
+    {
+      "plugin_id": "cell_communication_network",
+      "family_id": "cell_communication_network",
+      "example_id": "chord",
+      "label": "Chord diagram of CXCL and CCL",
+      "plot_type": "chord",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "chord",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/cell_communication_network/all_examples_gallery/chord.png"
+    },
+    {
       "plugin_id": "circular_bar_plot",
       "family_id": "circular_bar_plot",
       "example_id": "basic",
@@ -15341,6 +17824,62 @@
       },
       "parameter_group": null,
       "preview_asset": "plugins/combo_bar_line_plot/all_examples_gallery/long.png"
+    },
+    {
+      "plugin_id": "composition_test_dotplot",
+      "family_id": "composition_test_dotplot",
+      "example_id": "basic",
+      "label": "Per-cell Fisher test",
+      "plot_type": "fisher",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "composition_test_dotplot",
+      "family_id": "composition_test_dotplot",
+      "example_id": "stars_percent",
+      "label": "Stars and percentages, clustered rows",
+      "plot_type": "fisher",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "stars_percent",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/stars_percent.png"
+    },
+    {
+      "plugin_id": "composition_test_dotplot",
+      "family_id": "composition_test_dotplot",
+      "example_id": "sample_replicates",
+      "label": "Sample-level test with replicates",
+      "plot_type": "sample_logit_t",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "sample_replicates",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/sample_replicates.png"
+    },
+    {
+      "plugin_id": "composition_test_dotplot",
+      "family_id": "composition_test_dotplot",
+      "example_id": "count_matrix",
+      "label": "Count matrix, Ro/e",
+      "plot_type": "fisher",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "count_matrix",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/composition_test_dotplot/all_examples_gallery/count_matrix.png"
     },
     {
       "plugin_id": "den_plot",
@@ -15911,7 +18450,7 @@
         "preset": "recommended"
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/group_heatmap/all_examples_gallery/hierarchical_dotplot.png"
     },
     {
       "plugin_id": "group_heatmap",
@@ -15925,7 +18464,7 @@
         "preset": "recommended"
       },
       "parameter_group": null,
-      "preview_asset": null
+      "preview_asset": "plugins/group_heatmap/all_examples_gallery/dotplot_annotation_colors.png"
     },
     {
       "plugin_id": "gsea_pathway_heatmap",
@@ -17273,6 +19812,230 @@
       "preview_asset": "plugins/manhattan_qq_plot/all_examples_gallery/qq.png"
     },
     {
+      "plugin_id": "metacell_dim_plot",
+      "family_id": "metacell_dim_plot",
+      "example_id": "basic",
+      "label": "Metacells on the cell embedding",
+      "plot_type": "basic",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "metacell_dim_plot",
+      "family_id": "metacell_dim_plot",
+      "example_id": "purity_links",
+      "label": "Purity with cell-to-metacell lines",
+      "plot_type": "purity_links",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "purity_links",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/purity_links.png"
+    },
+    {
+      "plugin_id": "metacell_dim_plot",
+      "family_id": "metacell_dim_plot",
+      "example_id": "precomputed_centroids",
+      "label": "Precomputed metacell table",
+      "plot_type": "precomputed_centroids",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "precomputed_centroids",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/precomputed_centroids.png"
+    },
+    {
+      "plugin_id": "metacell_dim_plot",
+      "family_id": "metacell_dim_plot",
+      "example_id": "custom_style",
+      "label": "Monocyte lineage, styled",
+      "plot_type": "custom_style",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "custom_style",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/metacell_dim_plot/all_examples_gallery/custom_style.png"
+    },
+    {
+      "plugin_id": "metacell_qc_plot",
+      "family_id": "metacell_qc_plot",
+      "example_id": "basic",
+      "label": "Metacell QC per sample",
+      "plot_type": "basic",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "metacell_qc_plot",
+      "family_id": "metacell_qc_plot",
+      "example_id": "by_cell_type_violin",
+      "label": "By cell type and condition",
+      "plot_type": "by_cell_type_violin",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "by_cell_type_violin",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/by_cell_type_violin.png"
+    },
+    {
+      "plugin_id": "metacell_qc_plot",
+      "family_id": "metacell_qc_plot",
+      "example_id": "histogram_thresholds",
+      "label": "Histograms with thresholds",
+      "plot_type": "histogram_thresholds",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "histogram_thresholds",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/histogram_thresholds.png"
+    },
+    {
+      "plugin_id": "metacell_qc_plot",
+      "family_id": "metacell_qc_plot",
+      "example_id": "from_cells",
+      "label": "Metrics computed from cells",
+      "plot_type": "from_cells",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "from_cells",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/metacell_qc_plot/all_examples_gallery/from_cells.png"
+    },
+    {
+      "plugin_id": "module_network_plot",
+      "family_id": "module_network_plot",
+      "example_id": "basic",
+      "label": "Hub genes of all modules",
+      "plot_type": "basic",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/module_network_plot/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "module_network_plot",
+      "family_id": "module_network_plot",
+      "example_id": "separate_modules",
+      "label": "One panel per module",
+      "plot_type": "separate_modules",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "separate_modules",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/module_network_plot/all_examples_gallery/separate_modules.png"
+    },
+    {
+      "plugin_id": "module_network_plot",
+      "family_id": "module_network_plot",
+      "example_id": "connectivity_kk",
+      "label": "Connectivity hubs with cross-module edges",
+      "plot_type": "connectivity_kk",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "connectivity_kk",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/module_network_plot/all_examples_gallery/connectivity_kk.png"
+    },
+    {
+      "plugin_id": "module_network_plot",
+      "family_id": "module_network_plot",
+      "example_id": "edges_only",
+      "label": "Edge table only",
+      "plot_type": "edges_only",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "edges_only",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/module_network_plot/all_examples_gallery/edges_only.png"
+    },
+    {
+      "plugin_id": "module_trait_heatmap",
+      "family_id": "module_trait_heatmap",
+      "example_id": "basic",
+      "label": "Module-trait correlations",
+      "plot_type": "basic",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "module_trait_heatmap",
+      "family_id": "module_trait_heatmap",
+      "example_id": "r_and_p_values",
+      "label": "r and p in each cell",
+      "plot_type": "r_and_p_values",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "r_and_p_values",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/r_and_p_values.png"
+    },
+    {
+      "plugin_id": "module_trait_heatmap",
+      "family_id": "module_trait_heatmap",
+      "example_id": "group_mean_z",
+      "label": "Mean eigengene by cell type",
+      "plot_type": "group_mean_z",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "group_mean_z",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/group_mean_z.png"
+    },
+    {
+      "plugin_id": "module_trait_heatmap",
+      "family_id": "module_trait_heatmap",
+      "example_id": "precomputed_long",
+      "label": "Precomputed correlations",
+      "plot_type": "precomputed_long",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "precomputed_long",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/module_trait_heatmap/all_examples_gallery/precomputed_long.png"
+    },
+    {
       "plugin_id": "nomogram_plot",
       "family_id": "nomogram_plot",
       "example_id": "basic",
@@ -17397,6 +20160,118 @@
       },
       "parameter_group": null,
       "preview_asset": "plugins/protein_variant_plot/all_examples_gallery/variants_only.png"
+    },
+    {
+      "plugin_id": "pseudotime_curve_plot",
+      "family_id": "pseudotime_curve_plot",
+      "example_id": "basic",
+      "label": "Basic: genes on two lineages",
+      "plot_type": "pseudotime_curve_plot",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "pseudotime_curve_plot",
+      "family_id": "pseudotime_curve_plot",
+      "example_id": "genes_by_lineage",
+      "label": "Order of genes on each lineage",
+      "plot_type": "pseudotime_curve_plot",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "genes_by_lineage",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/genes_by_lineage.png"
+    },
+    {
+      "plugin_id": "pseudotime_curve_plot",
+      "family_id": "pseudotime_curve_plot",
+      "example_id": "module_trends",
+      "label": "Module trends",
+      "plot_type": "pseudotime_curve_plot",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "module_trends",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/module_trends.png"
+    },
+    {
+      "plugin_id": "pseudotime_curve_plot",
+      "family_id": "pseudotime_curve_plot",
+      "example_id": "fitted_curves",
+      "label": "Pre-fitted curves with bands",
+      "plot_type": "pseudotime_curve_plot",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "fitted_curves",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/pseudotime_curve_plot/all_examples_gallery/fitted_curves.png"
+    },
+    {
+      "plugin_id": "pseudotime_gene_heatmap",
+      "family_id": "pseudotime_gene_heatmap",
+      "example_id": "basic",
+      "label": "Basic: one lineage with cell-type bar",
+      "plot_type": "pseudotime_gene_heatmap",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "pseudotime_gene_heatmap",
+      "family_id": "pseudotime_gene_heatmap",
+      "example_id": "branches",
+      "label": "Two branches with marks and module terms",
+      "plot_type": "pseudotime_gene_heatmap",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "branches",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/branches.png"
+    },
+    {
+      "plugin_id": "pseudotime_gene_heatmap",
+      "family_id": "pseudotime_gene_heatmap",
+      "example_id": "fitted_curves",
+      "label": "Pre-fitted curves, 0-1 scaling",
+      "plot_type": "pseudotime_gene_heatmap",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "fitted_curves",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/fitted_curves.png"
+    },
+    {
+      "plugin_id": "pseudotime_gene_heatmap",
+      "family_id": "pseudotime_gene_heatmap",
+      "example_id": "long_input",
+      "label": "Long-format cells, loess fit",
+      "plot_type": "pseudotime_gene_heatmap",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "long_input",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/pseudotime_gene_heatmap/all_examples_gallery/long_input.png"
     },
     {
       "plugin_id": "quadrant_correlation_scatter",
@@ -17621,6 +20496,76 @@
       },
       "parameter_group": null,
       "preview_asset": "plugins/sequence_alignment_plot/all_examples_gallery/protein.png"
+    },
+    {
+      "plugin_id": "signaling_role_plot",
+      "family_id": "signaling_role_plot",
+      "example_id": "basic",
+      "label": "Outgoing signaling patterns by condition",
+      "plot_type": "heatmap",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "signaling_role_plot",
+      "family_id": "signaling_role_plot",
+      "example_id": "incoming_single",
+      "label": "Incoming signaling patterns",
+      "plot_type": "heatmap",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "incoming_single",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/incoming_single.png"
+    },
+    {
+      "plugin_id": "signaling_role_plot",
+      "family_id": "signaling_role_plot",
+      "example_id": "role_scatter",
+      "label": "Dominant senders and receivers",
+      "plot_type": "scatter",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "role_scatter",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/role_scatter.png"
+    },
+    {
+      "plugin_id": "signaling_role_plot",
+      "family_id": "signaling_role_plot",
+      "example_id": "scatter_comparison",
+      "label": "Role shifts between conditions",
+      "plot_type": "scatter",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "scatter_comparison",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/scatter_comparison.png"
+    },
+    {
+      "plugin_id": "signaling_role_plot",
+      "family_id": "signaling_role_plot",
+      "example_id": "role_table",
+      "label": "Overall roles from a role table",
+      "plot_type": "heatmap",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "role_table",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/signaling_role_plot/all_examples_gallery/role_table.png"
     },
     {
       "plugin_id": "spatial_region_plot",
@@ -17982,6 +20927,132 @@
       },
       "parameter_group": null,
       "preview_asset": "plugins/threshold_matrix_heatmap/all_examples_gallery/params.png"
+    },
+    {
+      "plugin_id": "trajectory_dim_plot",
+      "family_id": "trajectory_dim_plot",
+      "example_id": "basic",
+      "label": "Pseudotime with lineage curves",
+      "plot_type": "basic",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "trajectory_dim_plot",
+      "family_id": "trajectory_dim_plot",
+      "example_id": "group_graph",
+      "label": "Group connectivity graph",
+      "plot_type": "group_graph",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "group_graph",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/group_graph.png"
+    },
+    {
+      "plugin_id": "trajectory_dim_plot",
+      "family_id": "trajectory_dim_plot",
+      "example_id": "velocity_grid",
+      "label": "Velocity arrows on a grid",
+      "plot_type": "velocity_grid",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "velocity_grid",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/velocity_grid.png"
+    },
+    {
+      "plugin_id": "trajectory_dim_plot",
+      "family_id": "trajectory_dim_plot",
+      "example_id": "loess_lineages",
+      "label": "Lineages fitted through pseudotime",
+      "plot_type": "loess_lineages",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "loess_lineages",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/loess_lineages.png"
+    },
+    {
+      "plugin_id": "trajectory_dim_plot",
+      "family_id": "trajectory_dim_plot",
+      "example_id": "principal_graph",
+      "label": "Principal graph on pseudotime",
+      "plot_type": "principal_graph",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "principal_graph",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/principal_graph.png"
+    },
+    {
+      "plugin_id": "trajectory_dim_plot",
+      "family_id": "trajectory_dim_plot",
+      "example_id": "transitions_custom",
+      "label": "Directed transitions and cell arrows",
+      "plot_type": "transitions_custom",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "transitions_custom",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/trajectory_dim_plot/all_examples_gallery/transitions_custom.png"
+    },
+    {
+      "plugin_id": "trajectory_method_grid",
+      "family_id": "trajectory_method_grid",
+      "example_id": "basic",
+      "label": "Four methods, two roots",
+      "plot_type": "basic",
+      "classification": "demo",
+      "maps_to": {
+        "variant": "basic",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/trajectory_method_grid/all_examples_gallery/basic.png"
+    },
+    {
+      "plugin_id": "trajectory_method_grid",
+      "family_id": "trajectory_method_grid",
+      "example_id": "shared_scale",
+      "label": "Shared pseudotime scale",
+      "plot_type": "shared_scale",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "shared_scale",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/trajectory_method_grid/all_examples_gallery/shared_scale.png"
+    },
+    {
+      "plugin_id": "trajectory_method_grid",
+      "family_id": "trajectory_method_grid",
+      "example_id": "method_scale_custom",
+      "label": "Scaled per method, custom layout",
+      "plot_type": "method_scale_custom",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "method_scale_custom",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": "plugins/trajectory_method_grid/all_examples_gallery/method_scale_custom.png"
     },
     {
       "plugin_id": "treemap_plot",

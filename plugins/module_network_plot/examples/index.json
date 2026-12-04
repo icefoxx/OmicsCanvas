@@ -1,0 +1,76 @@
+{
+  "plugin_id": "module_network_plot",
+  "examples": [
+    {
+      "id": "basic",
+      "label": "Hub genes of all modules",
+      "plugin_id": "module_network_plot",
+      "plot_type": "basic",
+      "mode": "together",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/edges.csv",
+        "nodes": "input/nodes.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/module_network_plot/plot.R --input plugins/module_network_plot/examples/basic/input/edges.csv --nodes plugins/module_network_plot/examples/basic/input/nodes.csv --params plugins/module_network_plot/examples/basic/params.json --output /tmp/module_network_plot_basic_out"
+      },
+      "blurb": "Top 10 hub genes per module by kME in one force-directed layout; nodes sized by kME, edges by weight.",
+      "howto": "module_layout=together \u00b7 top_n=10 \u00b7 node_size_by=kme"
+    },
+    {
+      "id": "separate_modules",
+      "label": "One panel per module",
+      "plugin_id": "module_network_plot",
+      "plot_type": "separate_modules",
+      "mode": "separate",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/edges.csv",
+        "nodes": "input/nodes.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/module_network_plot/plot.R --input plugins/module_network_plot/examples/separate_modules/input/edges.csv --nodes plugins/module_network_plot/examples/separate_modules/input/nodes.csv --params plugins/module_network_plot/examples/separate_modules/params.json --output /tmp/module_network_plot_separate_modules_out"
+      },
+      "blurb": "Each module laid out on its own, edges in the module colour and only the five strongest hubs labelled.",
+      "howto": "module_layout=separate \u00b7 edge_color_by=module \u00b7 label_top_n=5"
+    },
+    {
+      "id": "connectivity_kk",
+      "label": "Connectivity hubs with cross-module edges",
+      "plugin_id": "module_network_plot",
+      "plot_type": "connectivity_kk",
+      "mode": "together",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/edges.csv",
+        "nodes": "input/nodes.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/module_network_plot/plot.R --input plugins/module_network_plot/examples/connectivity_kk/input/edges.csv --nodes plugins/module_network_plot/examples/connectivity_kk/input/nodes.csv --params plugins/module_network_plot/examples/connectivity_kk/params.json --output /tmp/module_network_plot_connectivity_kk_out"
+      },
+      "blurb": "Three modules ranked by intramodular connectivity in a Kamada-Kawai layout; weak interferon-monocyte edges are kept.",
+      "howto": "hub_rank_by=connectivity \u00b7 layout_algorithm=kk \u00b7 cross_module_edges=true"
+    },
+    {
+      "id": "edges_only",
+      "label": "Edge table only",
+      "plugin_id": "module_network_plot",
+      "plot_type": "edges_only",
+      "mode": "together",
+      "params": "params.json",
+      "inputs": {
+        "input": "input/edges.csv"
+      },
+      "expected": "expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/module_network_plot/plot.R --input plugins/module_network_plot/examples/edges_only/input/edges.csv --params plugins/module_network_plot/examples/edges_only/params.json --output /tmp/module_network_plot_edges_only_out"
+      },
+      "blurb": "Without a node table: modules come from the edge table and hubs are ranked and sized by summed within-module edge weight; stress layout with components packed in a grid.",
+      "howto": "no --nodes \u00b7 hub_rank_by falls back to connectivity \u00b7 layout_algorithm=stress"
+    }
+  ]
+}

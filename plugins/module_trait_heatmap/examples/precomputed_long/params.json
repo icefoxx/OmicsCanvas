@@ -1,0 +1,10 @@
+{
+  "input_mode": "long",
+  "module_column": "module",
+  "trait_column": "trait",
+  "value_column": "r",
+  "pvalue_column": "p_val",
+  "padj_column": "p_val_adj",
+  "nonsig_text_hide": true,
+  "legend_title": "r"
+}

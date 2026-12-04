@@ -1,0 +1,24 @@
+{
+  "input_mode": "samples",
+  "trait_columns": [
+    "condition",
+    "cell_type",
+    "size",
+    "log10_umi"
+  ],
+  "cell_text": "r_p",
+  "correlation_method": "spearman",
+  "cluster_rows": false,
+  "row_order": [
+    "turquoise",
+    "blue",
+    "yellow",
+    "green",
+    "red",
+    "brown",
+    "black"
+  ],
+  "cluster_columns": true,
+  "width": 8.5,
+  "height": 6
+}

@@ -1,0 +1,17 @@
+{
+  "id": "transitions_custom",
+  "label": "Directed transitions and cell arrows",
+  "plugin_id": "trajectory_dim_plot",
+  "plot_type": "transitions_custom",
+  "mode": "custom",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells.csv",
+    "group_edges": "input/transitions.csv",
+    "velocity": "input/velocity.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/trajectory_dim_plot/plot.R --input plugins/trajectory_dim_plot/examples/transitions_custom/input/cells.csv --group_edges plugins/trajectory_dim_plot/examples/transitions_custom/input/transitions.csv --velocity plugins/trajectory_dim_plot/examples/transitions_custom/input/velocity.csv --params plugins/trajectory_dim_plot/examples/transitions_custom/params.json --output /tmp/trajectory_dim_plot_transitions_custom"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "pathway_panels",
+  "label": "Pathway networks by condition",
+  "plugin_id": "cell_communication_network",
+  "plot_type": "circle",
+  "mode": "circle",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/cell_communication_network/plot.R --input plugins/cell_communication_network/examples/pathway_panels/input/interactions.csv --group_sizes plugins/cell_communication_network/examples/pathway_panels/input/group_sizes.csv --params plugins/cell_communication_network/examples/pathway_panels/params.json --output /tmp/cell_communication_network_pathway_panels"
+  },
+  "blurb": "One row per pathway (CCL, VEGF, SPP1), one column per condition, shared scale.",
+  "howto": "split_pathways=true; pathways_include=[CCL, VEGF, SPP1]; measure=strength"
+}

@@ -1,0 +1,31 @@
+{
+  "x_column": "UMAP_1",
+  "y_column": "UMAP_2",
+  "group_column": "cell_type",
+  "metacell_column": "metacell",
+  "groups_include": [
+    "Classical monocytes",
+    "Non-classical monocytes",
+    "Macrophages",
+    "cDC2"
+  ],
+  "group_order": [
+    "Classical monocytes",
+    "Non-classical monocytes",
+    "Macrophages",
+    "cDC2"
+  ],
+  "palette": "Dark 3",
+  "links_show": true,
+  "link_color_by": "group",
+  "link_alpha": 0.25,
+  "metacell_size_min": 2,
+  "metacell_size_max": 8,
+  "point_alpha": 0.35,
+  "legend_position": "bottom",
+  "title": "Myeloid metacells",
+  "xlab": "UMAP 1",
+  "ylab": "UMAP 2",
+  "width": 7,
+  "height": 7
+}

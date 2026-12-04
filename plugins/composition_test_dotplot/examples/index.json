@@ -1,0 +1,80 @@
+{
+  "plugin_id": "composition_test_dotplot",
+  "examples": [
+    {
+      "id": "basic",
+      "label": "Per-cell Fisher test",
+      "plugin_id": "composition_test_dotplot",
+      "plot_type": "fisher",
+      "mode": "cells",
+      "params": "../examples/basic/params.json",
+      "inputs": {
+        "input": "input/cells_by_condition.csv"
+      },
+      "expected": "../examples/basic/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/composition_test_dotplot/plot.R --input plugins/composition_test_dotplot/examples/basic/input/cells_by_condition.csv --params plugins/composition_test_dotplot/examples/basic/params.json --output /tmp/composition_test_dotplot_basic_out"
+      },
+      "bundle": "../examples/basic",
+      "blurb": "Ten cell types in three conditions: log2 odds ratio as colour, -log10 BH-adjusted p as dot size, cell totals in the margins.",
+      "howto": "input_mode=cells \u00b7 row_column=cell_type \u00b7 column_column=condition \u00b7 stat_method=fisher"
+    },
+    {
+      "id": "stars_percent",
+      "label": "Stars and percentages, clustered rows",
+      "plugin_id": "composition_test_dotplot",
+      "plot_type": "fisher",
+      "mode": "cells",
+      "params": "../examples/stars_percent/params.json",
+      "inputs": {
+        "input": "input/cells_by_condition.csv"
+      },
+      "expected": "../examples/stars_percent/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/composition_test_dotplot/plot.R --input plugins/composition_test_dotplot/examples/stars_percent/input/cells_by_condition.csv --params plugins/composition_test_dotplot/examples/stars_percent/params.json --output /tmp/composition_test_dotplot_stars_percent_out"
+      },
+      "bundle": "../examples/stars_percent",
+      "card_group": "more",
+      "blurb": "Equal-size dots with the share of each cell type per condition written inside, stars for adjusted p, faded non-significant cells and clustered rows.",
+      "howto": "size_by=none \u00b7 stars_show=true \u00b7 cell_text=percent_column \u00b7 nonsig_alpha=0.35 \u00b7 cluster_rows=true"
+    },
+    {
+      "id": "sample_replicates",
+      "label": "Sample-level test with replicates",
+      "plugin_id": "composition_test_dotplot",
+      "plot_type": "sample_logit_t",
+      "mode": "cells",
+      "params": "../examples/sample_replicates/params.json",
+      "inputs": {
+        "input": "input/cells_by_condition.csv"
+      },
+      "expected": "../examples/sample_replicates/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/composition_test_dotplot/plot.R --input plugins/composition_test_dotplot/examples/sample_replicates/input/cells_by_condition.csv --params plugins/composition_test_dotplot/examples/sample_replicates/params.json --output /tmp/composition_test_dotplot_sample_replicates_out"
+      },
+      "bundle": "../examples/sample_replicates",
+      "card_group": "more",
+      "blurb": "Same cells tested at the sample level (three replicates per condition): only the consistent shifts stay significant; the one-sample plasmacytoid DC spike does not.",
+      "howto": "stat_method=sample_logit_t \u00b7 sample_column=sample \u00b7 stars_show=true"
+    },
+    {
+      "id": "count_matrix",
+      "label": "Count matrix, Ro/e",
+      "plugin_id": "composition_test_dotplot",
+      "plot_type": "fisher",
+      "mode": "matrix",
+      "params": "../examples/count_matrix/params.json",
+      "inputs": {
+        "input": "input/cluster_tissue_counts.csv"
+      },
+      "expected": "../examples/count_matrix/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/composition_test_dotplot/plot.R --input plugins/composition_test_dotplot/examples/count_matrix/input/cluster_tissue_counts.csv --params plugins/composition_test_dotplot/examples/count_matrix/params.json --output /tmp/composition_test_dotplot_count_matrix_out"
+      },
+      "bundle": "../examples/count_matrix",
+      "card_group": "more",
+      "blurb": "Clusters x tissues count matrix: observed/expected ratio as colour, counts in the cells, rows and columns clustered.",
+      "howto": "input_mode=matrix \u00b7 effect_metric=roe \u00b7 cell_text=count \u00b7 cluster_rows=true \u00b7 cluster_columns=true \u00b7 min_row_sum=50"
+    }
+  ]
+}

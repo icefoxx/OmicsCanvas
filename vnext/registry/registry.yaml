@@ -217,6 +217,63 @@ skills:
   entrypoint: plot.R
   language: R
   status: beta
+- id: cell_communication_heatmap
+  version: 1.0.0
+  family: matrix
+  name: Cell Communication Heatmap
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - category
+  - group
+  - pvalue
+  - source
+  - target
+  - value
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
+- id: cell_communication_network
+  version: 1.0.0
+  family: network
+  name: Cell Communication Network
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - category
+  - pvalue
+  - source
+  - target
+  - value
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
 - id: circular_bar_plot
   version: 1.0.0
   family: group_comparison
@@ -492,6 +549,31 @@ skills:
   entrypoint: plot.R
   language: R
   status: stable
+- id: composition_test_dotplot
+  version: 1.0.0
+  family: group_comparison
+  name: Composition Enrichment Dot Matrix
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - id
+  - sample
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
 - id: den_plot
   version: 1.0.0
   family: matrix
@@ -1540,6 +1622,117 @@ skills:
   entrypoint: plot.R
   language: R
   status: beta
+- id: metacell_dim_plot
+  version: 1.0.0
+  family: embedding
+  name: Metacell Dim Plot
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - group
+  - size
+  - x
+  - y
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
+- id: metacell_qc_plot
+  version: 1.0.0
+  family: group_comparison
+  name: Metacell QC Plot
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - annotation
+  - feature
+  - group
+  - size
+  - split
+  - value
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
+- id: module_network_plot
+  version: 1.0.0
+  family: network
+  name: Module Hub Network
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - group
+  - id
+  - source
+  - target
+  - weight
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
+- id: module_trait_heatmap
+  version: 1.0.0
+  family: correlation
+  name: Module-Trait Heatmap
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - adjusted_pvalue
+  - group
+  - pvalue
+  - value
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
 - id: nomogram_plot
   version: 1.0.0
   family: multi_panel
@@ -1639,6 +1832,62 @@ skills:
     legacy_params: true
     vnext_migrated: true
   curated: true
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
+- id: pseudotime_curve_plot
+  version: 1.0.0
+  family: matrix
+  name: Pseudotime Curve Plot
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - feature
+  - group
+  - id
+  - se
+  - value
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
+- id: pseudotime_gene_heatmap
+  version: 1.0.0
+  family: matrix
+  name: Pseudotime Gene Heatmap
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - annotation
+  - feature
+  - id
+  - se
+  - value
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
   guardrails: []
   entrypoint: plot.R
   language: R
@@ -1852,6 +2101,35 @@ skills:
   entrypoint: plot.R
   language: R
   status: beta
+- id: signaling_role_plot
+  version: 1.0.0
+  family: matrix
+  name: Signaling Role Plot
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - category
+  - group
+  - pvalue
+  - source
+  - target
+  - value
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
 - id: spatial_region_plot
   version: 1.0.0
   family: matrix
@@ -2061,6 +2339,62 @@ skills:
   entrypoint: plot.R
   language: R
   status: experimental
+- id: trajectory_dim_plot
+  version: 1.0.0
+  family: embedding
+  name: Trajectory Embedding
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - group
+  - id
+  - value
+  - x
+  - y
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
+- id: trajectory_method_grid
+  version: 1.0.0
+  family: embedding
+  name: Trajectory Method Grid
+  aliases: []
+  accepts:
+  - table
+  required_semantics: []
+  optional_semantics:
+  - group
+  - id
+  - value
+  - x
+  - y
+  statistics: {}
+  capabilities:
+    interactive: false
+    statistics: false
+    export_svg: true
+    export_pdf: true
+    export_png: true
+    legacy_params: true
+    vnext_migrated: true
+  curated: false
+  guardrails: []
+  entrypoint: plot.R
+  language: R
+  status: beta
 - id: treemap_plot
   version: 1.0.0
   family: composition

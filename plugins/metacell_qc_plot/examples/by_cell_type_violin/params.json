@@ -1,0 +1,9 @@
+{
+  "input_mode": "metacells",
+  "group_column": "cell_type",
+  "split_column": "condition",
+  "plot_type": "violin",
+  "compactness_threshold": 1.2,
+  "width": 11,
+  "height": 5.4
+}

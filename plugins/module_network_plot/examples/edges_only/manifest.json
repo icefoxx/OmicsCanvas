@@ -1,0 +1,15 @@
+{
+  "id": "edges_only",
+  "label": "Edge table only",
+  "plugin_id": "module_network_plot",
+  "plot_type": "edges_only",
+  "mode": "together",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/edges.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/module_network_plot/plot.R --input plugins/module_network_plot/examples/edges_only/input/edges.csv --params plugins/module_network_plot/examples/edges_only/params.json --output /tmp/module_network_plot_edges_only_out"
+  }
+}

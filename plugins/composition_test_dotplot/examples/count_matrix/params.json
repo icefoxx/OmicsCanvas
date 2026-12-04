@@ -1,0 +1,12 @@
+{
+  "input_mode": "matrix",
+  "row_id_column": "cluster",
+  "effect_metric": "roe",
+  "cell_text": "count",
+  "cluster_rows": true,
+  "cluster_columns": true,
+  "min_row_sum": 50,
+  "title": "Cluster distribution across tissues (Ro/e)",
+  "width": 7,
+  "height": 6.5
+}

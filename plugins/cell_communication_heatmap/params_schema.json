@@ -1,0 +1,450 @@
+{
+  "data_mapping": {
+    "input_mode": {
+      "type": "select",
+      "label": "Input table",
+      "default": "auto",
+      "help": "interactions: one row per sender, receiver and ligand-receptor pair (counts and strengths are computed); aggregated: one row per sender-receiver pair with a ready value; auto: detected from the column names.",
+      "options": [
+        "auto",
+        "aggregated",
+        "interactions"
+      ]
+    },
+    "source_column": {
+      "type": "column",
+      "label": "Sender column",
+      "default": "",
+      "help": "Sending cell group. Empty: source, sender, from."
+    },
+    "target_column": {
+      "type": "column",
+      "label": "Receiver column",
+      "default": "",
+      "help": "Receiving cell group. Empty: target, receiver, to."
+    },
+    "value_column": {
+      "type": "column",
+      "label": "Probability column",
+      "default": "",
+      "help": "Communication probability per row (interactions) or the ready value (aggregated). Empty: prob, probability, weight, strength, score, value, count."
+    },
+    "pvalue_column": {
+      "type": "column",
+      "label": "P-value column",
+      "default": "",
+      "help": "Permutation p-value per interaction; rows above pvalue_threshold are dropped. Empty: pval, pvalue, p_value. Missing: all rows kept."
+    },
+    "pathway_column": {
+      "type": "column",
+      "label": "Pathway column",
+      "default": "",
+      "help": "Signaling pathway of each interaction. Empty: pathway_name, pathway, signaling."
+    },
+    "interaction_column": {
+      "type": "column",
+      "label": "Ligand-receptor label column",
+      "default": "",
+      "help": "Label of each ligand-receptor pair (bubble mode rows). Empty: interaction_name_2, interaction_name; else ligand - receptor."
+    },
+    "ligand_column": {
+      "type": "column",
+      "label": "Ligand column",
+      "default": "",
+      "help": "Used to build pair labels when no label column exists. Empty: ligand."
+    },
+    "receptor_column": {
+      "type": "column",
+      "label": "Receptor column",
+      "default": "",
+      "help": "Used to build pair labels when no label column exists. Empty: receptor."
+    },
+    "condition_column": {
+      "type": "column",
+      "label": "Condition column",
+      "default": "",
+      "help": "Condition (dataset) of each row, also read in the group size table. Empty: condition, datasets, dataset. Missing: one condition."
+    },
+    "condition_order": {
+      "type": "string_array",
+      "label": "Conditions",
+      "default": [],
+      "help": "Conditions to show, in order; the first is the reference for differences. Empty: all, in table order."
+    }
+  },
+  "statistics": {
+    "plot_type": {
+      "type": "select",
+      "label": "Plot type",
+      "default": "matrix",
+      "help": "matrix: sender x receiver heatmap per condition; differential: second minus first condition; bubble: ligand-receptor pairs x sender -> receiver (needs the interaction table).",
+      "options": [
+        "matrix",
+        "differential",
+        "bubble"
+      ]
+    },
+    "measure": {
+      "type": "select",
+      "label": "Measure",
+      "default": "count",
+      "help": "count: number of significant ligand-receptor pairs; strength: sum of communication probabilities (matrix and differential).",
+      "options": [
+        "count",
+        "strength"
+      ]
+    },
+    "normalize": {
+      "type": "select",
+      "label": "Normalise per condition",
+      "default": "none",
+      "help": "total: divide each condition by its total (matrix and differential), so conditions with different cell numbers compare as shares.",
+      "options": [
+        "none",
+        "total"
+      ]
+    },
+    "pvalue_threshold": {
+      "type": "number",
+      "label": "P-value threshold",
+      "default": 0.05,
+      "help": "Keep interactions with p <= this value (raw permutation p-value). Only for input_mode = interactions with a p-value column.",
+      "min": 0.0001,
+      "max": 1,
+      "step": 0.005
+    },
+    "min_cells": {
+      "type": "integer",
+      "label": "Minimum cells per group",
+      "default": 10,
+      "help": "Groups with fewer cells in any shown condition are removed from all conditions. Needs the group_sizes table.",
+      "min": 0,
+      "max": 1000,
+      "step": 1
+    },
+    "groups_include": {
+      "type": "string_array",
+      "label": "Groups to keep",
+      "default": [],
+      "help": "Keep only interactions between these cell groups. Empty: all."
+    },
+    "groups_exclude": {
+      "type": "string_array",
+      "label": "Groups to drop",
+      "default": [],
+      "help": "Remove interactions involving these cell groups."
+    },
+    "group_order": {
+      "type": "string_array",
+      "label": "Group order",
+      "default": [],
+      "help": "Order of the cell groups. Empty: order of the group size table, else of the data."
+    },
+    "pathways_include": {
+      "type": "string_array",
+      "label": "Pathways to keep",
+      "default": [],
+      "help": "Keep only these signaling pathways. Empty: all."
+    },
+    "pathways_exclude": {
+      "type": "string_array",
+      "label": "Pathways to drop",
+      "default": [],
+      "help": "Remove these signaling pathways."
+    },
+    "sources_include": {
+      "type": "string_array",
+      "label": "Senders",
+      "default": [],
+      "help": "Only these sending groups (rows, or bubble columns), in this order. Empty: all."
+    },
+    "targets_include": {
+      "type": "string_array",
+      "label": "Receivers",
+      "default": [],
+      "help": "Only these receiving groups (columns, or bubble columns), in this order. Empty: all."
+    },
+    "top_n": {
+      "type": "integer",
+      "label": "Ligand-receptor pairs",
+      "default": 25,
+      "help": "Bubble mode: show the N pairs with the highest probability.",
+      "min": 1,
+      "max": 200,
+      "step": 1
+    }
+  },
+  "layout": {
+    "split_pathways": {
+      "type": "boolean",
+      "label": "Group rows by pathway",
+      "default": false,
+      "help": "Bubble mode: one block of rows per pathway, labelled on the left."
+    },
+    "cluster_rows": {
+      "type": "boolean",
+      "label": "Cluster senders",
+      "default": false,
+      "help": "Order senders by hierarchical clustering of the summed matrix (matrix and differential)."
+    },
+    "cluster_columns": {
+      "type": "boolean",
+      "label": "Cluster receivers",
+      "default": false,
+      "help": "Order receivers by hierarchical clustering of the summed matrix (matrix and differential)."
+    },
+    "marginal_bar_show": {
+      "type": "boolean",
+      "label": "Marginal bars",
+      "default": true,
+      "help": "Bars of the column sums (incoming, top) and row sums (outgoing, right); signed in differential mode."
+    }
+  },
+  "marks": {
+    "show_value": {
+      "type": "boolean",
+      "label": "Show values",
+      "default": false,
+      "help": "Write the value in each non-empty cell (matrix and differential)."
+    },
+    "value_text_size": {
+      "type": "number",
+      "label": "Value text size",
+      "default": 7,
+      "help": "Font size of cell values (pt); needs show_value.",
+      "min": 4,
+      "max": 16,
+      "step": 0.5
+    },
+    "border_color": {
+      "type": "color",
+      "label": "Cell border colour",
+      "default": "#FFFFFF",
+      "help": "Colour of the lines between cells (matrix and differential)."
+    },
+    "point_size": {
+      "type": "number",
+      "label": "Largest bubble",
+      "default": 4,
+      "help": "Bubble size for p < 0.01; 0.01-0.05 is drawn at 65% (bubble mode).",
+      "min": 1,
+      "max": 12,
+      "step": 0.25
+    }
+  },
+  "colors": {
+    "heatmap_palette": {
+      "type": "select",
+      "label": "Value palette",
+      "default": "auto",
+      "help": "Colour scale of counts, strengths or probabilities. auto: Reds for matrices, Spectral (blue low, red high) for bubbles.",
+      "options": [
+        "auto",
+        "Viridis",
+        "Reds",
+        "OrRd",
+        "YlOrRd",
+        "BuGn",
+        "GnBu",
+        "Blues",
+        "Purples",
+        "Spectral"
+      ]
+    },
+    "low_color": {
+      "type": "color",
+      "label": "Decrease colour",
+      "default": "#2166AC",
+      "help": "Negative differences (plot_type = differential)."
+    },
+    "mid_color": {
+      "type": "color",
+      "label": "No-change colour",
+      "default": "#FFFFFF",
+      "help": "Zero difference (plot_type = differential)."
+    },
+    "high_color": {
+      "type": "color",
+      "label": "Increase colour",
+      "default": "#B2182B",
+      "help": "Positive differences (plot_type = differential)."
+    },
+    "na_color": {
+      "type": "color",
+      "label": "Empty cell colour",
+      "default": "#FFFFFF",
+      "help": "Cells without any interaction (matrix and differential)."
+    },
+    "palette": {
+      "type": "select",
+      "label": "Group palette",
+      "default": "Distinct",
+      "help": "Colours of the group bars and annotation strips, in group order (matrix and differential).",
+      "options": [
+        "Distinct",
+        "Set 2",
+        "Dark 3",
+        "Viridis"
+      ]
+    },
+    "group_colors": {
+      "type": "object",
+      "label": "Group colours",
+      "default": {},
+      "help": "Map {group: colour} overriding the palette for single groups."
+    }
+  },
+  "labels": {
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "default": "",
+      "help": "Empty: the measure (Number of interactions, Differential interaction strength, Ligand-receptor communication)."
+    },
+    "title_show": {
+      "type": "boolean",
+      "label": "Show title",
+      "default": true,
+      "help": "Hide to drop the title and its space."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": "Subtitle",
+      "default": "",
+      "help": "Optional line under the title."
+    },
+    "title_size": {
+      "type": "number",
+      "label": "Title size",
+      "default": 13,
+      "help": "Font size of the title (pt).",
+      "min": 6,
+      "max": 30,
+      "step": 0.5
+    },
+    "x_axis_text_size": {
+      "type": "number",
+      "label": "Column label size",
+      "default": 9,
+      "help": "Font size of receiver (or bubble column) labels (pt).",
+      "min": 4,
+      "max": 20,
+      "step": 0.5
+    },
+    "y_axis_text_size": {
+      "type": "number",
+      "label": "Row label size",
+      "default": 9,
+      "help": "Font size of sender (or ligand-receptor) labels (pt).",
+      "min": 4,
+      "max": 20,
+      "step": 0.5
+    },
+    "x_axis_text_angle": {
+      "type": "select",
+      "label": "Column label angle",
+      "default": 90,
+      "help": "Rotation of the column labels (degrees).",
+      "options": [
+        0,
+        45,
+        90
+      ]
+    }
+  },
+  "legend": {
+    "legend_show": {
+      "type": "boolean",
+      "label": "Show legend",
+      "default": true,
+      "help": "Show the legends."
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "Legend position",
+      "default": "right",
+      "help": "Where the legends go.",
+      "options": [
+        "right",
+        "bottom",
+        "top",
+        "left"
+      ]
+    },
+    "legend_title": {
+      "type": "string",
+      "label": "Legend title",
+      "default": "",
+      "help": "Title of the colour scale. Empty: the measure, or Commun. prob. in bubble mode."
+    },
+    "legend_text_size": {
+      "type": "number",
+      "label": "Legend text size",
+      "default": 9,
+      "help": "Font size of legend labels (pt).",
+      "min": 5,
+      "max": 20,
+      "step": 0.5
+    },
+    "legend_title_size": {
+      "type": "number",
+      "label": "Legend title size",
+      "default": 10,
+      "help": "Font size of legend titles (pt).",
+      "min": 5,
+      "max": 24,
+      "step": 0.5
+    }
+  },
+  "theme": {
+    "font_family": {
+      "type": "select",
+      "label": "Font family",
+      "default": "sans",
+      "help": "Font family of all text.",
+      "options": [
+        "sans",
+        "serif",
+        "mono"
+      ]
+    },
+    "base_size": {
+      "type": "number",
+      "label": "Base font size",
+      "default": 11,
+      "help": "Base font size (pt): panel titles and axis text scale with it.",
+      "min": 6,
+      "max": 24,
+      "step": 0.5
+    }
+  },
+  "export": {
+    "width": {
+      "type": "number",
+      "label": "Width",
+      "default": 6.5,
+      "help": "Figure width in inches.",
+      "min": 2,
+      "max": 30,
+      "step": 0.1
+    },
+    "height": {
+      "type": "number",
+      "label": "Height",
+      "default": 5.5,
+      "help": "Figure height in inches.",
+      "min": 2,
+      "max": 30,
+      "step": 0.1
+    },
+    "dpi": {
+      "type": "integer",
+      "label": "PNG resolution",
+      "default": 300,
+      "help": "Dots per inch of result.png.",
+      "min": 72,
+      "max": 1200,
+      "step": 1
+    }
+  }
+}

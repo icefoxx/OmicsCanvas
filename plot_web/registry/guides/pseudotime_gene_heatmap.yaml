@@ -1,0 +1,126 @@
+summary: Show genes that change along pseudotime as fitted expression in pseudotime bins,
+  split into gene modules, with one panel per lineage.
+observation_type: single cells ordered by an inferred pseudotime on one or more lineages,
+  or curves already fitted against pseudotime
+best_for:
+- See the cascade of gene programmes along one trajectory
+- Compare two branches after a fork, starting from their shared root
+- Relate gene modules to cell types and to enriched gene sets
+input_requirements: One per-cell table with a numeric pseudotime (one column per lineage,
+  or a pseudotime column plus a lineage column) and log-normalised expression, wide (one
+  column per gene) or long (gene and expression columns). Alternatively a fitted curve
+  table with gene, lineage, pseudotime and fit. Optional gene set table with term and
+  gene columns.
+learn_more: Each gene is fitted against pseudotime on each lineage (GAM with a spline
+  basis of size spline_df, or loess) and predicted on an even grid of bins. Genes are
+  ranked by deviance explained among those passing the adjusted P cutoff, scaled per
+  row across all panels and clustered into modules numbered by where they peak. Bars
+  above each panel show pseudotime and the most frequent cell group in each bin.
+interpretation:
+- id: rows
+  title: Rows and modules
+  type: direct
+  text: Each row is one gene's fitted curve. Modules are k-means (or hierarchical) clusters
+    of the scaled curves, numbered by mean peak position, so M1 peaks earliest.
+- id: scale
+  title: Colour scale
+  type: direct
+  text: With the default z-score each row is centred and scaled across all panels, so
+    colour shows shape, not magnitude. Use minmax or none to compare levels.
+- id: panels
+  title: Lineage panels
+  type: direct
+  text: Every lineage has the same number of columns but its own pseudotime range;
+    read time from the pseudotime bar, not the column position. Flipped lineages run
+    late to early so two branches meet at their shared start.
+cautions:
+- id: pvalues
+  title: P values are a screen
+  text: Cells are not independent replicates and pseudotime was estimated from the same
+    expression, so nearly every variable gene passes FDR in large data. Rank by deviance
+    explained and confirm with replicate-aware tests before claiming a gene changes.
+- id: trajectory
+  title: Trajectory quality
+  text: The figure is only as good as the pseudotime. A wrong root or branch assignment
+    produces smooth, convincing but wrong curves. No trajectory inference is performed.
+- id: modules
+  title: Modules are a clustering choice
+  text: Changing n_modules splits or merges modules; similar programmes can land in two
+    modules. Check module shapes in the curve plot before naming them.
+- id: bars
+  title: Group bars
+  text: Bars show the most frequent group per bin; mixed bins look pure. They locate
+    cell types along pseudotime, they are not proportions.
+- id: terms
+  title: Module terms
+  text: Terms come from a one-sided hypergeometric test against the supplied gene sets
+    with all fitted genes as universe; many irrelevant sets make some term significant
+    by chance.
+examples:
+- id: basic
+  title: 'Basic: one lineage with cell-type bar'
+  description: Genes fitted along the macrophage lineage, split into six modules that
+    peak in order, with the dominant cell type of each pseudotime bin above.
+  demo_id: basic
+  variant_id: basic
+  scenario: Find the programmes that switch on and off along one trajectory
+  data_note: Synthetic, seeded monocyte-to-macrophage cells; not real data.
+  preview_asset: plugins/pseudotime_gene_heatmap/all_examples_gallery/basic.png
+  mappings:
+    pseudotime_columns:
+    - Lineage1
+    annotation_columns:
+    - cell_type
+- id: branches
+  title: Two branches with marks and module terms
+  description: Macrophage lineage flipped so both branches start in the middle; TF and
+    surface tick columns, top genes called out and enriched gene-set terms per module.
+  demo_id: branches
+  variant_id: branches
+  scenario: Compare two branches after a fork and annotate the modules
+  data_note: Synthetic, seeded monocyte-to-macrophage cells and illustrative gene sets;
+    not real data.
+  preview_asset: plugins/pseudotime_gene_heatmap/all_examples_gallery/branches.png
+  mappings:
+    pseudotime_columns:
+    - Lineage1
+    - Lineage2
+    lineages_flip:
+    - Lineage1
+    annotation_columns:
+    - cell_type
+    - sample
+- id: fitted_curves
+  title: Pre-fitted curves, 0-1 scaling
+  description: Curves fitted elsewhere (gene, lineage, pseudotime, fit) drawn without
+    refitting; modules by hierarchical clustering and chosen genes labelled.
+  demo_id: fitted_curves
+  variant_id: fitted_curves
+  scenario: Draw curves already fitted by another tool
+  data_note: Synthetic noise-free programme curves; not real data.
+  preview_asset: plugins/pseudotime_gene_heatmap/all_examples_gallery/fitted_curves.png
+  mappings:
+    feature_column: gene
+    lineage_column: lineage
+    pseudotime_column: pseudotime
+    fit_column: fit
+- id: long_input
+  title: Long-format cells, loess fit
+  description: One row per cell, lineage and gene; loess smoothing on 60 bins, every
+    gene name printed, legends below.
+  demo_id: long_input
+  variant_id: long_input
+  scenario: Use a tidy per-cell export with a loess smoother
+  data_note: Synthetic, seeded monocyte-to-macrophage cells; not real data.
+  preview_asset: plugins/pseudotime_gene_heatmap/all_examples_gallery/long_input.png
+  mappings:
+    id_column: cell
+    pseudotime_column: pseudotime
+    lineage_column: lineage
+    feature_column: gene
+    value_column: expression
+reporting:
+  base_template: '{family_name}. Report the pseudotime method and lineages, the smoother
+    (GAM spline_df or loess span), number of bins, gene selection (top_n, adjusted P
+    cutoff, BH within lineage), row scaling, module method and number, and the gene
+    sets and test used for module terms.'

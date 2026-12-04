@@ -1,0 +1,19 @@
+group,n_cells,condition
+Fibroblast,820,Control
+LEC,410,Control
+BEC,530,Control
+SMC,260,Control
+Macrophage,640,Control
+DC,180,Control
+T cell,470,Control
+B cell,350,Control
+Neutrophil,14,Control
+Fibroblast,790,Mutant
+LEC,290,Mutant
+BEC,510,Mutant
+SMC,240,Mutant
+Macrophage,910,Mutant
+DC,210,Mutant
+T cell,430,Mutant
+B cell,330,Mutant
+Neutrophil,16,Mutant

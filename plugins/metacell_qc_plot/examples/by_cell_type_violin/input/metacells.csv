@@ -1,0 +1,53 @@
+metacell,sample,condition,cell_type,size,purity,compactness,separation
+Control_1_mc7,Control_1,Control,Classical monocytes,21,0.9524,0.6914,1.4954
+Control_1_mc9,Control_1,Control,Non-classical monocytes,31,0.4839,0.8568,1.4747
+Control_1_mc3,Control_1,Control,cDC2,13,0.8462,0.8652,1.2771
+Control_1_mc13,Control_1,Control,Non-classical monocytes,37,0.9459,0.769,1.4747
+Control_1_mc1,Control_1,Control,Classical monocytes,40,0.95,0.641,1.4954
+Control_1_mc11,Control_1,Control,Classical monocytes,21,1.0,0.8152,2.1778
+Control_1_mc15,Control_1,Control,B cells,21,1.0,0.8276,1.3912
+Control_1_mc12,Control_1,Control,Macrophages,44,0.9773,0.9988,2.7349
+Control_1_mc6,Control_1,Control,B cells,25,1.0,0.6749,1.3912
+Control_1_mc4,Control_1,Control,NK cells,14,1.0,0.6614,1.5586
+Control_1_mc16,Control_1,Control,cDC2,12,0.9167,0.554,1.2771
+Control_1_mc14,Control_1,Control,NK cells,10,1.0,0.5295,1.2256
+Control_1_mc5,Control_1,Control,NK cells,10,1.0,0.957,1.2256
+Control_1_mc2,Control_1,Control,cDC2,6,0.8333,0.65,1.5393
+Control_1_mc8,Control_1,Control,cDC2,4,0.75,0.8527,1.4255
+Control_1_mc10,Control_1,Control,NK cells,11,1.0,0.6598,1.7098
+Control_2_mc15,Control_2,Control,NK cells,18,1.0,0.8125,1.7646
+Control_2_mc7,Control_2,Control,Classical monocytes,25,0.84,0.7399,1.4356
+Control_2_mc10,Control_2,Control,cDC2,13,1.0,0.4809,1.595
+Control_2_mc4,Control_2,Control,Non-classical monocytes,38,0.9211,0.7488,2.1523
+Control_2_mc2,Control_2,Control,NK cells,26,1.0,0.9009,2.222
+Control_2_mc3,Control_2,Control,cDC2,16,0.875,0.8139,1.595
+Control_2_mc14,Control_2,Control,B cells,9,1.0,0.5242,1.3731
+Control_2_mc1,Control_2,Control,B cells,23,1.0,0.5358,1.2786
+Control_2_mc8,Control_2,Control,Classical monocytes,16,1.0,0.9327,1.4883
+Control_2_mc9,Control_2,Control,Classical monocytes,33,0.9697,0.6876,1.4356
+Control_2_mc12,Control_2,Control,Macrophages,22,1.0,0.9432,1.6133
+Control_2_mc11,Control_2,Control,B cells,18,1.0,0.8769,1.2786
+Control_2_mc5,Control_2,Control,Non-classical monocytes,13,0.4615,0.8913,2.0438
+Control_2_mc13,Control_2,Control,NK cells,14,1.0,1.1808,1.7646
+Control_2_mc6,Control_2,Control,Macrophages,16,0.875,0.8609,1.6133
+Mutant_1_mc12,Mutant_1,Mutant,Macrophages,26,0.9615,0.8755,1.6299
+Mutant_1_mc15,Mutant_1,Mutant,Classical monocytes,12,1.0,0.835,1.2878
+Mutant_1_mc3,Mutant_1,Mutant,Macrophages,20,0.8,0.7768,1.6299
+Mutant_1_mc11,Mutant_1,Mutant,B cells,24,1.0,0.7929,1.6488
+Mutant_1_mc1,Mutant_1,Mutant,Classical monocytes,18,0.9444,0.6478,1.0596
+Mutant_1_mc8,Mutant_1,Mutant,Classical monocytes,16,0.75,0.4262,0.9011
+Mutant_1_mc6,Mutant_1,Mutant,NK cells,44,1.0,1.1994,4.1683
+Mutant_1_mc4,Mutant_1,Mutant,Classical monocytes,14,0.9286,0.3423,1.0596
+Mutant_1_mc7,Mutant_1,Mutant,Non-classical monocytes,17,0.8824,0.485,1.3203
+Mutant_1_mc13,Mutant_1,Mutant,cDC2,43,1.0,0.8485,3.0923
+Mutant_1_mc2,Mutant_1,Mutant,Non-classical monocytes,9,0.8889,0.4741,1.1298
+Mutant_1_mc10,Mutant_1,Mutant,B cells,27,1.0,0.7565,1.6488
+Mutant_1_mc14,Mutant_1,Mutant,Classical monocytes,20,0.8,0.6041,0.9011
+Mutant_1_mc9,Mutant_1,Mutant,Non-classical monocytes,14,0.7143,0.6128,1.3968
+Mutant_1_mc5,Mutant_1,Mutant,Non-classical monocytes,6,0.8333,0.8992,1.1298
+Mutant_2_mc6,Mutant_2,Mutant,Non-classical monocytes,46,0.7391,1.0271,2.5737
+Mutant_2_mc5,Mutant_2,Mutant,Macrophages,39,0.7949,1.3196,3.4342
+Mutant_2_mc3,Mutant_2,Mutant,NK cells,29,1.0,1.2936,4.0665
+Mutant_2_mc1,Mutant_2,Mutant,Classical monocytes,32,1.0,1.0847,2.5737
+Mutant_2_mc4,Mutant_2,Mutant,B cells,43,0.9767,1.0664,4.0081
+Mutant_2_mc2,Mutant_2,Mutant,cDC2,31,0.9032,0.9929,3.8317

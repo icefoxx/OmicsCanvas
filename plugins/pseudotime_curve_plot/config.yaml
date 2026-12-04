@@ -1,0 +1,23 @@
+id: pseudotime_curve_plot
+name: Pseudotime Curve Plot
+version: 1.0.0
+description: Fitted expression curves of genes along pseudotime, per lineage, with cells, confidence bands and panels by gene, lineage or gene module.
+language: R
+entrypoint: plot.R
+category: Dimension
+subcategory: Trajectory
+status: beta
+inputs:
+- id: input
+  type: table
+  formats: [csv, tsv, txt]
+  required: true
+  description: Per-cell table (wide or long) or a pre-fitted curve table (gene, lineage, pseudotime, fit, se).
+- id: fit
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+  description: Optional pre-fitted curves drawn over the cells of the per-cell table instead of fitting them.
+outputs: [result.svg, result.pdf, result.png, figure.json, run.log, data_used.csv, points_used.csv, pseudotime_gene_stats.csv]
+runtime:
+  command: Rscript plugins/pseudotime_curve_plot/plot.R --input cells.csv --params params.json --output output_dir [--fit fitted_curves.csv]

@@ -1,0 +1,373 @@
+summary: 'Signaling roles of cell groups: outgoing and incoming communication strength per
+  pathway as a role heatmap, or total outgoing versus incoming strength as a scatter with
+  shifts between conditions.'
+observation_type: ligand-receptor predictions or pre-computed sender/receiver centrality per
+  cell group and pathway
+best_for:
+- Find the dominant senders and receivers of each pathway
+- Compare signaling roles of cell groups between conditions
+- Summarise which groups are communication hubs
+input_requirements: Either the long ligand-receptor table (sender, receiver, probability,
+  p-value, pathway, optional condition) or a role table with group, pathway, outgoing and
+  incoming values and optional condition.
+learn_more: Outgoing strength is the summed probability of a group's significant interactions
+  as sender in a pathway, incoming as receiver. Heatmap rows are scaled to their maximum,
+  so colours compare groups within a pathway; bars give raw totals. The scatter places groups
+  by total outgoing and incoming strength, sized by the number of interactions, with arrows
+  from the first to the second condition.
+interpretation:
+- id: relative
+  title: Relative strength
+  type: derived
+  text: With row_scale each pathway row is divided by its maximum; compare groups within a
+    row and use the right bars for pathway totals.
+- id: scatter
+  title: Role scatter
+  type: derived
+  text: x = total outgoing and y = total incoming strength; point size = significant interactions
+    as sender or receiver (total strength for role-table input).
+- id: arrows
+  title: Role shifts
+  type: derived
+  text: Arrows run from the reference (first) to the second condition on shared axes.
+cautions:
+- id: predicted
+  title: Predicted, not measured
+  text: Links are predicted from co-expression of ligand and receptor genes in each group.
+    They do not show that cells touch, share a niche or signal; spatial or functional data
+    are needed for that.
+- id: pvalue
+  title: Permutation p-values
+  text: The p-value permutes group labels within one pooled sample and says nothing about
+    reproducibility across animals or patients. Rows above pvalue_threshold are dropped and
+    counted in run.log and figure.json.
+- id: cell_numbers
+  title: Group size and detection
+  text: Communication probability rises with group abundance and with genes detected, so large
+    or transcript-rich groups gain links and low-UMI groups look quiet. Check group sizes,
+    use min_cells, and do not read a missing link as absent signalling.
+- id: differential
+  title: Descriptive differences
+  text: Differential views show the second minus the first condition of condition_order without
+    a statistical test. Do not call a change significant from them; with replicates, infer
+    per sample and test across samples.
+- id: scaling
+  title: Row scaling
+  text: Scaled colours hide differences in pathway magnitude and between conditions with different
+    totals; state whether rows were scaled.
+examples:
+- id: basic
+  title: Outgoing signaling patterns
+  description: Compare outgoing pathway roles between conditions
+  demo_id: basic
+  variant_id: basic
+  scenario: Compare outgoing pathway roles between conditions
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/signaling_role_plot/all_examples_gallery/basic.png
+  mappings: &id002
+    source_column: source
+    target_column: target
+    value_column: prob
+    pvalue_column: pval
+    pathway_column: pathway_name
+    condition_column: condition
+- id: incoming_single
+  title: Incoming signaling patterns
+  description: Show which groups receive each pathway
+  demo_id: incoming_single
+  variant_id: incoming_single
+  scenario: Show which groups receive each pathway
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/signaling_role_plot/all_examples_gallery/incoming_single.png
+  mappings: &id001
+    source_column: source
+    target_column: target
+    value_column: prob
+    pvalue_column: pval
+    pathway_column: pathway_name
+- id: role_scatter
+  title: Signaling roles
+  description: Place groups by total outgoing and incoming strength
+  demo_id: role_scatter
+  variant_id: role_scatter
+  scenario: Place groups by total outgoing and incoming strength
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/signaling_role_plot/all_examples_gallery/role_scatter.png
+  mappings: *id001
+- id: scatter_comparison
+  title: Role shifts between conditions
+  description: Show how group roles move from Control to Mutant
+  demo_id: scatter_comparison
+  variant_id: scatter_comparison
+  scenario: Show how group roles move from Control to Mutant
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/signaling_role_plot/all_examples_gallery/scatter_comparison.png
+  mappings: *id002
+- id: role_table
+  title: Pre-computed role table
+  description: Draw overall roles from an exported centrality table
+  demo_id: role_table
+  variant_id: role_table
+  scenario: Draw overall roles from an exported centrality table
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/signaling_role_plot/all_examples_gallery/role_table.png
+  mappings:
+    group_column: group
+    pathway_column: pathway
+    outgoing_column: outgoing
+    incoming_column: incoming
+    condition_column: condition
+customization:
+- label: Input table
+  default: auto
+  help: 'interactions: one row per sender, receiver and ligand-receptor pair (counts and strengths
+    are computed); roles: one row per group and pathway with outgoing/incoming strength; auto:
+    detected from the column names.'
+  parameter: input_mode
+- label: Sender column
+  default: ''
+  help: 'Sending cell group. Empty: source, sender, from. Not used for input_mode = roles.'
+  parameter: source_column
+- label: Receiver column
+  default: ''
+  help: 'Receiving cell group. Empty: target, receiver, to. Not used for input_mode = roles.'
+  parameter: target_column
+- label: Probability column
+  default: ''
+  help: 'Communication probability per interaction (input_mode = interactions). Empty: prob,
+    probability, weight, strength, score, value.'
+  parameter: value_column
+- label: P-value column
+  default: ''
+  help: 'Permutation p-value per interaction; rows above pvalue_threshold are dropped. Empty:
+    pval, pvalue, p_value. Missing: all rows kept. Interaction input only.'
+  parameter: pvalue_column
+- label: Pathway column
+  default: ''
+  help: 'Signaling pathway of each interaction. Empty: pathway_name, pathway, signaling.'
+  parameter: pathway_column
+- label: Condition column
+  default: ''
+  help: 'Condition (dataset) of each row, also read in the group size table. Empty: condition,
+    datasets, dataset. Missing: one condition.'
+  parameter: condition_column
+- label: Conditions
+  default: []
+  help: 'Conditions to show, in order; the first is the reference for differences. Empty:
+    all, in table order.'
+  parameter: condition_order
+- label: Group column
+  default: ''
+  help: 'Cell group of each role row (input_mode = roles). Empty: group, cell_type, identity,
+    cluster.'
+  parameter: group_column
+- label: Outgoing column
+  default: ''
+  help: 'Outgoing (sending) strength per group and pathway (input_mode = roles). Empty: outgoing,
+    outdeg.'
+  parameter: outgoing_column
+- label: Incoming column
+  default: ''
+  help: 'Incoming (receiving) strength per group and pathway (input_mode = roles). Empty:
+    incoming, indeg.'
+  parameter: incoming_column
+- label: Plot type
+  default: heatmap
+  help: 'heatmap: pathways x groups, one panel per condition; scatter: outgoing vs incoming
+    strength per group.'
+  parameter: plot_type
+- label: Role
+  default: outgoing
+  help: 'Heatmap values: outgoing (group as sender), incoming (group as receiver) or overall
+    (sum of both).'
+  parameter: pattern
+- label: Scale each pathway
+  default: true
+  help: 'Heatmap: divide each pathway row by its maximum within a condition (relative strength
+    0-1). Off: raw strengths on one scale.'
+  parameter: row_scale
+- label: P-value threshold
+  default: 0.05
+  help: Keep interactions with p <= this value (raw permutation p-value). Only for input_mode
+    = interactions with a p-value column.
+  parameter: pvalue_threshold
+- label: Minimum cells per group
+  default: 10
+  help: Groups with fewer cells in any shown condition are removed from all conditions. Needs
+    the group_sizes table. Interaction input only.
+  parameter: min_cells
+- label: Groups to keep
+  default: []
+  help: 'Keep only interactions between these cell groups. Empty: all.'
+  parameter: groups_include
+- label: Groups to drop
+  default: []
+  help: Remove interactions involving these cell groups.
+  parameter: groups_exclude
+- label: Group order
+  default: []
+  help: 'Order of the cell groups. Empty: order of the group size table, else of the data.'
+  parameter: group_order
+- label: Pathways to keep
+  default: []
+  help: 'Keep only these signaling pathways. Empty: all.'
+  parameter: pathways_include
+- label: Pathways to drop
+  default: []
+  help: Remove these signaling pathways.
+  parameter: pathways_exclude
+- label: Pathways shown
+  default: 0
+  help: 'Heatmap: keep the N pathways with the highest total strength (0 = all).'
+  parameter: top_n
+- label: Condition comparison
+  default: panels
+  help: 'Scatter with two or more conditions: panels side by side on shared axes, or arrows
+    from the first to the second condition in one panel.'
+  parameter: comparison_layout
+- label: Cluster pathways
+  default: false
+  help: 'Heatmap: order pathways by hierarchical clustering instead of total strength.'
+  parameter: cluster_rows
+- label: Cluster groups
+  default: false
+  help: 'Heatmap: order groups by hierarchical clustering instead of group order.'
+  parameter: cluster_columns
+- label: Marginal bars
+  default: true
+  help: 'Heatmap: total strength per group (top, raw values) and per pathway (right).'
+  parameter: marginal_bar_show
+- label: Largest point
+  default: 6
+  help: 'Scatter: size of the group with the most interactions; the smallest is 35% of it.'
+  parameter: point_size
+- label: Point opacity
+  default: 0.85
+  help: 'Scatter: point opacity (0-1).'
+  parameter: point_alpha
+- label: Arrow size
+  default: 2
+  help: 'Scatter with comparison_layout = arrows: arrowhead length (mm).'
+  parameter: arrow_size
+- label: Arrow colour
+  default: '#262626'
+  help: 'Scatter with comparison_layout = arrows: arrow colour.'
+  parameter: arrow_color
+- label: Heatmap palette
+  default: auto
+  help: 'Heatmap colour scale. auto: BuGn for outgoing, GnBu for incoming, OrRd for overall.'
+  parameter: heatmap_palette
+- label: Empty cell colour
+  default: '#FFFFFF'
+  help: Heatmap cells with zero strength.
+  parameter: na_color
+- label: Pathway bar colour
+  default: '#7F7F7F'
+  help: 'Heatmap: colour of the per-pathway total bars (right).'
+  parameter: bar_color
+- label: Group palette
+  default: Distinct
+  help: Colours of the cell groups, in group order.
+  parameter: palette
+- label: Group colours
+  default: {}
+  help: 'Map {group: colour} overriding the palette for single groups.'
+  parameter: group_colors
+- label: Title
+  default: ''
+  help: 'Empty: Outgoing/Incoming/Overall signaling patterns (heatmap) or Signaling roles
+    (scatter).'
+  parameter: title
+- label: Show title
+  default: true
+  help: Hide to drop the title and its space.
+  parameter: title_show
+- label: Subtitle
+  default: ''
+  help: Optional line under the title.
+  parameter: subtitle
+- label: Title size
+  default: 13
+  help: Font size of the title (pt).
+  parameter: title_size
+- label: X axis title
+  default: ''
+  help: 'Scatter. Empty: Outgoing interaction strength.'
+  parameter: xlab
+- label: Y axis title
+  default: ''
+  help: 'Scatter. Empty: Incoming interaction strength.'
+  parameter: ylab
+- label: Show group labels
+  default: true
+  help: 'Scatter: name each group next to its point.'
+  parameter: label_show
+- label: Group label size
+  default: 3.2
+  help: 'Scatter: size of the group names (ggplot units).'
+  parameter: label_size
+- label: Group name size
+  default: 9
+  help: 'Heatmap: font size of the group names (pt).'
+  parameter: x_axis_text_size
+- label: Pathway name size
+  default: 8
+  help: 'Heatmap: font size of the pathway names (pt).'
+  parameter: y_axis_text_size
+- label: Group name angle
+  default: 90
+  help: 'Heatmap: rotation of the group names (degrees).'
+  parameter: x_axis_text_angle
+- label: Show legend
+  default: true
+  help: Show the legends.
+  parameter: legend_show
+- label: Legend position
+  default: right
+  help: Where the legends go.
+  parameter: legend_position
+- label: Legend title
+  default: ''
+  help: 'Heatmap: colour scale title (empty: Relative strength). Scatter with arrows: condition
+    legend title (empty: Condition).'
+  parameter: legend_title
+- label: Legend text size
+  default: 9
+  help: Font size of legend labels (pt).
+  parameter: legend_text_size
+- label: Legend title size
+  default: 10
+  help: Font size of legend titles (pt).
+  parameter: legend_title_size
+- label: Font family
+  default: sans
+  help: Font family of all text.
+  parameter: font_family
+- label: Base font size
+  default: 11
+  help: 'Base font size (pt): panel titles and axis text scale with it.'
+  parameter: base_size
+- label: Show grid
+  default: false
+  help: 'Scatter: light major grid lines.'
+  parameter: grid_show
+- label: Width
+  default: 6.5
+  help: Figure width in inches.
+  parameter: width
+- label: Height
+  default: 6.5
+  help: Figure height in inches.
+  parameter: height
+- label: PNG resolution
+  default: 300
+  help: Dots per inch of result.png.
+  parameter: dpi
+reporting:
+  base_template: '{family_name}. Report role definition (summed probability or exported centrality),
+    pattern, row scaling, p-value threshold, minimum cells and reference condition.'

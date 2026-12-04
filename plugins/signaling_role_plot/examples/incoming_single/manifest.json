@@ -1,0 +1,18 @@
+{
+  "id": "incoming_single",
+  "label": "Incoming signaling patterns",
+  "plugin_id": "signaling_role_plot",
+  "plot_type": "heatmap",
+  "mode": "heatmap",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/signaling_role_plot/plot.R --input plugins/signaling_role_plot/examples/incoming_single/input/interactions.csv --group_sizes plugins/signaling_role_plot/examples/incoming_single/input/group_sizes.csv --params plugins/signaling_role_plot/examples/incoming_single/params.json --output /tmp/signaling_role_plot_incoming_single"
+  },
+  "blurb": "Receiving role of each group per pathway in one condition.",
+  "howto": "pattern=incoming"
+}

@@ -1,0 +1,12 @@
+{
+  "id_column": "cell",
+  "pseudotime_columns": ["Lineage1", "Lineage2"],
+  "facet_by": "module",
+  "top_n": 40,
+  "n_modules": 6,
+  "facet_ncol": 3,
+  "line_colors": {"Lineage1": "#B2182B", "Lineage2": "#2166AC"},
+  "title": "Module trends: z-scored gene curves and module means",
+  "width": 9,
+  "height": 5.5
+}

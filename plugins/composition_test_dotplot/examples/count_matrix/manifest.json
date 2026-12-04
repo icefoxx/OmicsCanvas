@@ -1,0 +1,15 @@
+{
+  "id": "count_matrix",
+  "label": "Count matrix, Ro/e",
+  "plugin_id": "composition_test_dotplot",
+  "plot_type": "fisher",
+  "mode": "matrix",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cluster_tissue_counts.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/composition_test_dotplot/plot.R --input plugins/composition_test_dotplot/examples/count_matrix/input/cluster_tissue_counts.csv --params plugins/composition_test_dotplot/examples/count_matrix/params.json --output /tmp/composition_test_dotplot_count_matrix_out"
+  }
+}

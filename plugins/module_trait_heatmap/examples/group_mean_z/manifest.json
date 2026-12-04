@@ -1,0 +1,15 @@
+{
+  "id": "group_mean_z",
+  "label": "Mean eigengene by cell type",
+  "plugin_id": "module_trait_heatmap",
+  "plot_type": "group_mean_z",
+  "mode": "group_mean_z",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/metacell_eigengenes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/module_trait_heatmap/plot.R --input plugins/module_trait_heatmap/examples/group_mean_z/input/metacell_eigengenes.csv --params plugins/module_trait_heatmap/examples/group_mean_z/params.json --output /tmp/module_trait_heatmap_group_mean_z_out"
+  }
+}

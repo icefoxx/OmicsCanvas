@@ -1,0 +1,16 @@
+{
+  "id": "basic",
+  "label": "Pseudotime with lineage curves",
+  "plugin_id": "trajectory_dim_plot",
+  "plot_type": "basic",
+  "mode": "pseudotime",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells.csv",
+    "curves": "input/curves.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/trajectory_dim_plot/plot.R --input plugins/trajectory_dim_plot/examples/basic/input/cells.csv --curves plugins/trajectory_dim_plot/examples/basic/input/curves.csv --params plugins/trajectory_dim_plot/examples/basic/params.json --output /tmp/trajectory_dim_plot_basic"
+  }
+}

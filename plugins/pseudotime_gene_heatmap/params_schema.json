@@ -1,0 +1,452 @@
+{
+  "data_mapping": {
+    "input_mode": {
+      "type": "select",
+      "label": "Input shape",
+      "default": "auto",
+      "help": "auto detects: fitted (gene + fit columns, no expression), long (gene + expression columns), else wide (one column per gene). Same figure as the explicit mode it detects.",
+      "options": [
+        "auto",
+        "wide",
+        "long",
+        "fitted"
+      ]
+    },
+    "pseudotime_columns": {
+      "type": "columns",
+      "label": "Pseudotime column per lineage",
+      "default": [],
+      "help": "Several lineage pseudotime columns (Slingshot style, NA for cells off the lineage); each column is one lineage. Overrides pseudotime_column and lineage_column for per-cell input."
+    },
+    "pseudotime_column": {
+      "type": "column",
+      "label": "Pseudotime column",
+      "default": "pseudotime",
+      "help": "Numeric pseudotime (cells, or the grid of a fitted table)."
+    },
+    "lineage_column": {
+      "type": "column",
+      "label": "Lineage column",
+      "default": "",
+      "help": "Lineage of each row; empty = one lineage named after the pseudotime column."
+    },
+    "id_column": {
+      "type": "column",
+      "label": "Cell id column",
+      "default": "",
+      "help": "Cell id; in long input it identifies cells for the group bars. Empty = auto (cell, cell_id, barcode)."
+    },
+    "feature_columns": {
+      "type": "columns",
+      "label": "Gene columns",
+      "default": [],
+      "help": "Wide input: gene columns. Empty = every fully numeric column that is not mapped."
+    },
+    "feature_column": {
+      "type": "column",
+      "label": "Gene column",
+      "default": "gene",
+      "help": "Long or fitted input: gene name column."
+    },
+    "value_column": {
+      "type": "column",
+      "label": "Expression column",
+      "default": "expression",
+      "help": "Long input: expression value column (log-normalised)."
+    },
+    "fit_column": {
+      "type": "column",
+      "label": "Fitted value column",
+      "default": "fit",
+      "help": "Fitted input (or the --fit table): fitted expression column."
+    },
+    "se_column": {
+      "type": "column",
+      "label": "Standard error column",
+      "default": "se",
+      "help": "Fitted input: standard error of the fit (optional)."
+    },
+    "annotation_columns": {
+      "type": "columns",
+      "label": "Cell group bars",
+      "default": [],
+      "help": "Categorical per-cell columns drawn as bars above each lineage (most frequent group per bin). Needs per-cell input."
+    },
+    "lineages_include": {
+      "type": "string_array",
+      "label": "Lineages and order",
+      "default": [],
+      "help": "Lineages to draw, in panel order. Empty = all, in data order."
+    },
+    "features_include": {
+      "type": "string_array",
+      "label": "Genes to draw",
+      "default": [],
+      "help": "Fixed gene list; replaces the top_n / padj_cutoff selection."
+    },
+    "features_exclude": {
+      "type": "string_array",
+      "label": "Genes to drop",
+      "default": [],
+      "help": "Genes removed before fitting and selection."
+    }
+  },
+  "statistics": {
+    "fit_method": {
+      "type": "select",
+      "label": "Smoother",
+      "default": "gam",
+      "help": "gam: mgcv GAM y ~ s(pseudotime, k = spline_df), REML, gives P values. loess: local regression, no P values. Ignored with fitted input.",
+      "options": [
+        "gam",
+        "loess"
+      ]
+    },
+    "spline_df": {
+      "type": "integer",
+      "label": "Spline basis size (k)",
+      "default": 5,
+      "help": "GAM basis dimension; larger = wigglier curves. Only for fit_method = gam.",
+      "min": 3,
+      "max": 20,
+      "step": 1
+    },
+    "loess_span": {
+      "type": "number",
+      "label": "Loess span",
+      "default": 0.75,
+      "help": "Fraction of cells in each local fit; smaller = wigglier. Only for fit_method = loess.",
+      "min": 0.1,
+      "max": 2,
+      "step": 0.05
+    },
+    "n_bins": {
+      "type": "integer",
+      "label": "Pseudotime bins",
+      "default": 100,
+      "help": "Columns per lineage: points of the even pseudotime grid the curves are predicted on (fitted curves are interpolated onto it).",
+      "min": 10,
+      "max": 500,
+      "step": 10
+    },
+    "top_n": {
+      "type": "integer",
+      "label": "Genes per lineage",
+      "default": 200,
+      "help": "Top genes by deviance explained (else curve amplitude) per lineage; the union shared by all lineages is drawn. No effect when fewer genes pass padj_cutoff than top_n.",
+      "min": 2,
+      "max": 5000,
+      "step": 10
+    },
+    "padj_cutoff": {
+      "type": "number",
+      "label": "Adjusted P cutoff",
+      "default": 0.05,
+      "help": "Genes need BH-adjusted P below this on a lineage to be ranked. Ignored when no P values exist (loess, fitted table without p_val_adj). No effect when every fitted gene is far below or above it.",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "scale_method": {
+      "type": "select",
+      "label": "Row scaling",
+      "default": "zscore",
+      "help": "zscore: per gene across all panels; minmax: 0-1 per gene; none: fitted values.",
+      "options": [
+        "zscore",
+        "minmax",
+        "none"
+      ]
+    },
+    "module_method": {
+      "type": "select",
+      "label": "Gene modules",
+      "default": "kmeans",
+      "help": "Clustering of the scaled curves into modules (numbered by peak position). none = one block ordered by peak.",
+      "options": [
+        "kmeans",
+        "hclust",
+        "none"
+      ]
+    },
+    "n_modules": {
+      "type": "integer",
+      "label": "Number of modules",
+      "default": 6,
+      "help": "Modules for kmeans/hclust (capped at genes - 1).",
+      "min": 2,
+      "max": 20,
+      "step": 1
+    }
+  },
+  "layout": {
+    "lineages_flip": {
+      "type": "string_array",
+      "label": "Lineages drawn late to early",
+      "default": [],
+      "help": "Reverse these lineages so two branches meet at their shared start."
+    },
+    "panel_gap": {
+      "type": "number",
+      "label": "Gap between panels (mm)",
+      "default": 2,
+      "min": 0,
+      "max": 20,
+      "step": 0.5
+    },
+    "annotation_height": {
+      "type": "number",
+      "label": "Bar height (mm)",
+      "default": 3,
+      "help": "Height of the pseudotime and cell group bars.",
+      "min": 1,
+      "max": 10,
+      "step": 0.5
+    }
+  },
+  "annotation": {
+    "feature_marks": {
+      "type": "object",
+      "label": "Marked genes",
+      "default": {},
+      "help": "{\"TF\": [genes], \"Surface\": [genes]}: one tick column per set beside the heatmap."
+    },
+    "mark_color": {
+      "type": "color",
+      "label": "Mark colour",
+      "default": "#222222",
+      "help": "Colour of the ticks in the marked-gene columns. Needs feature_marks."
+    },
+    "terms_top_n": {
+      "type": "integer",
+      "label": "Terms per module",
+      "default": 3,
+      "help": "Gene-set terms printed beside each module (needs the gene_sets table).",
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "terms_padj_cutoff": {
+      "type": "number",
+      "label": "Term adjusted P cutoff",
+      "default": 0.05,
+      "help": "Hypergeometric BH-adjusted P below which a term is printed (gene_sets table only).",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "terms_wrap_width": {
+      "type": "integer",
+      "label": "Term wrap width",
+      "default": 34,
+      "help": "Characters per line of the term text (gene_sets table only).",
+      "min": 10,
+      "max": 80,
+      "step": 2
+    },
+    "terms_size": {
+      "type": "number",
+      "label": "Term text size",
+      "default": 7,
+      "help": "pt (gene_sets table only).",
+      "min": 4,
+      "max": 14,
+      "step": 0.5
+    }
+  },
+  "colors": {
+    "heatmap_colors": {
+      "type": "color_array",
+      "label": "Heatmap colours",
+      "default": [
+        "#2166AC",
+        "#F7F7F7",
+        "#B2182B"
+      ],
+      "help": "Low to high, spread evenly over value_limits."
+    },
+    "value_limits": {
+      "type": "number_array",
+      "label": "Colour limits",
+      "default": [],
+      "help": "[low, high]; empty = [-2, 2] for zscore, [0, 1] for minmax, 1st-99th percentile for none."
+    },
+    "pseudotime_colors": {
+      "type": "color_array",
+      "label": "Pseudotime bar colours",
+      "default": [
+        "#F6E8C3",
+        "#01665E"
+      ],
+      "help": "Early to late."
+    },
+    "annotation_palette": {
+      "type": "select",
+      "label": "Group bar palette",
+      "default": "Spectral",
+      "help": "Palette for the cell group bars.",
+      "options": [
+        "Spectral",
+        "Paired",
+        "Set1",
+        "Set2",
+        "Set3",
+        "Dark2",
+        "Accent",
+        "npg",
+        "nejm",
+        "lancet",
+        "jco",
+        "d3-category20"
+      ]
+    },
+    "annotation_colors": {
+      "type": "object",
+      "label": "Group bar colours",
+      "default": {},
+      "help": "{level: colour} for all bars, or {column: {level: colour}}; overrides the palette."
+    }
+  },
+  "labels": {
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "default": ""
+    },
+    "title_size": {
+      "type": "number",
+      "label": "Title size",
+      "default": 13,
+      "min": 6,
+      "max": 30,
+      "step": 0.5
+    },
+    "label_show": {
+      "type": "boolean",
+      "label": "Gene callouts",
+      "default": true,
+      "help": "Label genes with leader lines on the right; replaced by all names when row_names_show is on."
+    },
+    "selected_labels": {
+      "type": "string_array",
+      "label": "Genes to label",
+      "default": [],
+      "help": "Empty = the top label_top_n genes of each module."
+    },
+    "label_top_n": {
+      "type": "integer",
+      "label": "Callouts per module",
+      "default": 3,
+      "help": "Used when selected_labels is empty.",
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "label_size": {
+      "type": "number",
+      "label": "Callout size",
+      "default": 7,
+      "help": "pt",
+      "min": 4,
+      "max": 16,
+      "step": 0.5
+    },
+    "row_names_show": {
+      "type": "boolean",
+      "label": "All gene names",
+      "default": false,
+      "help": "Print every gene name on the right instead of the callouts (useful below ~60 genes)."
+    },
+    "row_name_size": {
+      "type": "number",
+      "label": "Gene name size",
+      "default": 6,
+      "help": "pt (row_names_show only).",
+      "min": 3,
+      "max": 14,
+      "step": 0.5
+    }
+  },
+  "legend": {
+    "legend_show": {
+      "type": "boolean",
+      "label": "Show legends",
+      "default": true
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "Legend position",
+      "default": "right",
+      "options": [
+        "right",
+        "bottom",
+        "top",
+        "left"
+      ]
+    },
+    "legend_title": {
+      "type": "string",
+      "label": "Colour bar title",
+      "default": "",
+      "help": "Empty = Z-score / Scaled (0-1) / Fitted expression by scale_method."
+    },
+    "legend_title_size": {
+      "type": "number",
+      "label": "Legend title size",
+      "default": 9,
+      "min": 5,
+      "max": 20,
+      "step": 0.5
+    },
+    "legend_text_size": {
+      "type": "number",
+      "label": "Legend text size",
+      "default": 8,
+      "min": 4,
+      "max": 20,
+      "step": 0.5
+    }
+  },
+  "theme": {
+    "font_family": {
+      "type": "string",
+      "label": "Font family",
+      "default": "sans"
+    },
+    "base_size": {
+      "type": "number",
+      "label": "Base font size",
+      "default": 10,
+      "help": "pt; lineage titles use it, module titles base - 1, bar names base - 2.",
+      "min": 6,
+      "max": 20,
+      "step": 0.5
+    }
+  },
+  "export": {
+    "width": {
+      "type": "number",
+      "label": "Width (in)",
+      "default": 10,
+      "min": 3,
+      "max": 30,
+      "step": 0.5
+    },
+    "height": {
+      "type": "number",
+      "label": "Height (in)",
+      "default": 8,
+      "min": 3,
+      "max": 30,
+      "step": 0.5
+    },
+    "dpi": {
+      "type": "number",
+      "label": "PNG dpi",
+      "default": 300,
+      "min": 72,
+      "max": 600,
+      "step": 1
+    }
+  }
+}

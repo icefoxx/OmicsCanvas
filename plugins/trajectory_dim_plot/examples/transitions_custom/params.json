@@ -1,0 +1,30 @@
+{
+  "id_column": "cell",
+  "x_column": "UMAP_1",
+  "y_column": "UMAP_2",
+  "group_column": "cell_type",
+  "group_order": [
+    "HSPC",
+    "GMP",
+    "cMoP",
+    "Monocyte",
+    "Promyelocyte",
+    "Neutrophil"
+  ],
+  "color_by": "group",
+  "group_graph_directed": true,
+  "velocity_mode": "cell",
+  "velocity_n_cells": 350,
+  "velocity_color": "#3A3A3A",
+  "velocity_scale": 1.5,
+  "velocity_arrow_length_mm": 1,
+  "palette": "Set2",
+  "legend_position": "bottom",
+  "point_size": 1,
+  "group_graph_node_fill": "#FFF7E0",
+  "title": "Directed transitions",
+  "xlab": "Embedding 1",
+  "ylab": "Embedding 2",
+  "width": 6.5,
+  "height": 7.2
+}

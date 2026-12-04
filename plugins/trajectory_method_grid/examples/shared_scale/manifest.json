@@ -1,0 +1,16 @@
+{
+  "id": "shared_scale",
+  "label": "Shared pseudotime scale",
+  "plugin_id": "trajectory_method_grid",
+  "plot_type": "shared_scale",
+  "mode": "shared_scale",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/pseudotime_long.csv",
+    "curves": "input/curves.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/trajectory_method_grid/plot.R --input plugins/trajectory_method_grid/examples/shared_scale/input/pseudotime_long.csv --curves plugins/trajectory_method_grid/examples/shared_scale/input/curves.csv --params plugins/trajectory_method_grid/examples/shared_scale/params.json --output /tmp/trajectory_method_grid_shared_scale"
+  }
+}

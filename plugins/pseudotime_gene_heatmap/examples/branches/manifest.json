@@ -1,0 +1,16 @@
+{
+  "id": "branches",
+  "label": "Two branches with marks and module terms",
+  "plugin_id": "pseudotime_gene_heatmap",
+  "plot_type": "pseudotime_gene_heatmap",
+  "mode": "two_lineages",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells_wide.csv",
+    "gene_sets": "input/gene_sets.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/pseudotime_gene_heatmap/plot.R --input plugins/pseudotime_gene_heatmap/examples/branches/input/cells_wide.csv --gene_sets plugins/pseudotime_gene_heatmap/examples/branches/input/gene_sets.csv --params plugins/pseudotime_gene_heatmap/examples/branches/params.json --output /tmp/pseudotime_gene_heatmap_branches_out"
+  }
+}

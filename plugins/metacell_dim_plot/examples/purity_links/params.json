@@ -1,0 +1,9 @@
+{
+  "x_column": "UMAP_1",
+  "y_column": "UMAP_2",
+  "group_column": "cell_type",
+  "metacell_column": "metacell",
+  "metacell_color_by": "purity",
+  "cell_color_by": "grey",
+  "links_show": true
+}

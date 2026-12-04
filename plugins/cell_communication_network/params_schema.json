@@ -1,0 +1,427 @@
+{
+  "data_mapping": {
+    "input_mode": {
+      "type": "select",
+      "label": "Input table",
+      "default": "auto",
+      "help": "interactions: one row per sender, receiver and ligand-receptor pair (counts and strengths are computed); aggregated: one row per sender-receiver pair with a ready value; auto: detected from the column names.",
+      "options": [
+        "auto",
+        "aggregated",
+        "interactions"
+      ]
+    },
+    "source_column": {
+      "type": "column",
+      "label": "Sender column",
+      "default": "",
+      "help": "Sending cell group. Empty: source, sender, from."
+    },
+    "target_column": {
+      "type": "column",
+      "label": "Receiver column",
+      "default": "",
+      "help": "Receiving cell group. Empty: target, receiver, to."
+    },
+    "value_column": {
+      "type": "column",
+      "label": "Probability column",
+      "default": "",
+      "help": "Communication probability per row (interactions) or the ready value (aggregated). Empty: prob, probability, weight, strength, score, value, count."
+    },
+    "pvalue_column": {
+      "type": "column",
+      "label": "P-value column",
+      "default": "",
+      "help": "Permutation p-value per interaction; rows above pvalue_threshold are dropped. Empty: pval, pvalue, p_value. Missing: all rows kept."
+    },
+    "pathway_column": {
+      "type": "column",
+      "label": "Pathway column",
+      "default": "",
+      "help": "Signaling pathway of each interaction. Empty: pathway_name, pathway, signaling."
+    },
+    "condition_column": {
+      "type": "column",
+      "label": "Condition column",
+      "default": "",
+      "help": "Condition (dataset) of each row, also read in the group size table. Empty: condition, datasets, dataset. Missing: one condition."
+    },
+    "condition_order": {
+      "type": "string_array",
+      "label": "Conditions",
+      "default": [],
+      "help": "Conditions to show, in order; the first is the reference for differences. Empty: all, in table order."
+    }
+  },
+  "statistics": {
+    "plot_type": {
+      "type": "select",
+      "label": "Plot type",
+      "default": "circle",
+      "help": "circle: one network per condition (and pathway); differential: second minus first condition, red = higher, blue = lower; chord: chord diagram.",
+      "options": [
+        "circle",
+        "differential",
+        "chord"
+      ]
+    },
+    "measure": {
+      "type": "select",
+      "label": "Measure",
+      "default": "count",
+      "help": "count: number of significant ligand-receptor pairs per sender-receiver; strength: sum of their communication probabilities.",
+      "options": [
+        "count",
+        "strength"
+      ]
+    },
+    "normalize": {
+      "type": "select",
+      "label": "Normalise per condition",
+      "default": "none",
+      "help": "total: divide each condition (and pathway panel) by its total, so conditions with different cell numbers or depth compare as shares.",
+      "options": [
+        "none",
+        "total"
+      ]
+    },
+    "pvalue_threshold": {
+      "type": "number",
+      "label": "P-value threshold",
+      "default": 0.05,
+      "help": "Keep interactions with p <= this value (raw permutation p-value). Only for input_mode = interactions with a p-value column.",
+      "min": 0.0001,
+      "max": 1,
+      "step": 0.005
+    },
+    "min_cells": {
+      "type": "integer",
+      "label": "Minimum cells per group",
+      "default": 10,
+      "help": "Groups with fewer cells in any shown condition are removed from all conditions. Needs the group_sizes table.",
+      "min": 0,
+      "max": 1000,
+      "step": 1
+    },
+    "groups_include": {
+      "type": "string_array",
+      "label": "Groups to keep",
+      "default": [],
+      "help": "Keep only interactions between these cell groups. Empty: all."
+    },
+    "groups_exclude": {
+      "type": "string_array",
+      "label": "Groups to drop",
+      "default": [],
+      "help": "Remove interactions involving these cell groups."
+    },
+    "group_order": {
+      "type": "string_array",
+      "label": "Group order",
+      "default": [],
+      "help": "Order of the cell groups. Empty: order of the group size table, else of the data."
+    },
+    "pathways_include": {
+      "type": "string_array",
+      "label": "Pathways to keep",
+      "default": [],
+      "help": "Keep only these signaling pathways. Empty: all."
+    },
+    "pathways_exclude": {
+      "type": "string_array",
+      "label": "Pathways to drop",
+      "default": [],
+      "help": "Remove these signaling pathways."
+    }
+  },
+  "layout": {
+    "split_pathways": {
+      "type": "boolean",
+      "label": "One panel per pathway",
+      "default": false,
+      "help": "Draw each pathway in its own row of panels (pathways_include, else the top_n strongest). Off: pathways are summed."
+    },
+    "top_n": {
+      "type": "integer",
+      "label": "Pathway panels",
+      "default": 4,
+      "help": "Number of strongest pathways drawn when split_pathways is on and pathways_include is empty.",
+      "min": 1,
+      "max": 30,
+      "step": 1
+    },
+    "shared_scale": {
+      "type": "boolean",
+      "label": "Shared scale across panels",
+      "default": true,
+      "help": "Same edge-width and node-size scale in every panel (needed to compare conditions). Off: each panel scaled to its own maximum, no width legend."
+    },
+    "edge_top_fraction": {
+      "type": "number",
+      "label": "Strongest edges shown",
+      "default": 1,
+      "help": "Fraction of the non-zero edges kept per panel, strongest first (1 = all).",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    },
+    "self_loop_show": {
+      "type": "boolean",
+      "label": "Show self loops",
+      "default": true,
+      "help": "Draw signaling of a group to itself (autocrine)."
+    }
+  },
+  "marks": {
+    "edge_width_min": {
+      "type": "number",
+      "label": "Thinnest edge",
+      "default": 0.3,
+      "help": "Line width of the weakest edge (ggplot units).",
+      "min": 0.05,
+      "max": 5,
+      "step": 0.05
+    },
+    "edge_width_max": {
+      "type": "number",
+      "label": "Thickest edge",
+      "default": 3,
+      "help": "Line width of the strongest edge (ggplot units).",
+      "min": 0.5,
+      "max": 12,
+      "step": 0.1
+    },
+    "edge_alpha": {
+      "type": "number",
+      "label": "Edge opacity",
+      "default": 0.6,
+      "help": "Opacity of edges and chord links (0-1).",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    },
+    "edge_curvature": {
+      "type": "number",
+      "label": "Edge curvature",
+      "default": 0.2,
+      "help": "Bend of the edges; A->B and B->A bend to opposite sides (not for chord).",
+      "min": -1,
+      "max": 1,
+      "step": 0.05
+    },
+    "arrow_size": {
+      "type": "number",
+      "label": "Arrow size",
+      "default": 1.6,
+      "help": "Arrowhead length in mm (not for chord).",
+      "min": 0.5,
+      "max": 6,
+      "step": 0.1
+    },
+    "node_size_min": {
+      "type": "number",
+      "label": "Smallest node",
+      "default": 0.04,
+      "help": "Node radius of the smallest group as a fraction of the circle radius; node area follows the cell number in group_sizes (not for chord).",
+      "min": 0.01,
+      "max": 0.2,
+      "step": 0.005
+    },
+    "node_size_max": {
+      "type": "number",
+      "label": "Largest node",
+      "default": 0.11,
+      "help": "Node radius of the largest group (fraction of the circle radius); also the size used without group_sizes.",
+      "min": 0.02,
+      "max": 0.25,
+      "step": 0.005
+    }
+  },
+  "colors": {
+    "palette": {
+      "type": "select",
+      "label": "Group palette",
+      "default": "Distinct",
+      "help": "Colours of the cell groups, in group order.",
+      "options": [
+        "Distinct",
+        "Set 2",
+        "Dark 3",
+        "Viridis"
+      ]
+    },
+    "group_colors": {
+      "type": "object",
+      "label": "Group colours",
+      "default": {},
+      "help": "Map {group: colour} overriding the palette for single groups."
+    },
+    "high_color": {
+      "type": "color",
+      "label": "Increase colour",
+      "default": "#B2182B",
+      "help": "Edges higher in the second condition (plot_type = differential)."
+    },
+    "low_color": {
+      "type": "color",
+      "label": "Decrease colour",
+      "default": "#2166AC",
+      "help": "Edges lower in the second condition (plot_type = differential)."
+    }
+  },
+  "labels": {
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "default": "",
+      "help": "Empty: the measure, e.g. Number of interactions or Differential interaction strength (Mutant vs Control)."
+    },
+    "title_show": {
+      "type": "boolean",
+      "label": "Show title",
+      "default": true,
+      "help": "Hide to drop the title and its space."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": "Subtitle",
+      "default": "",
+      "help": "Optional line under the title."
+    },
+    "title_size": {
+      "type": "number",
+      "label": "Title size",
+      "default": 13,
+      "help": "Font size of the title (pt).",
+      "min": 6,
+      "max": 30,
+      "step": 0.5
+    },
+    "label_show": {
+      "type": "boolean",
+      "label": "Show group labels",
+      "default": true,
+      "help": "Write the group names around the circle."
+    },
+    "label_size": {
+      "type": "number",
+      "label": "Group label size",
+      "default": 3.5,
+      "help": "Size of the group names (ggplot units, 3.5 is about 10 pt).",
+      "min": 1,
+      "max": 10,
+      "step": 0.1
+    },
+    "label_wrap_width": {
+      "type": "integer",
+      "label": "Label wrap width",
+      "default": 14,
+      "help": "Wrap group names longer than this many characters.",
+      "min": 4,
+      "max": 60,
+      "step": 1
+    }
+  },
+  "legend": {
+    "legend_show": {
+      "type": "boolean",
+      "label": "Show legend",
+      "default": true,
+      "help": "Show the legends."
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "Legend position",
+      "default": "right",
+      "help": "Where the legends go.",
+      "options": [
+        "right",
+        "bottom",
+        "top",
+        "left"
+      ]
+    },
+    "legend_title": {
+      "type": "string",
+      "label": "Legend title",
+      "default": "",
+      "help": "Title of the colour legend (plot_type = differential). Empty: Change."
+    },
+    "legend_text_size": {
+      "type": "number",
+      "label": "Legend text size",
+      "default": 9,
+      "help": "Font size of legend labels (pt).",
+      "min": 5,
+      "max": 20,
+      "step": 0.5
+    },
+    "legend_title_size": {
+      "type": "number",
+      "label": "Legend title size",
+      "default": 10,
+      "help": "Font size of legend titles (pt).",
+      "min": 5,
+      "max": 24,
+      "step": 0.5
+    },
+    "size_legend_title": {
+      "type": "string",
+      "label": "Width legend title",
+      "default": "",
+      "help": "Title of the edge-width legend. Empty: the measure."
+    }
+  },
+  "theme": {
+    "font_family": {
+      "type": "select",
+      "label": "Font family",
+      "default": "sans",
+      "help": "Font family of all text.",
+      "options": [
+        "sans",
+        "serif",
+        "mono"
+      ]
+    },
+    "base_size": {
+      "type": "number",
+      "label": "Base font size",
+      "default": 11,
+      "help": "Base font size (pt): panel titles and axis text scale with it.",
+      "min": 6,
+      "max": 24,
+      "step": 0.5
+    }
+  },
+  "export": {
+    "width": {
+      "type": "number",
+      "label": "Width",
+      "default": 6.5,
+      "help": "Figure width in inches.",
+      "min": 2,
+      "max": 30,
+      "step": 0.1
+    },
+    "height": {
+      "type": "number",
+      "label": "Height",
+      "default": 5,
+      "help": "Figure height in inches.",
+      "min": 2,
+      "max": 30,
+      "step": 0.1
+    },
+    "dpi": {
+      "type": "integer",
+      "label": "PNG resolution",
+      "default": 300,
+      "help": "Dots per inch of result.png.",
+      "min": 72,
+      "max": 1200,
+      "step": 1
+    }
+  }
+}

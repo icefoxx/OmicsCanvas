@@ -1,0 +1,19 @@
+{
+  "method_column": "method",
+  "root_column": "root",
+  "id_column": "cell",
+  "x_column": "UMAP_1",
+  "y_column": "UMAP_2",
+  "group_column": "cell_type",
+  "value_column": "pseudotime",
+  "group_order": [
+    "HSPC",
+    "GMP",
+    "cMoP",
+    "Monocyte",
+    "Promyelocyte",
+    "Neutrophil"
+  ],
+  "title": "Trajectory methods and roots",
+  "dpi": 150
+}

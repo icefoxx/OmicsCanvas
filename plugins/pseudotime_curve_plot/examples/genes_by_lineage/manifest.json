@@ -1,0 +1,15 @@
+{
+  "id": "genes_by_lineage",
+  "label": "Order of genes on each lineage",
+  "plugin_id": "pseudotime_curve_plot",
+  "plot_type": "pseudotime_curve_plot",
+  "mode": "facet_lineage",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells_wide.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/pseudotime_curve_plot/plot.R --input plugins/pseudotime_curve_plot/examples/genes_by_lineage/input/cells_wide.csv --params plugins/pseudotime_curve_plot/examples/genes_by_lineage/params.json --output /tmp/pseudotime_curve_plot_genes_by_lineage_out"
+  }
+}

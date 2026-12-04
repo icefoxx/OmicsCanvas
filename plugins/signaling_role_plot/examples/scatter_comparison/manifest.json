@@ -1,0 +1,18 @@
+{
+  "id": "scatter_comparison",
+  "label": "Role shifts between conditions",
+  "plugin_id": "signaling_role_plot",
+  "plot_type": "scatter",
+  "mode": "scatter",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/signaling_role_plot/plot.R --input plugins/signaling_role_plot/examples/scatter_comparison/input/interactions.csv --group_sizes plugins/signaling_role_plot/examples/scatter_comparison/input/group_sizes.csv --params plugins/signaling_role_plot/examples/scatter_comparison/params.json --output /tmp/signaling_role_plot_scatter_comparison"
+  },
+  "blurb": "Arrows from Control to Mutant position of each group.",
+  "howto": "plot_type=scatter; comparison_layout=arrows; condition_order=[Control, Mutant]"
+}

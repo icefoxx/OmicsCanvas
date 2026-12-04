@@ -1,0 +1,78 @@
+{
+  "data_mapping": {
+    "source_column": {"type": "column", "label": "Gene 1 column", "default": "", "help": "Edge table. Empty = gene1, from, source or fromNode."},
+    "target_column": {"type": "column", "label": "Gene 2 column", "default": "", "help": "Edge table. Empty = gene2, to, target or toNode."},
+    "weight_column": {"type": "column", "label": "Edge weight column", "default": "", "help": "Adjacency or topological overlap (0-1). Empty = weight, adjacency, TOM or cor; negative values are made absolute."},
+    "edge_group_column": {"type": "column", "label": "Edge module column", "default": "", "help": "Optional; used for gene modules only when no node table is given. Empty = module."},
+    "node_id_column": {"type": "column", "label": "Node gene column", "default": "", "help": "Node table. Empty = gene, gene_name, feature, name or id."},
+    "group_column": {"type": "column", "label": "Node module column", "default": "", "help": "Node table. Empty = module or color."},
+    "kme_column": {"type": "column", "label": "kME column", "default": "", "help": "Node table: module membership (eigengene correlation). Empty = kME, membership or MM."},
+    "connectivity_column": {"type": "column", "label": "Connectivity column", "default": "", "help": "Node table: intramodular connectivity. Empty = connectivity, kWithin, kTotal; computed from edges when absent."},
+    "groups_include": {"type": "string_array", "label": "Modules to keep", "default": []},
+    "groups_exclude": {"type": "string_array", "label": "Modules to drop", "default": []},
+    "group_order": {"type": "string_array", "label": "Module order", "default": [], "help": "Legend and panel order; unlisted modules follow alphabetically."},
+    "grey_drop": {"type": "boolean", "label": "Drop grey module", "default": true, "help": "Grey = unassigned genes. No effect when the data has no grey module."}
+  },
+  "statistics": {
+    "hub_rank_by": {"type": "select", "label": "Rank hubs by", "default": "kme", "options": ["kme", "connectivity"], "help": "kme needs a kME column; otherwise connectivity is used."},
+    "top_n": {"type": "integer", "label": "Hub genes per module", "default": 10, "min": 1, "max": 100},
+    "top_edges": {"type": "integer", "label": "Maximum edges", "default": 200, "min": 1, "max": 5000, "help": "The strongest edges among the hubs are kept."},
+    "edge_weight_min": {"type": "number", "label": "Minimum edge weight", "default": 0, "min": 0, "step": 0.01},
+    "cross_module_edges": {"type": "boolean", "label": "Edges between modules", "default": false, "help": "Off = only edges within a module. No effect when the edge table has no between-module pairs among hubs."},
+    "isolated_show": {"type": "boolean", "label": "Keep hubs without edges", "default": true, "help": "No effect unless filtering leaves a hub without edges."}
+  },
+  "layout": {
+    "module_layout": {"type": "select", "label": "Module arrangement", "default": "together", "options": ["together", "separate"], "help": "separate = one sub-network per module in a grid, with the module name above it."},
+    "layout_algorithm": {"type": "select", "label": "Layout", "default": "fr", "options": ["fr", "kk", "stress", "circle"], "help": "fr = force-directed weighted by edge weight; kk = Kamada-Kawai; stress = stress majorisation; circle = ring ordered by module. All start from a circle and are deterministic."},
+    "facet_ncol": {"type": "integer", "label": "Modules per row", "default": 0, "min": 0, "max": 10, "help": "Only for module_layout = separate; 0 = automatic."}
+  },
+  "marks": {
+    "node_size_by": {"type": "select", "label": "Node size", "default": "kme", "options": ["kme", "connectivity", "degree", "none"], "help": "degree = edges drawn per gene."},
+    "node_size_min": {"type": "number", "label": "Smallest node", "default": 2, "min": 0.5, "max": 10, "step": 0.5, "help": "Not used when node_size_by = none."},
+    "node_size_max": {"type": "number", "label": "Largest node", "default": 6, "min": 1, "max": 20, "step": 0.5},
+    "node_stroke": {"type": "number", "label": "Node outline width", "default": 0.3, "min": 0, "max": 2, "step": 0.05},
+    "node_stroke_color": {"type": "color", "label": "Node outline colour", "default": "#1A1A1A"},
+    "edge_color_by": {"type": "select", "label": "Edge colour", "default": "grey", "options": ["grey", "module"]},
+    "edge_color": {"type": "color", "label": "Grey edge colour", "default": "#7F7F7F", "help": "Only for edge_color_by = grey."},
+    "edge_width_min": {"type": "number", "label": "Thinnest edge", "default": 0.2, "min": 0.05, "max": 3, "step": 0.05},
+    "edge_width_max": {"type": "number", "label": "Thickest edge", "default": 1.2, "min": 0.1, "max": 5, "step": 0.1},
+    "edge_alpha_min": {"type": "number", "label": "Weakest edge opacity", "default": 0.15, "min": 0, "max": 1, "step": 0.05},
+    "edge_alpha": {"type": "number", "label": "Strongest edge opacity", "default": 0.8, "min": 0, "max": 1, "step": 0.05}
+  },
+  "labels": {
+    "label_show": {"type": "boolean", "label": "Gene labels", "default": true},
+    "label_top_n": {"type": "integer", "label": "Label top hubs per module", "default": 0, "min": 0, "max": 100, "help": "0 = label every drawn hub."},
+    "selected_labels": {"type": "string_array", "label": "Genes to always show and label", "default": []},
+    "label_size": {"type": "number", "label": "Label size", "default": 2.8, "min": 1, "max": 8, "step": 0.1},
+    "label_color": {"type": "color", "label": "Label colour", "default": "#1A1A1A"},
+    "label_italic": {"type": "boolean", "label": "Italic gene names", "default": true},
+    "label_repel": {"type": "boolean", "label": "Repel labels", "default": true},
+    "title": {"type": "string", "label": "Title", "default": ""},
+    "title_size": {"type": "number", "label": "Title size", "default": 13, "help": "Only visible when a title is set."},
+    "subtitle": {"type": "string", "label": "Subtitle", "default": "", "help": "Empty = selection summary when summary_show = true."},
+    "summary_show": {"type": "boolean", "label": "Automatic summary subtitle", "default": true}
+  },
+  "colors": {
+    "palette": {"type": "select", "label": "Module colours", "default": "module_names", "options": ["module_names", "Dynamic", "Set 2", "Dark 3"], "help": "module_names = use colour-named modules (turquoise, blue, ...) as their colour; otherwise or when names are not colours, the palette."},
+    "group_colors": {"type": "object", "label": "Colour per module", "default": {}, "help": "{\"module\": \"#hex\"}"},
+    "plot_background": {"type": "color", "label": "Background", "default": "#FFFFFF"}
+  },
+  "legend": {
+    "legend_show": {"type": "boolean", "label": "Show legend", "default": true},
+    "legend_position": {"type": "select", "label": "Legend position", "default": "right", "options": ["right", "bottom", "left", "top"]},
+    "legend_title": {"type": "string", "label": "Module legend title", "default": "", "help": "Empty = Module."},
+    "size_legend_title": {"type": "string", "label": "Size legend title", "default": "", "help": "Empty = the size measure."},
+    "edge_legend_show": {"type": "boolean", "label": "Edge weight legend", "default": true},
+    "edge_legend_title": {"type": "string", "label": "Edge legend title", "default": "", "help": "Empty = Edge weight."},
+    "legend_text_size": {"type": "number", "label": "Legend text size", "default": 9}
+  },
+  "theme": {
+    "font_family": {"type": "string", "label": "Font family", "default": "sans"},
+    "base_size": {"type": "number", "label": "Base font size", "default": 11}
+  },
+  "export": {
+    "width": {"type": "number", "label": "Width (in)", "default": 8},
+    "height": {"type": "number", "label": "Height (in)", "default": 6.5},
+    "dpi": {"type": "number", "label": "PNG dpi", "default": 300}
+  }
+}

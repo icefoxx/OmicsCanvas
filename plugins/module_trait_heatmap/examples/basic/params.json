@@ -1,0 +1,8 @@
+{
+  "input_mode": "samples",
+  "trait_columns": [
+    "condition",
+    "cell_type",
+    "size"
+  ]
+}

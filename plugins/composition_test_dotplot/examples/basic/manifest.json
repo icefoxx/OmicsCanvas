@@ -1,0 +1,15 @@
+{
+  "id": "basic",
+  "label": "Per-cell Fisher test",
+  "plugin_id": "composition_test_dotplot",
+  "plot_type": "fisher",
+  "mode": "cells",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells_by_condition.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/composition_test_dotplot/plot.R --input plugins/composition_test_dotplot/examples/basic/input/cells_by_condition.csv --params plugins/composition_test_dotplot/examples/basic/params.json --output /tmp/composition_test_dotplot_basic_out"
+  }
+}

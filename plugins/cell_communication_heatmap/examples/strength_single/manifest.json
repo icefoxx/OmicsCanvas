@@ -1,0 +1,18 @@
+{
+  "id": "strength_single",
+  "label": "Interaction strength with values",
+  "plugin_id": "cell_communication_heatmap",
+  "plot_type": "matrix",
+  "mode": "matrix",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/cell_communication_heatmap/plot.R --input plugins/cell_communication_heatmap/examples/strength_single/input/interactions.csv --group_sizes plugins/cell_communication_heatmap/examples/strength_single/input/group_sizes.csv --params plugins/cell_communication_heatmap/examples/strength_single/params.json --output /tmp/cell_communication_heatmap_strength_single"
+  },
+  "blurb": "Summed communication probability in one condition with the value in each cell.",
+  "howto": "measure=strength; show_value=true; heatmap_palette=OrRd"
+}

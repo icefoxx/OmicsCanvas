@@ -1,0 +1,419 @@
+{
+  "data_mapping": {
+    "input_mode": {
+      "type": "select",
+      "label": "Input shape",
+      "default": "auto",
+      "options": [
+        "auto",
+        "cells",
+        "matrix"
+      ],
+      "help": "cells = one row per cell (row_column, column_column, optional sample_column); matrix = first column row ids, other columns counts; auto picks cells when the mapped columns exist."
+    },
+    "row_column": {
+      "type": "column",
+      "label": "Row column (cluster)",
+      "default": "cluster",
+      "help": "cells mode: categorical column that forms the rows, e.g. cluster or cell type."
+    },
+    "column_column": {
+      "type": "column",
+      "label": "Column column (condition)",
+      "default": "condition",
+      "help": "cells mode: categorical column that forms the columns, e.g. condition, tissue or sample."
+    },
+    "sample_column": {
+      "type": "column",
+      "label": "Sample (replicate) column",
+      "default": "sample",
+      "help": "cells mode: biological replicate of each cell. Required for the sample-level stat_method options; each sample must sit in one condition."
+    },
+    "row_id_column": {
+      "type": "column",
+      "label": "Row id column (matrix)",
+      "default": "",
+      "help": "matrix mode: column holding row ids; empty = first column."
+    },
+    "rows_include": {
+      "type": "string_array",
+      "label": "Rows to keep",
+      "default": [],
+      "help": "Applied before testing: the 'rest' of each test is the kept rows only."
+    },
+    "rows_exclude": {
+      "type": "string_array",
+      "label": "Rows to drop",
+      "default": []
+    },
+    "columns_include": {
+      "type": "string_array",
+      "label": "Columns to keep",
+      "default": [],
+      "help": "Applied before testing."
+    },
+    "columns_exclude": {
+      "type": "string_array",
+      "label": "Columns to drop",
+      "default": []
+    },
+    "min_row_sum": {
+      "type": "number",
+      "label": "Minimum cells per row",
+      "default": 0,
+      "min": 0,
+      "step": 1,
+      "help": "Rows with fewer cells in total are removed before testing (project min.rowSum)."
+    }
+  },
+  "statistics": {
+    "stat_method": {
+      "type": "select",
+      "label": "Test",
+      "default": "fisher",
+      "options": [
+        "fisher",
+        "sample_t",
+        "sample_wilcox",
+        "sample_logit_t"
+      ],
+      "help": "fisher = per-cell 2x2 Fisher test of each row x column vs the rest; sample_* = per-sample proportions, samples of this column vs samples of other columns (Welch t, Wilcoxon, or Welch t on logit proportions). sample_* need cells mode and sample_column."
+    },
+    "effect_metric": {
+      "type": "select",
+      "label": "Colour (effect)",
+      "default": "log2_or",
+      "options": [
+        "log2_or",
+        "roe",
+        "log2_roe"
+      ],
+      "help": "log2 odds ratio (sample tests: of the mean proportions), observed/expected ratio (Ro/e, centred at 1), or log2 Ro/e."
+    },
+    "p_adjust": {
+      "type": "select",
+      "label": "Multiple-testing correction",
+      "default": "BH",
+      "options": [
+        "BH",
+        "bonferroni",
+        "holm",
+        "BY",
+        "none"
+      ],
+      "help": "Applied over all row x column tests."
+    },
+    "p_source": {
+      "type": "select",
+      "label": "P value shown",
+      "default": "padj",
+      "options": [
+        "padj",
+        "pvalue"
+      ],
+      "help": "Which p drives dot size, stars and fading."
+    },
+    "significance_cutoff": {
+      "type": "number",
+      "label": "Significance cutoff",
+      "default": 0.05,
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "help": "Dots with p at or above this are faded by nonsig_alpha (no visible effect while nonsig_alpha = 1)."
+    },
+    "star_thresholds": {
+      "type": "number_array",
+      "label": "P thresholds (*** ** *)",
+      "default": [
+        0.001,
+        0.01,
+        0.05
+      ]
+    }
+  },
+  "marks": {
+    "size_by": {
+      "type": "select",
+      "label": "Dot size",
+      "default": "significance",
+      "options": [
+        "significance",
+        "none"
+      ],
+      "help": "significance = area proportional to -log10 p; none = all dots full size (use stars)."
+    },
+    "p_cap": {
+      "type": "number",
+      "label": "-log10 p cap",
+      "default": 10,
+      "min": 1,
+      "max": 300,
+      "step": 1,
+      "help": "Larger -log10 p are drawn at this size; keeps huge cell counts from flattening the scale. Only for size_by = significance."
+    },
+    "dot_scale": {
+      "type": "number",
+      "label": "Largest dot (fraction of cell)",
+      "default": 0.9,
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05
+    },
+    "dot_min_fraction": {
+      "type": "number",
+      "label": "Smallest dot (fraction of largest)",
+      "default": 0.15,
+      "min": 0,
+      "max": 0.9,
+      "step": 0.05,
+      "help": "Radius for p = 1, so the colour of non-significant cells stays visible. Only for size_by = significance."
+    },
+    "nonsig_alpha": {
+      "type": "number",
+      "label": "Opacity of non-significant dots",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "stars_show": {
+      "type": "boolean",
+      "label": "Significance stars",
+      "default": false
+    },
+    "star_size": {
+      "type": "number",
+      "label": "Star size (pt)",
+      "default": 9,
+      "min": 4,
+      "max": 20,
+      "help": "Only when stars_show is on."
+    },
+    "cell_text": {
+      "type": "select",
+      "label": "Text in cells",
+      "default": "none",
+      "options": [
+        "none",
+        "count",
+        "percent_row",
+        "percent_column",
+        "effect"
+      ],
+      "help": "percent_row = share of the row's cells in this column; percent_column = share of the column's cells in this row (composition of a condition)."
+    },
+    "cell_text_size": {
+      "type": "number",
+      "label": "Cell text size (pt)",
+      "default": 7,
+      "min": 4,
+      "max": 16,
+      "help": "Only when cell_text is not none."
+    },
+    "row_totals_show": {
+      "type": "boolean",
+      "label": "Row totals bar",
+      "default": true
+    },
+    "column_totals_show": {
+      "type": "boolean",
+      "label": "Column totals bar",
+      "default": true
+    },
+    "bar_size": {
+      "type": "number",
+      "label": "Totals bar size (mm)",
+      "default": 14,
+      "min": 5,
+      "max": 40,
+      "help": "Height of the column bar and width of the row bar."
+    },
+    "cell_size": {
+      "type": "number",
+      "label": "Cell size (mm)",
+      "default": 0,
+      "min": 0,
+      "max": 25,
+      "help": "0 = fit the matrix to width/height; a positive value is used unless it does not fit."
+    }
+  },
+  "colors": {
+    "heatmap_colors": {
+      "type": "color_array",
+      "label": "Effect colours (low, centre, high)",
+      "default": [
+        "#00CCDD",
+        "#FFEBCD",
+        "#880000"
+      ],
+      "help": "Three colours are placed at low limit, centre (0, or 1 for Ro/e) and high limit; other lengths are spread evenly."
+    },
+    "effect_limits": {
+      "type": "number_array",
+      "label": "Colour limits",
+      "default": [],
+      "help": "[low, high]; empty = symmetric around 0 (98th percentile of |effect|, at least 1) or [0, >=2] for Ro/e. Values outside get the end colour."
+    },
+    "bar_color": {
+      "type": "color",
+      "label": "Totals bar colour",
+      "default": "#9E9E9E",
+      "help": "Only when a totals bar is shown."
+    }
+  },
+  "layout": {
+    "row_order": {
+      "type": "string_array",
+      "label": "Row order",
+      "default": [],
+      "help": "Listed rows first, the rest in natural order. Ignored when cluster_rows is on."
+    },
+    "column_order": {
+      "type": "string_array",
+      "label": "Column order",
+      "default": [],
+      "help": "Ignored when cluster_columns is on."
+    },
+    "cluster_rows": {
+      "type": "boolean",
+      "label": "Cluster rows",
+      "default": false,
+      "help": "Hierarchical clustering of the effect matrix (euclidean); draws a dendrogram."
+    },
+    "cluster_columns": {
+      "type": "boolean",
+      "label": "Cluster columns",
+      "default": false,
+      "help": "Needs at least 3 columns."
+    },
+    "cluster_method": {
+      "type": "select",
+      "label": "Cluster method",
+      "default": "complete",
+      "options": [
+        "complete",
+        "average",
+        "ward.D2",
+        "single",
+        "mcquitty"
+      ],
+      "help": "Only when cluster_rows or cluster_columns is on."
+    },
+    "transpose": {
+      "type": "boolean",
+      "label": "Swap rows and columns",
+      "default": false,
+      "help": "Drawing only; the test is unchanged."
+    }
+  },
+  "labels": {
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "default": ""
+    },
+    "title_size": {
+      "type": "number",
+      "label": "Title size",
+      "default": 12,
+      "help": "Only when a title is set."
+    },
+    "row_name_size": {
+      "type": "number",
+      "label": "Row name size",
+      "default": 9
+    },
+    "column_name_size": {
+      "type": "number",
+      "label": "Column name size",
+      "default": 9
+    },
+    "x_axis_text_angle": {
+      "type": "number",
+      "label": "Column name angle",
+      "default": 45,
+      "min": 0,
+      "max": 90
+    }
+  },
+  "legend": {
+    "legend_show": {
+      "type": "boolean",
+      "label": "Show legends",
+      "default": true
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "Legend position",
+      "default": "right",
+      "options": [
+        "right",
+        "bottom"
+      ]
+    },
+    "legend_title": {
+      "type": "string",
+      "label": "Colour legend title",
+      "default": "",
+      "help": "Empty = name of the effect metric."
+    },
+    "legend_title_size": {
+      "type": "number",
+      "label": "Legend title size",
+      "default": 9
+    },
+    "legend_text_size": {
+      "type": "number",
+      "label": "Legend text size",
+      "default": 8,
+      "help": "Also used for the totals bar axes."
+    }
+  },
+  "theme": {
+    "font_family": {
+      "type": "string",
+      "label": "Font family",
+      "default": "sans"
+    },
+    "grid_show": {
+      "type": "boolean",
+      "label": "Cell grid",
+      "default": true
+    },
+    "grid_color": {
+      "type": "color",
+      "label": "Grid colour",
+      "default": "#E0E0E0",
+      "help": "Only when grid_show is on."
+    },
+    "panel_border_show": {
+      "type": "boolean",
+      "label": "Matrix border",
+      "default": true
+    },
+    "panel_border_color": {
+      "type": "color",
+      "label": "Border colour",
+      "default": "black",
+      "help": "Only when panel_border_show is on."
+    }
+  },
+  "export": {
+    "width": {
+      "type": "number",
+      "label": "Width (in)",
+      "default": 5.5
+    },
+    "height": {
+      "type": "number",
+      "label": "Height (in)",
+      "default": 5.5
+    },
+    "dpi": {
+      "type": "number",
+      "label": "PNG dpi",
+      "default": 300
+    }
+  }
+}

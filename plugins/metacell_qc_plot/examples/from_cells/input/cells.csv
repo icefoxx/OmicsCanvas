@@ -1,0 +1,1151 @@
+cell,UMAP_1,UMAP_2,cell_type,sample,condition,metacell
+Control_1_cell0001,-4.4312,1.7762,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0002,-2.9439,3.3764,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0003,2.6503,0.6898,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0004,-3.2538,1.2301,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0005,-5.0507,1.5551,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0006,-1.3742,2.6567,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0007,-4.2201,0.9034,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0008,-5.3271,0.4362,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0009,-0.9778,1.7356,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0010,4.7223,-2.5208,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0011,-3.8337,-2.827,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0012,-4.0188,0.7588,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0013,2.2574,-3.767,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0014,-1.4946,3.5178,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0015,4.4573,1.2615,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0016,-4.7864,0.7613,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0017,1.8148,0.0928,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0018,-1.4725,0.285,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0019,3.614,3.314,NK cells,Control_1,Control,Control_1_mc14
+Control_1_cell0020,-4.1518,-2.7831,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0021,-2.2152,1.1599,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0022,4.6396,5.1208,NK cells,Control_1,Control,Control_1_mc5
+Control_1_cell0023,-4.0883,2.1707,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0024,-1.5517,-1.7468,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0025,5.8144,-2.3283,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0026,5.0616,-3.4906,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0027,-1.8556,1.34,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0028,-6.2448,0.937,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0029,4.401,4.575,NK cells,Control_1,Control,Control_1_mc5
+Control_1_cell0030,-0.7054,2.2382,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0031,-3.8332,0.8328,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0032,-2.169,-0.4951,Classical monocytes,Control_1,Control,Control_1_mc12
+Control_1_cell0033,-2.8648,2.8909,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0034,2.556,1.5697,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0035,-5.6552,0.6949,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0036,-4.1169,0.5935,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0037,-2.3113,2.4566,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0038,2.4326,-1.3495,cDC2,Control_1,Control,Control_1_mc2
+Control_1_cell0039,-6.3566,0.035,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0040,-2.487,2.5158,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0041,-5.1242,1.7683,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0042,1.6914,0.186,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0043,-1.7663,2.6215,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0044,4.5691,-2.6397,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0045,3.6579,-2.6018,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0046,-2.8185,1.487,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0047,3.302,2.9408,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0048,4.2544,3.5108,NK cells,Control_1,Control,Control_1_mc14
+Control_1_cell0049,-1.4471,-1.5613,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0050,-4.5229,1.2412,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0051,-2.1191,3.4486,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0052,4.7945,-3.2847,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0053,4.0509,-2.8177,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0054,-0.4249,2.0182,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0055,3.95,1.4422,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0056,4.4682,-3.859,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0057,1.5574,-0.0789,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0058,4.4445,-3.2671,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0059,-4.7286,-0.4006,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0060,-3.5564,0.7684,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0061,4.4629,3.6045,NK cells,Control_1,Control,Control_1_mc14
+Control_1_cell0062,1.5208,-0.7531,cDC2,Control_1,Control,Control_1_mc8
+Control_1_cell0063,3.6778,-3.1122,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0064,2.1208,0.6512,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0065,-3.3107,-1.8602,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0066,-3.2002,-1.0626,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0067,1.0963,-1.5034,cDC2,Control_1,Control,Control_1_mc8
+Control_1_cell0068,-4.8068,0.2101,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0069,-2.4695,-1.9565,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0070,-1.1966,3.1413,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0071,-6.4843,1.3176,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0072,5.0536,-3.5025,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0073,-5.6691,0.635,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0074,-2.6457,0.6099,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0075,2.8851,-2.3189,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0076,1.1624,-0.2346,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0077,-2.5113,-1.5486,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0078,-3.8048,0.674,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0079,3.9331,1.8164,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0080,-2.3845,2.1378,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0081,-0.9453,1.5298,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0082,-1.4298,2.5298,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0083,0.5947,1.8104,Non-classical monocytes,Control_1,Control,Control_1_mc3
+Control_1_cell0084,-1.2048,1.5114,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0085,-2.3913,2.4567,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0086,-2.4572,0.5077,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0087,-5.8011,0.7291,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0088,2.5344,-0.0733,cDC2,Control_1,Control,Control_1_mc2
+Control_1_cell0089,4.1344,-2.7768,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0090,-5.1792,-0.2057,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0091,0.4887,1.2489,Non-classical monocytes,Control_1,Control,Control_1_mc16
+Control_1_cell0092,4.4943,-2.6959,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0093,-3.1691,1.1169,Macrophages,Control_1,Control,Control_1_mc9
+Control_1_cell0094,4.3587,-3.3409,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0095,-4.4875,0.2438,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0096,4.3244,-2.13,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0097,-3.2398,-2.6794,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0098,-3.442,-0.1223,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0099,-3.8928,-1.6165,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0100,6.9118,2.1494,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0101,5.0297,2.239,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0102,-3.9846,-0.9093,Macrophages,Control_1,Control,Control_1_mc1
+Control_1_cell0103,-2.1812,1.2005,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0104,-5.679,0.9283,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0105,-2.5953,1.8549,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0106,3.6681,-4.2149,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0107,-4.2298,1.394,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0108,5.5889,-2.6798,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0109,-0.4402,1.8742,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0110,2.4681,0.2322,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0111,-4.5642,1.2915,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0112,5.8173,-3.8113,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0113,4.2907,2.2946,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0114,5.8533,2.6763,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0115,-4.2453,0.117,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0116,-3.117,-2.2253,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0117,-4.2937,-3.5517,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0118,-1.4922,2.7653,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0119,-7.4221,0.7421,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0120,3.586,-2.911,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0121,1.2903,0.0623,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0122,-1.725,3.4071,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0123,-2.5832,-2.6973,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0124,-4.4533,1.6358,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0125,-4.1614,0.3741,Macrophages,Control_1,Control,Control_1_mc1
+Control_1_cell0126,-3.7145,-2.9099,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0127,2.9784,4.7864,NK cells,Control_1,Control,Control_1_mc5
+Control_1_cell0128,3.5532,2.1602,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0129,-1.4653,2.1428,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0130,2.9719,1.1644,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0131,4.5503,-1.5479,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0132,-3.7731,0.7438,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0133,-3.8243,0.5647,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0134,-1.9985,2.5179,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0135,-3.3065,-1.1774,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0136,-3.6696,1.8918,Non-classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0137,3.9531,-2.1321,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0138,-3.0427,2.6865,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0139,5.1625,-1.2079,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0140,-4.1419,-2.9427,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0141,4.0382,-2.3627,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0142,6.4768,2.2308,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0143,2.8864,-2.08,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0144,-1.2495,2.0796,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0145,-5.0926,3.396,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0146,-2.1923,2.1159,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0147,6.3933,2.8852,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0148,-3.0342,0.9192,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0149,5.3013,-4.0277,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0150,-4.6907,1.8832,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0151,-4.337,0.5955,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0152,-5.3949,1.3496,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0153,3.291,-2.9622,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0154,-3.7344,0.6665,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0155,-4.065,2.5209,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0156,-1.7716,-1.7924,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0157,6.2893,2.6602,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0158,-3.6901,-1.768,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0159,-2.1514,3.165,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0160,-4.3825,0.7956,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0161,2.1264,-0.507,cDC2,Control_1,Control,Control_1_mc2
+Control_1_cell0162,3.6731,-3.1922,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0163,-4.3676,0.9394,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0164,4.1409,3.1255,NK cells,Control_1,Control,Control_1_mc14
+Control_1_cell0165,4.7949,3.5062,NK cells,Control_1,Control,Control_1_mc14
+Control_1_cell0166,-0.9223,2.4653,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0167,-7.0321,1.0903,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0168,-3.7792,1.1491,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0169,-0.1724,1.8545,cDC2,Control_1,Control,Control_1_mc13
+Control_1_cell0170,1.2837,-0.2616,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0171,-6.551,1.2928,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0172,2.3934,-2.8216,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0173,4.1153,-2.8816,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0174,-6.4247,0.8161,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0175,5.7644,-2.2801,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0176,-3.2292,-2.5491,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0177,-2.1965,2.5838,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0178,-2.0334,2.1599,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0179,5.5838,2.9491,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0180,-1.9524,3.4057,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0181,4.6069,1.3958,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0182,-1.5385,2.8262,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0183,5.8018,6.0557,NK cells,Control_1,Control,Control_1_mc5
+Control_1_cell0184,5.2308,2.0729,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0185,-2.7015,-1.9071,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0186,-4.2218,1.0914,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0187,4.5131,2.3094,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0188,4.1631,3.6759,NK cells,Control_1,Control,Control_1_mc14
+Control_1_cell0189,-6.263,-1.3101,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0190,1.1483,1.2819,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0191,-2.6467,-1.7594,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0192,4.473,-2.6627,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0193,2.1611,-0.2799,cDC2,Control_1,Control,Control_1_mc2
+Control_1_cell0194,-3.1883,1.5318,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0195,4.4478,5.2304,NK cells,Control_1,Control,Control_1_mc5
+Control_1_cell0196,3.9476,-1.5856,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0197,-2.7812,0.0659,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0198,-3.5762,-0.3331,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0199,3.8233,2.6361,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0200,-4.343,0.2695,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0201,-4.1029,1.3299,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0202,-4.3186,1.0515,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0203,-4.1873,-1.7919,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0204,5.2797,4.1099,NK cells,Control_1,Control,Control_1_mc14
+Control_1_cell0205,-2.9554,-2.7271,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0206,-3.9779,0.9671,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0207,1.0211,1.2457,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0208,3.0443,3.6352,NK cells,Control_1,Control,Control_1_mc5
+Control_1_cell0209,-4.7068,2.3558,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0210,-2.5936,2.0792,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0211,3.6875,-3.8995,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0212,-4.065,-1.6078,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0213,-2.7174,-2.147,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0214,-4.4003,0.5678,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0215,-4.4601,3.3974,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0216,4.6258,4.1079,NK cells,Control_1,Control,Control_1_mc14
+Control_1_cell0217,5.3888,3.9485,NK cells,Control_1,Control,Control_1_mc14
+Control_1_cell0218,3.5709,-3.4703,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0219,-2.4715,1.2068,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0220,-2.3599,3.2088,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0221,-3.8158,0.8132,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0222,-3.0734,-2.8572,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0223,-2.6945,0.7268,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0224,6.2204,3.9866,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0225,2.1964,-1.5742,cDC2,Control_1,Control,Control_1_mc2
+Control_1_cell0226,-2.1826,-0.1974,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0227,-4.216,-0.6913,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0228,-3.2599,1.5004,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0229,3.128,-1.1813,B cells,Control_1,Control,Control_1_mc2
+Control_1_cell0230,5.5153,-2.3768,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0231,-6.9835,1.1243,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0232,3.079,4.3459,NK cells,Control_1,Control,Control_1_mc5
+Control_1_cell0233,-1.9499,-2.3575,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0234,-2.6085,1.8746,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0235,-2.9608,0.4242,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0236,0.8221,0.803,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0237,-2.2664,2.3869,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0238,-2.9767,-2.8045,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0239,-3.4649,-0.1731,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0240,-2.9941,-1.3975,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0241,1.3543,-0.08,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0242,3.6803,-3.8204,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0243,-0.4214,1.7144,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0244,4.4996,2.3077,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0245,-3.4737,0.843,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0246,4.917,-3.805,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0247,-6.9488,1.3628,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0248,-2.6093,-2.3166,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0249,-1.6786,1.9624,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0250,3.2679,3.9244,NK cells,Control_1,Control,Control_1_mc5
+Control_1_cell0251,-3.0882,2.5793,Non-classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0252,-6.504,0.1331,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0253,0.3393,-0.0087,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0254,-7.893,0.1512,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0255,-6.3832,2.1741,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0256,3.6008,-3.5006,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0257,-1.1267,3.3298,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0258,-0.2964,2.7814,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0259,1.5841,-0.2497,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0260,3.2082,0.7565,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0261,-1.9661,-1.8166,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0262,-4.129,1.3147,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0263,-1.6382,-2.4038,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0264,3.245,-2.9983,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0265,1.689,1.2108,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0266,3.8379,-2.6367,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0267,-1.4293,-1.0428,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0268,-1.776,2.5547,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0269,-1.0585,-2.758,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0270,-2.6227,2.0155,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0271,-4.4844,-0.3582,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0272,-1.3728,1.9063,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0273,-3.0279,-1.1602,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0274,-3.4388,-2.8421,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0275,-2.245,-2.3916,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0276,-1.5804,0.6577,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0277,-5.0749,1.4967,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0278,-4.2552,-0.0207,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0279,-5.9802,1.2839,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0280,-0.5897,1.1255,Classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0281,-3.8791,2.4096,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0282,3.2718,3.1421,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0283,2.3485,0.5062,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0284,-2.2453,2.8433,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0285,-1.0989,2.3428,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0286,-4.3891,-1.819,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0287,-6.5526,0.2161,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0288,-3.4655,1.5481,Classical monocytes,Control_1,Control,Control_1_mc9
+Control_1_cell0289,-4.9475,0.4438,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0290,-2.2354,-1.6328,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0291,-4.7356,1.129,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_1_cell0292,3.5937,1.5984,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0293,-3.6272,0.2523,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0294,3.9346,-3.0781,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0295,4.9895,-3.289,B cells,Control_1,Control,Control_1_mc15
+Control_1_cell0296,-6.0528,1.5748,Classical monocytes,Control_1,Control,Control_1_mc11
+Control_1_cell0297,3.7463,5.0622,NK cells,Control_1,Control,Control_1_mc5
+Control_1_cell0298,-3.5226,-1.9784,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0299,3.9862,2.2411,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0300,1.1792,-0.8061,cDC2,Control_1,Control,Control_1_mc8
+Control_1_cell0301,5.8994,2.5328,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0302,1.9211,0.3298,cDC2,Control_1,Control,Control_1_mc3
+Control_1_cell0303,-1.9093,-0.4469,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0304,4.663,3.2938,NK cells,Control_1,Control,Control_1_mc14
+Control_1_cell0305,3.6094,2.8885,NK cells,Control_1,Control,Control_1_mc4
+Control_1_cell0306,1.9187,2.0615,NK cells,Control_1,Control,Control_1_mc3
+Control_1_cell0307,-2.6441,-2.8958,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0308,5.2817,2.4183,NK cells,Control_1,Control,Control_1_mc10
+Control_1_cell0309,3.6995,-2.814,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0310,3.8422,-3.6797,B cells,Control_1,Control,Control_1_mc6
+Control_1_cell0311,-3.8907,1.1188,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0312,-3.7609,-1.6492,Macrophages,Control_1,Control,Control_1_mc12
+Control_1_cell0313,4.0898,4.2081,NK cells,Control_1,Control,Control_1_mc5
+Control_1_cell0314,-0.5394,-2.0757,Macrophages,Control_1,Control,Control_1_mc8
+Control_1_cell0315,-3.9384,0.7613,Classical monocytes,Control_1,Control,Control_1_mc1
+Control_1_cell0316,-1.839,2.8409,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0317,-1.9615,2.5638,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0318,0.9346,-0.4047,cDC2,Control_1,Control,Control_1_mc16
+Control_1_cell0319,-1.5076,1.9934,Non-classical monocytes,Control_1,Control,Control_1_mc13
+Control_1_cell0320,-4.0043,1.6954,Classical monocytes,Control_1,Control,Control_1_mc7
+Control_2_cell0001,5.5273,4.6592,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0002,-2.7152,0.111,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0003,1.1895,0.1788,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0004,-1.994,2.7529,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0005,-1.0689,2.1497,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0006,4.2559,1.899,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0007,1.1369,-1.1908,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0008,-2.1331,2.8019,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0009,3.3825,-2.4573,B cells,Control_2,Control,Control_2_mc14
+Control_2_cell0010,4.1757,0.8685,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0011,-2.0725,2.6651,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0012,4.1417,-2.8571,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0013,-3.4902,1.0892,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0014,-8.1018,0.4269,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0015,-4.0837,1.2898,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0016,-1.4852,2.1844,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0017,4.9386,2.4252,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0018,-2.2789,3.2603,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0019,3.9542,1.1548,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0020,2.0635,-0.7351,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0021,-3.179,-1.6069,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0022,-5.3631,1.5802,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0023,-1.5373,1.9461,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0024,3.1143,-2.9428,B cells,Control_2,Control,Control_2_mc14
+Control_2_cell0025,-1.5288,3.6053,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0026,3.9692,2.3557,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0027,-5.5437,2.7645,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0028,-2.3402,2.779,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0029,4.4732,-3.9486,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0030,1.259,1.0131,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0031,4.6081,0.5149,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0032,-2.0242,2.4186,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0033,-2.597,-2.901,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0034,-4.7321,0.6158,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0035,-0.5987,2.4295,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0036,-1.0367,1.0467,Non-classical monocytes,Control_2,Control,Control_2_mc5
+Control_2_cell0037,-4.5466,0.7133,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0038,3.5567,1.777,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0039,-5.5299,2.2613,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0040,6.0488,2.5472,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0041,-3.8042,-2.0049,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0042,5.182,5.1351,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0043,4.7313,-3.036,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0044,-2.6945,1.832,Non-classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0045,4.6296,4.2257,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0046,3.0682,2.3655,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0047,-5.2488,1.8966,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0048,-2.2204,2.076,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0049,5.3191,2.8573,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0050,4.0474,2.7217,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0051,2.6042,-2.8176,B cells,Control_2,Control,Control_2_mc14
+Control_2_cell0052,4.1559,-3.1316,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0053,-2.6434,0.7462,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0054,4.0084,5.7304,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0055,5.31,1.6221,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0056,-4.4406,-0.1307,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0057,-2.0046,-1.7154,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0058,-4.7462,0.9183,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0059,0.1832,0.1262,cDC2,Control_2,Control,Control_2_mc5
+Control_2_cell0060,5.0037,3.5316,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0061,2.0501,-0.686,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0062,5.5222,-3.3379,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0063,1.7007,0.9855,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0064,-3.4438,-1.5262,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0065,4.2334,1.4524,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0066,1.7547,1.4022,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0067,0.8435,0.3527,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0068,-4.7409,2.3057,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0069,-1.5161,0.9897,Non-classical monocytes,Control_2,Control,Control_2_mc5
+Control_2_cell0070,4.8895,-2.2736,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0071,-6.6036,1.3023,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0072,3.6508,2.4576,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0073,3.7073,-2.0908,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0074,5.4188,1.6394,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0075,-5.805,2.6185,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0076,-0.8865,2.5651,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0077,3.1676,4.7454,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0078,4.0906,2.3247,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0079,3.5325,-2.9482,B cells,Control_2,Control,Control_2_mc14
+Control_2_cell0080,-3.9954,1.6328,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0081,-3.9899,-1.409,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0082,-0.9119,2.2493,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0083,-5.8247,0.6505,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0084,4.8559,-2.5956,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0085,-2.5974,-1.7497,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0086,-1.3376,3.3563,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0087,-3.6997,1.3505,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0088,-3.3277,1.2465,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0089,-3.0697,0.5954,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0090,-2.7298,3.5867,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0091,4.9324,-3.4183,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0092,-5.0903,-0.3812,Macrophages,Control_2,Control,Control_2_mc9
+Control_2_cell0093,-3.3873,-2.9486,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0094,5.0181,-2.6045,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0095,4.1429,3.839,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0096,0.281,-0.5395,cDC2,Control_2,Control,Control_2_mc5
+Control_2_cell0097,5.7599,0.737,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0098,3.6741,1.2499,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0099,-1.8324,2.9465,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0100,-4.1733,1.9364,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0101,2.7536,5.2917,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0102,-2.0924,1.5839,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0103,-2.6673,1.9446,Classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0104,-2.1791,-1.9676,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0105,-3.0578,-0.3559,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0106,-5.1872,0.0526,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0107,0.9212,0.6536,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0108,5.8539,0.3272,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0109,2.549,0.3775,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0110,4.6266,-1.9926,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0111,-0.7043,0.9152,cDC2,Control_2,Control,Control_2_mc5
+Control_2_cell0112,3.5434,-0.8853,B cells,Control_2,Control,Control_2_mc3
+Control_2_cell0113,-1.2922,2.3302,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0114,-3.9053,1.3397,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0115,2.3389,-2.3362,B cells,Control_2,Control,Control_2_mc14
+Control_2_cell0116,4.1971,-2.9392,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0117,2.0247,0.5924,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0118,-3.2,-0.856,Classical monocytes,Control_2,Control,Control_2_mc6
+Control_2_cell0119,4.9266,4.3041,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0120,-3.7324,-2.4959,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0121,-4.487,1.8198,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0122,1.5863,-1.2824,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0123,-3.2794,-0.5733,Macrophages,Control_2,Control,Control_2_mc7
+Control_2_cell0124,1.7225,1.6141,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0125,-1.8683,-2.1754,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0126,3.3977,-3.1348,B cells,Control_2,Control,Control_2_mc14
+Control_2_cell0127,5.4179,3.7238,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0128,-2.7482,1.2237,Non-classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0129,-4.2768,1.0911,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0130,4.443,-2.8668,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0131,-4.2124,1.275,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0132,-2.9911,1.6614,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0133,-1.7127,2.3061,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0134,4.7868,-2.5089,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0135,3.6294,-1.9817,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0136,4.4563,2.086,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0137,4.3684,2.2025,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0138,3.7698,-2.2105,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0139,4.6222,-2.3909,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0140,5.8589,4.0118,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0141,-2.1454,-1.4014,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0142,-6.8149,1.0904,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0143,1.2968,0.8486,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0144,-2.2257,1.1322,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0145,-2.7504,-0.9222,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0146,2.9322,3.501,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0147,6.0823,-1.1482,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0148,-2.7959,0.2509,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0149,-1.1129,1.9712,Classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0150,4.2228,-1.848,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0151,5.5502,1.7444,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0152,5.6389,3.018,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0153,2.9805,-0.6922,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0154,-6.3155,1.6771,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0155,4.8981,4.9235,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0156,-3.1171,-0.8793,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0157,4.3013,-2.33,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0158,-3.4912,1.0844,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0159,-4.7631,0.6253,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0160,-1.2531,-1.7117,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0161,-2.3104,-1.7749,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0162,1.8242,-0.1984,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0163,-5.8384,0.4311,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0164,-1.5254,1.0611,Non-classical monocytes,Control_2,Control,Control_2_mc5
+Control_2_cell0165,-5.6301,0.9743,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0166,-1.3216,3.0455,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0167,5.5419,-3.6357,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0168,1.6495,0.0119,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0169,-2.6371,-2.4546,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0170,0.9824,0.8196,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0171,3.096,1.1589,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0172,5.8307,2.1266,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0173,5.1404,-3.22,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0174,-3.7867,0.4446,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0175,-5.7303,0.6314,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0176,-0.88,1.6013,Non-classical monocytes,Control_2,Control,Control_2_mc5
+Control_2_cell0177,5.1999,-2.8074,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0178,-1.4536,3.7554,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0179,5.6777,2.6408,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0180,-3.8125,0.5821,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0181,-3.8121,1.4239,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0182,4.5351,-2.4259,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0183,5.8035,-2.3155,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0184,-4.2824,-3.3886,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0185,-3.3437,-0.3062,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0186,-1.9887,-3.2737,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0187,3.719,3.3874,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0188,5.8228,3.9541,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0189,-4.8921,0.7583,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0190,4.5947,3.4286,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0191,-0.7236,-0.1249,cDC2,Control_2,Control,Control_2_mc5
+Control_2_cell0192,4.6581,3.3619,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0193,-4.9541,1.0904,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0194,-4.3189,1.0522,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0195,-4.6727,1.9759,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0196,-4.8826,0.1974,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0197,-0.9077,2.8012,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0198,-4.8431,0.7035,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0199,-1.3788,2.3842,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0200,-3.4594,-2.0054,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0201,3.5428,2.3191,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0202,5.252,4.624,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0203,-1.2642,2.0791,Classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0204,3.7509,2.0418,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0205,-5.1022,-2.0798,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0206,-3.376,0.7496,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0207,1.2282,-1.2201,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0208,3.1119,0.055,B cells,Control_2,Control,Control_2_mc3
+Control_2_cell0209,-1.339,3.3121,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0210,1.5932,-0.5623,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0211,5.2169,1.5406,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0212,-4.6594,-2.5832,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0213,-2.2722,-3.4721,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0214,-4.6143,0.4056,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0215,-3.5741,-1.8756,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0216,0.8755,1.0448,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0217,-3.1372,1.0882,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0218,-2.4292,1.1909,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0219,-2.2725,1.9204,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0220,6.0452,3.9742,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0221,5.6068,4.015,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0222,3.1751,-2.9544,B cells,Control_2,Control,Control_2_mc14
+Control_2_cell0223,-4.4141,0.4903,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0224,1.2209,1.0015,cDC2,Control_2,Control,Control_2_mc10
+Control_2_cell0225,4.7331,4.2046,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0226,-1.4864,2.5054,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0227,-3.7848,-2.6433,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0228,-3.8362,-0.5021,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0229,6.9424,-2.5927,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0230,-1.4468,3.8648,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0231,3.9767,-1.8926,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0232,-5.0276,0.2378,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0233,3.9586,-2.8155,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0234,3.8127,1.2004,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0235,2.3149,0.2198,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0236,-4.358,1.0334,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0237,-0.9555,2.4885,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0238,-3.951,-1.23,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0239,5.1264,-2.1314,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0240,-5.737,0.9293,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0241,-4.3417,0.9277,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0242,-0.0599,0.1747,cDC2,Control_2,Control,Control_2_mc5
+Control_2_cell0243,5.3093,-3.3237,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0244,-5.836,-0.0462,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0245,3.9246,3.238,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0246,1.4937,0.0378,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0247,4.1155,-2.4995,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0248,5.3491,-2.3973,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0249,5.7113,-3.7642,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0250,-2.9277,-2.6776,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0251,-2.7288,1.3406,Non-classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0252,-1.369,1.3603,Non-classical monocytes,Control_2,Control,Control_2_mc5
+Control_2_cell0253,2.9085,0.3976,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0254,-3.5706,1.5992,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0255,-3.1697,-1.7435,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0256,2.6106,-3.9693,B cells,Control_2,Control,Control_2_mc14
+Control_2_cell0257,4.6051,6.5257,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0258,0.1512,-0.6746,cDC2,Control_2,Control,Control_2_mc5
+Control_2_cell0259,4.1947,1.6877,NK cells,Control_2,Control,Control_2_mc2
+Control_2_cell0260,-2.9763,-1.2482,Classical monocytes,Control_2,Control,Control_2_mc6
+Control_2_cell0261,4.9886,-1.6698,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0262,-1.2633,1.6664,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0263,2.5141,-0.4425,cDC2,Control_2,Control,Control_2_mc3
+Control_2_cell0264,-1.5889,1.2616,Non-classical monocytes,Control_2,Control,Control_2_mc5
+Control_2_cell0265,-2.6147,0.4862,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0266,-4.259,0.3544,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0267,-6.0847,0.6419,Classical monocytes,Control_2,Control,Control_2_mc8
+Control_2_cell0268,-1.9824,-4.1634,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0269,-0.5763,2.8033,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0270,4.8822,3.2534,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0271,-3.2162,-1.3832,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0272,4.4732,-2.6385,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0273,-3.7485,-2.7981,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0274,-1.3589,-1.884,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0275,-5.1957,0.9622,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0276,-3.6296,2.7371,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0277,4.2369,-1.9489,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0278,3.5412,-3.3074,B cells,Control_2,Control,Control_2_mc14
+Control_2_cell0279,4.5005,-2.8592,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0280,5.1906,-2.0285,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0281,-0.926,0.4653,Classical monocytes,Control_2,Control,Control_2_mc5
+Control_2_cell0282,3.7686,-1.5252,B cells,Control_2,Control,Control_2_mc1
+Control_2_cell0283,4.0527,3.65,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0284,-1.2544,2.3583,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0285,7.4528,-3.2323,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0286,4.7865,-3.1595,B cells,Control_2,Control,Control_2_mc11
+Control_2_cell0287,-2.2417,2.2242,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0288,-4.5955,1.1087,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0289,-1.7965,-1.4066,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0290,-2.2522,1.6896,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0291,-0.1262,-2.2257,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0292,-4.379,2.059,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0293,6.062,4.8326,NK cells,Control_2,Control,Control_2_mc15
+Control_2_cell0294,-4.2248,-1.0694,Macrophages,Control_2,Control,Control_2_mc12
+Control_2_cell0295,-4.9075,0.7724,Classical monocytes,Control_2,Control,Control_2_mc9
+Control_2_cell0296,-2.9976,1.1977,Classical monocytes,Control_2,Control,Control_2_mc7
+Control_2_cell0297,-0.9045,2.952,Non-classical monocytes,Control_2,Control,Control_2_mc4
+Control_2_cell0298,2.4629,4.8268,NK cells,Control_2,Control,Control_2_mc13
+Control_2_cell0299,-0.6223,-1.5042,Macrophages,Control_2,Control,Control_2_mc6
+Control_2_cell0300,0.7527,1.2077,cDC2,Control_2,Control,Control_2_mc10
+Mutant_1_cell0001,-3.5621,-2.007,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0002,-5.3751,-0.5339,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0003,-3.2978,-0.9101,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0004,1.8805,-2.913,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0005,-3.2475,-2.7156,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0006,-2.0007,-0.6159,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0007,-4.819,0.9203,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0008,-3.6352,1.472,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0009,5.2622,2.7463,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0010,3.7986,0.9302,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0011,-4.6689,1.1467,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0012,6.0,1.3623,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0013,3.9906,-1.7129,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0014,-5.8282,0.267,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0015,-4.4531,-0.0677,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0016,-0.6712,1.9118,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0017,1.5835,0.6951,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0018,-4.7129,1.0889,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0019,6.5762,2.7629,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0020,3.4701,2.6875,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0021,-0.8844,3.2843,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc2
+Mutant_1_cell0022,2.9567,2.6136,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0023,-4.5331,1.48,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0024,1.5605,-0.8227,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0025,1.2056,0.9739,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0026,-3.6394,1.5068,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0027,4.5013,2.43,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0028,-5.8374,0.8599,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0029,0.9979,-0.1826,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0030,4.711,-1.5864,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0031,-2.6809,0.6576,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0032,-3.7396,3.2156,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0033,-2.2949,-1.3797,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0034,4.2592,3.3695,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0035,4.3176,-1.9222,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0036,-0.0304,3.2163,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc5
+Mutant_1_cell0037,0.9025,0.0012,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0038,2.8631,-2.9009,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0039,-4.3412,1.5196,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0040,0.7427,-1.2763,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0041,-3.4099,-0.1003,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0042,-5.3223,-0.3067,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0043,1.7669,1.184,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0044,-6.0547,-0.141,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0045,-3.0898,0.65,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0046,-0.9633,0.8153,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0047,1.6453,-0.4909,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0048,-3.474,1.7553,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0049,-4.2561,1.7164,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0050,3.8183,3.6834,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0051,4.5703,1.9486,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0052,-1.7182,2.5982,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0053,2.9014,0.2866,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0054,4.588,-2.7135,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0055,-3.1921,1.2213,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0056,-3.2966,-3.0299,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0057,3.2414,-3.7885,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0058,1.6827,0.8473,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0059,3.6686,2.9242,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0060,2.9635,-3.5752,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0061,-2.135,2.0237,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0062,-5.2072,0.6495,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0063,0.5528,-0.6159,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0064,-2.701,-1.4649,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0065,-3.3459,-4.2785,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0066,-2.1717,-1.4691,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0067,5.03,4.2372,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0068,3.074,-2.8794,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0069,5.2964,-2.7634,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0070,2.7104,-3.0491,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0071,4.6026,-3.2179,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0072,-0.2525,2.1919,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc5
+Mutant_1_cell0073,-3.7686,-3.981,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0074,3.8044,-2.4414,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0075,-4.3105,-0.8545,Macrophages,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0076,1.4059,1.0786,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0077,3.1634,-3.165,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0078,1.9215,0.4365,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0079,-1.3737,-1.5009,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0080,-4.2456,-2.3816,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0081,-3.3236,1.6939,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0082,2.1597,-3.8137,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0083,3.7338,-2.7899,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0084,-3.4891,2.7608,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0085,4.5283,1.9304,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0086,3.0546,-1.3422,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0087,3.5791,3.9472,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0088,-3.4927,-1.8347,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0089,-2.6888,-2.1956,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0090,-4.8779,0.7842,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0091,5.0545,4.0205,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0092,-4.126,-0.7379,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0093,6.0731,2.44,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0094,4.8654,2.4335,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0095,-3.3933,0.9669,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0096,-3.8583,1.6226,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0097,-2.4796,2.8257,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0098,-3.1585,-2.3034,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0099,3.7515,3.4192,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0100,-2.2084,0.8643,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0101,-2.8734,-2.8103,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0102,3.7658,-2.7569,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0103,-3.0132,0.4026,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0104,-1.6531,1.7479,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0105,4.9246,4.1716,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0106,3.9286,-4.7456,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0107,0.5741,1.1699,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0108,-3.0242,-2.4007,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0109,-2.788,-2.1907,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0110,1.2042,0.9073,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0111,-4.694,-1.7442,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0112,1.9044,-0.3921,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0113,-4.3471,1.3542,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0114,-6.0302,0.888,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0115,-3.6971,-1.8219,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0116,1.6998,-0.0693,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0117,5.801,1.8738,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0118,4.7552,-2.9806,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0119,-2.7495,0.2437,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0120,3.193,-2.6028,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0121,-5.4332,1.2028,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0122,-2.2282,3.0852,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0123,-3.9579,-3.6853,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0124,-1.9402,2.7959,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0125,-1.26,2.5805,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc2
+Mutant_1_cell0126,-0.4559,2.358,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc5
+Mutant_1_cell0127,6.152,-3.0469,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0128,-2.5052,2.3711,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0129,5.6024,-3.3005,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0130,3.814,-3.2848,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0131,-4.3882,0.7918,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0132,-4.2792,1.8844,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0133,5.8017,3.0444,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0134,0.2255,0.4123,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0135,-2.8647,1.3422,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0136,-3.5681,-1.9285,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0137,5.8655,-2.276,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0138,-1.5983,1.7835,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0139,-5.4892,1.2409,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0140,5.1037,1.7567,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0141,-3.4861,-1.2042,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0142,-2.3116,3.5144,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0143,2.3476,0.7009,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0144,2.7234,0.229,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0145,4.6407,-2.9302,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0146,-2.9263,1.1929,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0147,-3.4461,0.7362,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0148,1.7472,-0.3497,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0149,-3.2212,2.838,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0150,-1.4758,3.0906,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc2
+Mutant_1_cell0151,-2.3033,1.0866,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0152,-2.8448,-3.4416,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0153,3.8202,-3.0063,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0154,4.583,-3.0941,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0155,-4.0298,0.8732,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0156,-5.7188,-3.5964,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0157,-5.0745,1.0551,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0158,-5.7923,0.8884,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0159,-4.7329,0.8572,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0160,5.1144,2.9153,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0161,-3.5822,-1.1124,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0162,2.7285,0.4072,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0163,-0.956,2.4391,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc2
+Mutant_1_cell0164,-2.4111,-2.0709,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0165,-8.3725,-0.5811,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0166,1.6746,0.0468,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0167,-3.0458,-2.6239,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0168,-2.5818,-2.651,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0169,-1.8513,3.4378,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc2
+Mutant_1_cell0170,2.0472,0.7056,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0171,-0.4519,-1.1308,cDC2,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0172,0.5123,-0.123,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0173,2.9854,2.5575,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0174,-3.2366,-1.532,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0175,-2.3335,1.2647,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0176,2.1964,-1.0902,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0177,4.5455,-3.8741,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0178,4.2337,1.6399,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0179,3.0168,-2.0828,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0180,5.0887,1.9238,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0181,4.8488,3.2612,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0182,-3.3841,0.9804,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0183,2.6712,-1.6139,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0184,2.6616,-1.8903,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0185,-2.8631,-1.2754,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0186,3.2246,4.1886,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0187,-1.7355,2.6,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0188,5.0137,-2.9813,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0189,4.3827,-1.7836,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0190,3.3644,1.2745,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0191,1.7878,0.1632,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0192,4.1147,2.509,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0193,3.6491,-2.0445,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0194,5.7133,-2.2318,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0195,3.6203,-2.4968,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0196,1.3361,-0.5847,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0197,4.6064,-3.2934,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0198,-4.2291,0.6834,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0199,-3.4331,-0.3762,Macrophages,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0200,-4.1676,-2.327,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0201,4.078,-2.8551,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0202,-3.9415,1.076,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0203,-4.9741,1.495,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0204,3.8186,-3.4243,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0205,0.496,1.1356,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0206,-4.957,0.0006,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0207,-3.4395,-1.3619,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0208,4.992,-2.234,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0209,3.8841,2.4286,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0210,6.3674,-3.2975,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0211,-4.0062,-3.1691,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0212,1.2154,0.1575,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0213,4.2894,4.3135,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0214,-2.8909,1.2105,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0215,-1.8513,1.8255,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0216,-2.7076,0.8273,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0217,-3.3516,-1.6726,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0218,-2.5604,1.0,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0219,1.8549,0.108,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0220,-4.8469,-1.8276,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0221,1.1885,-0.7362,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0222,2.0488,-0.7932,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0223,5.5761,3.3999,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0224,1.0866,-0.1892,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0225,-2.6988,-2.9201,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0226,4.6241,1.6379,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0227,-0.6788,3.4673,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc2
+Mutant_1_cell0228,-4.3632,1.7019,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0229,-2.2417,0.5096,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0230,-2.4454,2.6127,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0231,-0.1431,4.4057,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc5
+Mutant_1_cell0232,-2.8521,0.9618,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0233,-5.7915,1.2145,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_1_cell0234,3.6769,3.7785,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0235,-4.1552,-0.0377,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0236,1.2746,2.6275,cDC2,Mutant_1,Mutant,Mutant_1_mc5
+Mutant_1_cell0237,-0.3842,2.1315,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc5
+Mutant_1_cell0238,1.9013,-0.3059,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0239,4.0781,4.3708,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0240,4.2637,1.232,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0241,-2.0581,2.0304,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0242,4.7809,-2.8771,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0243,3.4108,-3.6633,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0244,-4.454,1.6103,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0245,-1.8623,1.9115,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0246,-3.0711,2.7924,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0247,-3.3373,1.2821,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0248,-3.9585,1.7625,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0249,-2.2531,0.5901,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0250,-2.9114,-0.6406,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0251,4.0355,-3.1694,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0252,-3.7388,-2.8333,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0253,-2.9426,-2.5946,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0254,5.2887,2.6728,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0255,0.4799,0.3673,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0256,5.2115,-2.9601,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0257,-5.0684,1.7733,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0258,5.0587,3.3356,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0259,-1.5767,1.9076,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0260,5.8595,3.7535,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0261,-3.7071,3.0271,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0262,5.0395,3.7631,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0263,-2.7809,1.6566,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0264,-1.9044,2.2218,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0265,4.4596,-2.5778,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0266,-5.161,0.7563,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0267,-2.0138,2.565,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0268,4.2012,3.1795,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0269,-0.9642,2.5455,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc2
+Mutant_1_cell0270,-3.3284,0.7668,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0271,-3.2978,0.9348,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0272,1.1354,0.023,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0273,-2.2173,1.5306,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0274,-5.1686,1.5932,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0275,0.4584,-0.2507,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0276,5.5961,2.7632,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0277,0.6875,-0.8567,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0278,4.9438,-3.7786,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0279,-1.0017,3.2533,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc2
+Mutant_1_cell0280,-5.0008,1.1131,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0281,-1.7438,2.2154,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0282,-2.9222,1.8864,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc8
+Mutant_1_cell0283,-4.448,1.4629,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0284,1.8116,1.0245,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0285,-3.5616,0.3187,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0286,-5.3241,1.1941,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0287,-2.8428,-0.4819,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0288,-1.6617,0.901,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0289,-2.031,1.8938,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0290,-4.2497,-2.6491,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0291,4.2716,1.34,NK cells,Mutant_1,Mutant,Mutant_1_mc6
+Mutant_1_cell0292,-2.893,-1.4516,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0293,-2.3944,0.9402,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0294,-2.2863,1.0431,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0295,-0.9051,3.1911,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc2
+Mutant_1_cell0296,-1.6645,1.6353,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc7
+Mutant_1_cell0297,0.7649,-0.0703,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0298,-4.8835,0.877,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc1
+Mutant_1_cell0299,4.7581,-3.3508,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0300,1.8954,-0.1817,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0301,-3.6362,-0.3972,Macrophages,Mutant_1,Mutant,Mutant_1_mc14
+Mutant_1_cell0302,-2.6065,-2.2253,Macrophages,Mutant_1,Mutant,Mutant_1_mc3
+Mutant_1_cell0303,4.3522,-2.6751,B cells,Mutant_1,Mutant,Mutant_1_mc10
+Mutant_1_cell0304,-2.5126,2.6519,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0305,-3.9838,-2.6563,Macrophages,Mutant_1,Mutant,Mutant_1_mc12
+Mutant_1_cell0306,0.8951,-0.2685,cDC2,Mutant_1,Mutant,Mutant_1_mc13
+Mutant_1_cell0307,-2.0877,2.7521,Non-classical monocytes,Mutant_1,Mutant,Mutant_1_mc9
+Mutant_1_cell0308,-4.164,1.8306,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc4
+Mutant_1_cell0309,3.2838,-2.2195,B cells,Mutant_1,Mutant,Mutant_1_mc11
+Mutant_1_cell0310,-6.3943,0.6994,Classical monocytes,Mutant_1,Mutant,Mutant_1_mc15
+Mutant_2_cell0001,-2.8946,3.0811,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0002,-4.3173,-2.9426,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0003,3.8753,3.1241,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0004,-3.8286,-3.8288,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0005,-5.957,1.8514,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0006,-3.1684,-1.7718,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0007,4.7156,-2.6259,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0008,3.3511,-2.7486,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0009,-0.3098,2.635,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0010,-3.8436,0.8741,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0011,5.6018,-2.9272,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0012,-3.9354,-1.6869,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0013,1.3344,0.5146,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0014,5.017,-2.8223,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0015,-1.6907,2.0367,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0016,-4.0543,2.1664,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0017,4.492,2.9187,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0018,3.3019,4.1938,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0019,1.7283,0.0073,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0020,0.0022,2.2719,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0021,-1.9296,0.9477,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0022,0.1771,0.694,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0023,-1.5715,-2.5361,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0024,-3.1326,2.2465,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0025,-3.6284,1.0773,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0026,5.5405,2.9191,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0027,-1.2927,-3.1599,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0028,-3.8214,1.4836,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0029,5.7128,3.7199,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0030,4.2159,-2.7947,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0031,-3.1081,1.096,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0032,4.6865,4.9284,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0033,-2.5002,2.3863,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0034,-3.5049,2.4596,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0035,-0.5708,2.267,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0036,3.651,-3.3083,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0037,3.7116,1.6651,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0038,5.3891,3.3194,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0039,0.2597,1.6916,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0040,5.1627,2.8012,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0041,-3.2501,-2.495,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0042,-2.5097,-1.1175,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0043,3.1253,-2.7032,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0044,-4.4664,0.1551,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0045,-2.2952,2.5644,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0046,-3.6033,-1.2716,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0047,3.9374,-4.2814,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0048,4.8719,-2.7402,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0049,3.941,4.9912,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0050,-2.1171,1.8209,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0051,1.4379,0.7369,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0052,4.0673,-2.7059,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0053,3.707,-2.9425,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0054,-2.8272,0.3627,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0055,-3.1124,-2.8608,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0056,3.2502,-2.8359,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0057,-1.3879,1.5293,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0058,-4.6322,-1.7378,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0059,-5.1659,2.1059,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0060,-2.1802,1.0646,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0061,-2.9998,-0.4635,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0062,-1.472,2.8592,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0063,5.9424,-3.3283,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0064,4.7969,-3.8295,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0065,5.8201,-2.5884,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0066,4.6833,1.9118,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0067,4.4656,-2.4153,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0068,-2.1914,-2.2503,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0069,1.3023,1.2497,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0070,2.1321,-0.4383,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0071,-3.8494,0.6367,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0072,-2.5329,-1.7618,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0073,2.1804,-2.0588,cDC2,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0074,-2.8523,-0.304,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0075,-1.044,2.6086,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0076,2.9261,-3.4157,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0077,-3.3099,-0.3495,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0078,-3.4344,-2.9303,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0079,-4.396,1.7517,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0080,3.6362,2.4552,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0081,2.9357,-3.0567,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0082,-3.5557,0.8401,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0083,0.827,1.1707,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0084,-2.742,2.338,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0085,-5.7562,0.2792,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0086,-3.855,1.838,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0087,-2.1022,-2.3919,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0088,5.5323,1.5551,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0089,-3.7993,-1.4803,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0090,-1.3928,3.1565,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0091,-6.0645,1.566,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0092,-2.8072,2.9489,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0093,4.8595,-3.6213,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0094,-0.4953,2.2649,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0095,-3.1532,2.9831,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0096,2.918,2.9768,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0097,1.3494,-0.4366,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0098,-2.0137,0.2067,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0099,3.401,-3.7825,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0100,4.1576,-1.8882,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0101,-6.4228,-1.5064,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0102,4.1965,-1.3812,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0103,-4.6792,0.9091,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0104,2.1543,-0.3434,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0105,4.9533,3.8423,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0106,-3.4034,0.2834,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0107,-2.838,3.0987,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0108,5.4154,-2.471,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0109,-3.0776,-1.626,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0110,1.1336,0.0454,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0111,-2.1826,1.6144,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0112,1.4723,-0.4388,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0113,3.4667,1.1422,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0114,-1.986,1.9404,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0115,-3.6908,1.8371,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0116,-4.8215,-3.2017,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0117,4.2667,-2.3535,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0118,-4.0357,2.6537,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0119,5.1474,-1.6056,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0120,5.4797,2.1907,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0121,-3.1281,1.1063,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0122,0.8258,-0.8839,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0123,-0.6357,1.8722,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0124,0.7747,-1.384,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0125,-3.6385,1.1428,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0126,-1.2424,3.3569,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0127,-3.6635,-1.1316,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0128,2.6035,-2.031,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0129,-4.4497,-3.0609,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0130,-2.4405,1.6629,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0131,4.8066,2.4212,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0132,2.3339,-4.1412,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0133,4.2306,4.5864,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0134,-3.052,1.3085,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0135,-3.7976,0.3152,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0136,-3.4268,-1.4168,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0137,2.0306,1.4876,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0138,-2.2052,2.1328,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0139,1.5602,0.2429,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0140,4.7034,-2.4287,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0141,-1.2461,1.8122,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0142,-2.1651,2.3354,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0143,1.153,0.7049,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0144,-2.711,-2.818,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0145,4.7541,3.2932,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0146,-1.6059,2.6548,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0147,-5.096,1.1423,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0148,-3.0062,-2.6158,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0149,4.0071,-2.2075,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0150,-5.2115,1.9235,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0151,-1.628,1.8026,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0152,5.4928,-1.6644,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0153,-2.8347,2.7603,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0154,1.1297,-0.2975,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0155,1.0739,1.8047,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0156,-3.6954,-2.0777,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0157,-5.4721,-3.2201,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0158,0.6388,-1.5103,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0159,0.7849,-0.6506,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0160,-6.2766,2.3373,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0161,-4.1937,-0.6119,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0162,2.8625,-3.3002,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0163,4.3543,2.2556,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0164,-1.0486,-3.0324,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0165,-4.0422,0.2438,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0166,-1.9914,3.1675,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0167,0.8512,-0.2062,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0168,-4.3487,1.7696,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0169,-4.883,-1.1511,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0170,4.8606,-3.9095,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0171,-3.6874,0.0323,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0172,-1.4313,1.5754,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0173,2.0709,0.657,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0174,3.5854,0.9956,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0175,-2.5593,-3.6648,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0176,5.8955,-3.8421,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0177,3.6911,-2.5106,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0178,1.3086,0.3461,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0179,-1.7345,2.7406,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0180,3.1455,0.8419,NK cells,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0181,4.464,-2.5057,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0182,-3.4936,-1.5725,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0183,-2.8251,2.4788,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0184,-1.2341,2.7487,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0185,3.6875,1.7524,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0186,-2.0442,0.4891,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0187,3.4796,5.1633,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0188,-2.3509,3.0439,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0189,3.8463,-2.9058,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0190,2.5277,-1.5061,B cells,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0191,0.3961,-1.3513,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0192,5.0871,-2.5913,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0193,-0.6388,1.613,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0194,-1.2929,3.0787,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0195,4.3215,1.6333,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0196,4.6921,-1.7021,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0197,3.1988,-1.4161,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0198,3.8614,-3.6252,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0199,-2.4615,1.1931,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0200,-4.0069,-0.7628,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0201,4.5429,-2.028,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0202,-4.0657,1.8792,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0203,2.6071,-1.0324,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0204,5.0714,2.2451,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0205,-4.0098,-0.7722,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0206,-2.4602,-4.3932,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0207,-3.0943,2.6735,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0208,-2.9444,-1.8677,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0209,0.8607,0.2037,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0210,-5.469,0.5821,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc1
+Mutant_2_cell0211,3.7175,0.9515,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0212,3.1663,2.0478,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0213,-0.3792,2.3217,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0214,4.6683,3.238,NK cells,Mutant_2,Mutant,Mutant_2_mc3
+Mutant_2_cell0215,-2.2782,0.0459,Classical monocytes,Mutant_2,Mutant,Mutant_2_mc6
+Mutant_2_cell0216,4.2232,-2.9415,B cells,Mutant_2,Mutant,Mutant_2_mc4
+Mutant_2_cell0217,-2.9337,-3.0985,Macrophages,Mutant_2,Mutant,Mutant_2_mc5
+Mutant_2_cell0218,1.8666,0.097,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0219,1.0321,-0.179,cDC2,Mutant_2,Mutant,Mutant_2_mc2
+Mutant_2_cell0220,-1.5316,2.0437,Non-classical monocytes,Mutant_2,Mutant,Mutant_2_mc6

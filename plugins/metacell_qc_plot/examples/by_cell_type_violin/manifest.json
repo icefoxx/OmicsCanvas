@@ -1,0 +1,15 @@
+{
+  "id": "by_cell_type_violin",
+  "label": "By cell type and condition",
+  "plugin_id": "metacell_qc_plot",
+  "plot_type": "by_cell_type_violin",
+  "mode": "violin",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/metacells.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/metacell_qc_plot/plot.R --input plugins/metacell_qc_plot/examples/by_cell_type_violin/input/metacells.csv --params plugins/metacell_qc_plot/examples/by_cell_type_violin/params.json --output /tmp/metacell_qc_plot_by_cell_type_violin_out"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "source_column": "gene1",
+  "target_column": "gene2",
+  "weight_column": "weight",
+  "node_id_column": "gene",
+  "group_column": "module",
+  "kme_column": "kME"
+}

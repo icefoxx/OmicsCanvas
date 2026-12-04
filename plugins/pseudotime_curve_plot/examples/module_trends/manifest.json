@@ -1,0 +1,15 @@
+{
+  "id": "module_trends",
+  "label": "Module trends",
+  "plugin_id": "pseudotime_curve_plot",
+  "plot_type": "pseudotime_curve_plot",
+  "mode": "facet_module",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells_wide.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/pseudotime_curve_plot/plot.R --input plugins/pseudotime_curve_plot/examples/module_trends/input/cells_wide.csv --params plugins/pseudotime_curve_plot/examples/module_trends/params.json --output /tmp/pseudotime_curve_plot_module_trends_out"
+  }
+}

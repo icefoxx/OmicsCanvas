@@ -1,0 +1,18 @@
+{
+  "id": "differential",
+  "label": "Differential interaction strength",
+  "plugin_id": "cell_communication_heatmap",
+  "plot_type": "differential",
+  "mode": "differential",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/cell_communication_heatmap/plot.R --input plugins/cell_communication_heatmap/examples/differential/input/interactions.csv --group_sizes plugins/cell_communication_heatmap/examples/differential/input/group_sizes.csv --params plugins/cell_communication_heatmap/examples/differential/params.json --output /tmp/cell_communication_heatmap_differential"
+  },
+  "blurb": "Mutant minus Control on a diverging scale centred at zero; signed marginal sums.",
+  "howto": "plot_type=differential; measure=strength; condition_order=[Control, Mutant]"
+}

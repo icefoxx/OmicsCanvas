@@ -1,0 +1,461 @@
+{
+  "data_mapping": {
+    "input_mode": {
+      "type": "select",
+      "label": "Input table",
+      "default": "auto",
+      "help": "interactions: one row per sender, receiver and ligand-receptor pair (counts and strengths are computed); roles: one row per group and pathway with outgoing/incoming strength; auto: detected from the column names.",
+      "options": [
+        "auto",
+        "interactions",
+        "roles"
+      ]
+    },
+    "source_column": {
+      "type": "column",
+      "label": "Sender column",
+      "default": "",
+      "help": "Sending cell group. Empty: source, sender, from. Not used for input_mode = roles."
+    },
+    "target_column": {
+      "type": "column",
+      "label": "Receiver column",
+      "default": "",
+      "help": "Receiving cell group. Empty: target, receiver, to. Not used for input_mode = roles."
+    },
+    "value_column": {
+      "type": "column",
+      "label": "Probability column",
+      "default": "",
+      "help": "Communication probability per interaction (input_mode = interactions). Empty: prob, probability, weight, strength, score, value."
+    },
+    "pvalue_column": {
+      "type": "column",
+      "label": "P-value column",
+      "default": "",
+      "help": "Permutation p-value per interaction; rows above pvalue_threshold are dropped. Empty: pval, pvalue, p_value. Missing: all rows kept. Interaction input only."
+    },
+    "pathway_column": {
+      "type": "column",
+      "label": "Pathway column",
+      "default": "",
+      "help": "Signaling pathway of each interaction. Empty: pathway_name, pathway, signaling."
+    },
+    "condition_column": {
+      "type": "column",
+      "label": "Condition column",
+      "default": "",
+      "help": "Condition (dataset) of each row, also read in the group size table. Empty: condition, datasets, dataset. Missing: one condition."
+    },
+    "condition_order": {
+      "type": "string_array",
+      "label": "Conditions",
+      "default": [],
+      "help": "Conditions to show, in order; the first is the reference for differences. Empty: all, in table order."
+    },
+    "group_column": {
+      "type": "column",
+      "label": "Group column",
+      "default": "",
+      "help": "Cell group of each role row (input_mode = roles). Empty: group, cell_type, identity, cluster."
+    },
+    "outgoing_column": {
+      "type": "column",
+      "label": "Outgoing column",
+      "default": "",
+      "help": "Outgoing (sending) strength per group and pathway (input_mode = roles). Empty: outgoing, outdeg."
+    },
+    "incoming_column": {
+      "type": "column",
+      "label": "Incoming column",
+      "default": "",
+      "help": "Incoming (receiving) strength per group and pathway (input_mode = roles). Empty: incoming, indeg."
+    }
+  },
+  "statistics": {
+    "plot_type": {
+      "type": "select",
+      "label": "Plot type",
+      "default": "heatmap",
+      "help": "heatmap: pathways x groups, one panel per condition; scatter: outgoing vs incoming strength per group.",
+      "options": [
+        "heatmap",
+        "scatter"
+      ]
+    },
+    "pattern": {
+      "type": "select",
+      "label": "Role",
+      "default": "outgoing",
+      "help": "Heatmap values: outgoing (group as sender), incoming (group as receiver) or overall (sum of both).",
+      "options": [
+        "outgoing",
+        "incoming",
+        "overall"
+      ]
+    },
+    "row_scale": {
+      "type": "boolean",
+      "label": "Scale each pathway",
+      "default": true,
+      "help": "Heatmap: divide each pathway row by its maximum within a condition (relative strength 0-1). Off: raw strengths on one scale."
+    },
+    "pvalue_threshold": {
+      "type": "number",
+      "label": "P-value threshold",
+      "default": 0.05,
+      "help": "Keep interactions with p <= this value (raw permutation p-value). Only for input_mode = interactions with a p-value column.",
+      "min": 0.0001,
+      "max": 1,
+      "step": 0.005
+    },
+    "min_cells": {
+      "type": "integer",
+      "label": "Minimum cells per group",
+      "default": 10,
+      "help": "Groups with fewer cells in any shown condition are removed from all conditions. Needs the group_sizes table. Interaction input only.",
+      "min": 0,
+      "max": 1000,
+      "step": 1
+    },
+    "groups_include": {
+      "type": "string_array",
+      "label": "Groups to keep",
+      "default": [],
+      "help": "Keep only interactions between these cell groups. Empty: all."
+    },
+    "groups_exclude": {
+      "type": "string_array",
+      "label": "Groups to drop",
+      "default": [],
+      "help": "Remove interactions involving these cell groups."
+    },
+    "group_order": {
+      "type": "string_array",
+      "label": "Group order",
+      "default": [],
+      "help": "Order of the cell groups. Empty: order of the group size table, else of the data."
+    },
+    "pathways_include": {
+      "type": "string_array",
+      "label": "Pathways to keep",
+      "default": [],
+      "help": "Keep only these signaling pathways. Empty: all."
+    },
+    "pathways_exclude": {
+      "type": "string_array",
+      "label": "Pathways to drop",
+      "default": [],
+      "help": "Remove these signaling pathways."
+    },
+    "top_n": {
+      "type": "integer",
+      "label": "Pathways shown",
+      "default": 0,
+      "help": "Heatmap: keep the N pathways with the highest total strength (0 = all).",
+      "min": 0,
+      "max": 200,
+      "step": 1
+    }
+  },
+  "layout": {
+    "comparison_layout": {
+      "type": "select",
+      "label": "Condition comparison",
+      "default": "panels",
+      "help": "Scatter with two or more conditions: panels side by side on shared axes, or arrows from the first to the second condition in one panel.",
+      "options": [
+        "panels",
+        "arrows"
+      ]
+    },
+    "cluster_rows": {
+      "type": "boolean",
+      "label": "Cluster pathways",
+      "default": false,
+      "help": "Heatmap: order pathways by hierarchical clustering instead of total strength."
+    },
+    "cluster_columns": {
+      "type": "boolean",
+      "label": "Cluster groups",
+      "default": false,
+      "help": "Heatmap: order groups by hierarchical clustering instead of group order."
+    },
+    "marginal_bar_show": {
+      "type": "boolean",
+      "label": "Marginal bars",
+      "default": true,
+      "help": "Heatmap: total strength per group (top, raw values) and per pathway (right)."
+    }
+  },
+  "marks": {
+    "point_size": {
+      "type": "number",
+      "label": "Largest point",
+      "default": 6,
+      "help": "Scatter: size of the group with the most interactions; the smallest is 35% of it.",
+      "min": 1,
+      "max": 16,
+      "step": 0.25
+    },
+    "point_alpha": {
+      "type": "number",
+      "label": "Point opacity",
+      "default": 0.85,
+      "help": "Scatter: point opacity (0-1).",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05
+    },
+    "arrow_size": {
+      "type": "number",
+      "label": "Arrow size",
+      "default": 2,
+      "help": "Scatter with comparison_layout = arrows: arrowhead length (mm).",
+      "min": 0.5,
+      "max": 6,
+      "step": 0.1
+    },
+    "arrow_color": {
+      "type": "color",
+      "label": "Arrow colour",
+      "default": "#262626",
+      "help": "Scatter with comparison_layout = arrows: arrow colour."
+    }
+  },
+  "colors": {
+    "heatmap_palette": {
+      "type": "select",
+      "label": "Heatmap palette",
+      "default": "auto",
+      "help": "Heatmap colour scale. auto: BuGn for outgoing, GnBu for incoming, OrRd for overall.",
+      "options": [
+        "auto",
+        "Viridis",
+        "BuGn",
+        "GnBu",
+        "OrRd",
+        "Reds",
+        "Blues",
+        "Purples",
+        "YlOrRd"
+      ]
+    },
+    "na_color": {
+      "type": "color",
+      "label": "Empty cell colour",
+      "default": "#FFFFFF",
+      "help": "Heatmap cells with zero strength."
+    },
+    "bar_color": {
+      "type": "color",
+      "label": "Pathway bar colour",
+      "default": "#7F7F7F",
+      "help": "Heatmap: colour of the per-pathway total bars (right)."
+    },
+    "palette": {
+      "type": "select",
+      "label": "Group palette",
+      "default": "Distinct",
+      "help": "Colours of the cell groups, in group order.",
+      "options": [
+        "Distinct",
+        "Set 2",
+        "Dark 3",
+        "Viridis"
+      ]
+    },
+    "group_colors": {
+      "type": "object",
+      "label": "Group colours",
+      "default": {},
+      "help": "Map {group: colour} overriding the palette for single groups."
+    }
+  },
+  "labels": {
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "default": "",
+      "help": "Empty: Outgoing/Incoming/Overall signaling patterns (heatmap) or Signaling roles (scatter)."
+    },
+    "title_show": {
+      "type": "boolean",
+      "label": "Show title",
+      "default": true,
+      "help": "Hide to drop the title and its space."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": "Subtitle",
+      "default": "",
+      "help": "Optional line under the title."
+    },
+    "title_size": {
+      "type": "number",
+      "label": "Title size",
+      "default": 13,
+      "help": "Font size of the title (pt).",
+      "min": 6,
+      "max": 30,
+      "step": 0.5
+    },
+    "xlab": {
+      "type": "string",
+      "label": "X axis title",
+      "default": "",
+      "help": "Scatter. Empty: Outgoing interaction strength."
+    },
+    "ylab": {
+      "type": "string",
+      "label": "Y axis title",
+      "default": "",
+      "help": "Scatter. Empty: Incoming interaction strength."
+    },
+    "label_show": {
+      "type": "boolean",
+      "label": "Show group labels",
+      "default": true,
+      "help": "Scatter: name each group next to its point."
+    },
+    "label_size": {
+      "type": "number",
+      "label": "Group label size",
+      "default": 3.2,
+      "help": "Scatter: size of the group names (ggplot units).",
+      "min": 1,
+      "max": 10,
+      "step": 0.1
+    },
+    "x_axis_text_size": {
+      "type": "number",
+      "label": "Group name size",
+      "default": 9,
+      "help": "Heatmap: font size of the group names (pt).",
+      "min": 4,
+      "max": 20,
+      "step": 0.5
+    },
+    "y_axis_text_size": {
+      "type": "number",
+      "label": "Pathway name size",
+      "default": 8,
+      "help": "Heatmap: font size of the pathway names (pt).",
+      "min": 4,
+      "max": 20,
+      "step": 0.5
+    },
+    "x_axis_text_angle": {
+      "type": "select",
+      "label": "Group name angle",
+      "default": 90,
+      "help": "Heatmap: rotation of the group names (degrees).",
+      "options": [
+        0,
+        45,
+        90
+      ]
+    }
+  },
+  "legend": {
+    "legend_show": {
+      "type": "boolean",
+      "label": "Show legend",
+      "default": true,
+      "help": "Show the legends."
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "Legend position",
+      "default": "right",
+      "help": "Where the legends go.",
+      "options": [
+        "right",
+        "bottom",
+        "top",
+        "left"
+      ]
+    },
+    "legend_title": {
+      "type": "string",
+      "label": "Legend title",
+      "default": "",
+      "help": "Heatmap: colour scale title (empty: Relative strength). Scatter with arrows: condition legend title (empty: Condition)."
+    },
+    "legend_text_size": {
+      "type": "number",
+      "label": "Legend text size",
+      "default": 9,
+      "help": "Font size of legend labels (pt).",
+      "min": 5,
+      "max": 20,
+      "step": 0.5
+    },
+    "legend_title_size": {
+      "type": "number",
+      "label": "Legend title size",
+      "default": 10,
+      "help": "Font size of legend titles (pt).",
+      "min": 5,
+      "max": 24,
+      "step": 0.5
+    }
+  },
+  "theme": {
+    "font_family": {
+      "type": "select",
+      "label": "Font family",
+      "default": "sans",
+      "help": "Font family of all text.",
+      "options": [
+        "sans",
+        "serif",
+        "mono"
+      ]
+    },
+    "base_size": {
+      "type": "number",
+      "label": "Base font size",
+      "default": 11,
+      "help": "Base font size (pt): panel titles and axis text scale with it.",
+      "min": 6,
+      "max": 24,
+      "step": 0.5
+    },
+    "grid_show": {
+      "type": "boolean",
+      "label": "Show grid",
+      "default": false,
+      "help": "Scatter: light major grid lines."
+    }
+  },
+  "export": {
+    "width": {
+      "type": "number",
+      "label": "Width",
+      "default": 6.5,
+      "help": "Figure width in inches.",
+      "min": 2,
+      "max": 30,
+      "step": 0.1
+    },
+    "height": {
+      "type": "number",
+      "label": "Height",
+      "default": 6.5,
+      "help": "Figure height in inches.",
+      "min": 2,
+      "max": 30,
+      "step": 0.1
+    },
+    "dpi": {
+      "type": "integer",
+      "label": "PNG resolution",
+      "default": 300,
+      "help": "Dots per inch of result.png.",
+      "min": 72,
+      "max": 1200,
+      "step": 1
+    }
+  }
+}

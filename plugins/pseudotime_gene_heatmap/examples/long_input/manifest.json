@@ -1,0 +1,15 @@
+{
+  "id": "long_input",
+  "label": "Long-format cells, loess fit",
+  "plugin_id": "pseudotime_gene_heatmap",
+  "plot_type": "pseudotime_gene_heatmap",
+  "mode": "long",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells_long.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/pseudotime_gene_heatmap/plot.R --input plugins/pseudotime_gene_heatmap/examples/long_input/input/cells_long.csv --params plugins/pseudotime_gene_heatmap/examples/long_input/params.json --output /tmp/pseudotime_gene_heatmap_long_input_out"
+  }
+}

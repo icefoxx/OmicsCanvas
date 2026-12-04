@@ -1,0 +1,17 @@
+{
+  "id": "role_table",
+  "label": "Overall roles from a role table",
+  "plugin_id": "signaling_role_plot",
+  "plot_type": "heatmap",
+  "mode": "heatmap",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/signaling_roles.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/signaling_role_plot/plot.R --input plugins/signaling_role_plot/examples/role_table/input/signaling_roles.csv --params plugins/signaling_role_plot/examples/role_table/params.json --output /tmp/signaling_role_plot_role_table"
+  },
+  "blurb": "Pre-computed role table (group, pathway, outgoing, incoming, condition) drawn as overall (sum) roles, top 12 pathways.",
+  "howto": "input_mode auto-detects roles; pattern=overall; top_n=12"
+}

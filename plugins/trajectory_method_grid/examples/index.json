@@ -1,0 +1,61 @@
+{
+  "plugin_id": "trajectory_method_grid",
+  "examples": [
+    {
+      "id": "basic",
+      "label": "Four methods, two roots",
+      "plugin_id": "trajectory_method_grid",
+      "plot_type": "basic",
+      "mode": "panel_scale",
+      "params": "basic/params.json",
+      "inputs": {
+        "input": "basic/input/pseudotime_long.csv",
+        "curves": "basic/input/curves.csv",
+        "graph": "basic/input/graph.csv",
+        "group_edges": "basic/input/group_edges.csv"
+      },
+      "expected": "basic/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/trajectory_method_grid/plot.R --input plugins/trajectory_method_grid/examples/basic/input/pseudotime_long.csv --curves plugins/trajectory_method_grid/examples/basic/input/curves.csv --graph plugins/trajectory_method_grid/examples/basic/input/graph.csv --group_edges plugins/trajectory_method_grid/examples/basic/input/group_edges.csv --params plugins/trajectory_method_grid/examples/basic/params.json --output /tmp/trajectory_method_grid_basic"
+      },
+      "blurb": "Rows are methods, columns the group reference plus one pseudotime panel per root; a panel whose root group does not have the lowest median is replaced by a note.",
+      "howto": "long table (method, root, cell, UMAP_1, UMAP_2, cell_type, pseudotime) \u00b7 curves, graph, group_edges per method \u00b7 width/height 0 = automatic"
+    },
+    {
+      "id": "shared_scale",
+      "label": "Shared pseudotime scale",
+      "plugin_id": "trajectory_method_grid",
+      "plot_type": "shared_scale",
+      "mode": "shared_scale",
+      "params": "shared_scale/params.json",
+      "inputs": {
+        "input": "shared_scale/input/pseudotime_long.csv",
+        "curves": "shared_scale/input/curves.csv"
+      },
+      "expected": "shared_scale/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/trajectory_method_grid/plot.R --input plugins/trajectory_method_grid/examples/shared_scale/input/pseudotime_long.csv --curves plugins/trajectory_method_grid/examples/shared_scale/input/curves.csv --params plugins/trajectory_method_grid/examples/shared_scale/params.json --output /tmp/trajectory_method_grid_shared_scale"
+      },
+      "blurb": "Two methods on one unscaled colour bar, so the range of each method can be compared; nothing is hidden.",
+      "howto": "pseudotime_scale=none \u00b7 methods_include \u00b7 drop_failed_root=false"
+    },
+    {
+      "id": "method_scale_custom",
+      "label": "Scaled per method, custom layout",
+      "plugin_id": "trajectory_method_grid",
+      "plot_type": "method_scale_custom",
+      "mode": "custom",
+      "params": "method_scale_custom/params.json",
+      "inputs": {
+        "input": "method_scale_custom/input/pseudotime_long.csv",
+        "group_edges": "method_scale_custom/input/group_edges.csv"
+      },
+      "expected": "method_scale_custom/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/trajectory_method_grid/plot.R --input plugins/trajectory_method_grid/examples/method_scale_custom/input/pseudotime_long.csv --group_edges plugins/trajectory_method_grid/examples/method_scale_custom/input/group_edges.csv --params plugins/trajectory_method_grid/examples/method_scale_custom/params.json --output /tmp/trajectory_method_grid_method_scale_custom"
+      },
+      "blurb": "Pseudotime rescaled once per method (both roots share the range), reference column, outlines and median subtitles off, roots reordered.",
+      "howto": "pseudotime_scale=method \u00b7 reference_column_show=false \u00b7 outline_show=false \u00b7 root_order \u00b7 width/height set"
+    }
+  ]
+}

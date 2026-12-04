@@ -1,0 +1,17 @@
+id: composition_test_dotplot
+name: Composition Enrichment Dot Matrix
+version: 1.0.0
+description: Dot matrix of cell-composition enrichment per cluster and condition - effect (log2 odds ratio or Ro/e) as colour, significance as dot size or stars, with marginal cell totals.
+language: R
+entrypoint: plot.R
+category: Expression / Statistics
+subcategory: Composition
+status: beta
+inputs:
+- id: input
+  type: table
+  formats: [csv, tsv, txt]
+  required: true
+outputs: [result.svg, result.pdf, result.png, figure.json, run.log, data_used.csv, sample_proportions.csv]
+runtime:
+  command: Rscript plugins/composition_test_dotplot/plot.R --input input.csv --params params.json --output output_dir

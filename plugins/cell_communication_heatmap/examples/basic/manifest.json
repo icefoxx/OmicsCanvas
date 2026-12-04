@@ -1,0 +1,18 @@
+{
+  "id": "basic",
+  "label": "Interaction counts by condition",
+  "plugin_id": "cell_communication_heatmap",
+  "plot_type": "matrix",
+  "mode": "matrix",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/cell_communication_heatmap/plot.R --input plugins/cell_communication_heatmap/examples/basic/input/interactions.csv --group_sizes plugins/cell_communication_heatmap/examples/basic/input/group_sizes.csv --params plugins/cell_communication_heatmap/examples/basic/params.json --output /tmp/cell_communication_heatmap_basic"
+  },
+  "blurb": "Number of significant ligand-receptor pairs per sender (rows) and receiver (columns) in Control and Mutant on one colour scale; bars give incoming (top) and outgoing (right) totals.",
+  "howto": "plot_type=matrix; measure=count; condition column detected"
+}

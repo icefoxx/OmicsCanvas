@@ -1,0 +1,22 @@
+id: metacell_dim_plot
+name: Metacell Dim Plot
+version: 1.0.0
+description: Cells on an embedding with metacell centroids sized by metacell size and coloured by majority group or purity.
+language: R
+entrypoint: plot.R
+category: Dimension
+subcategory: Embedding
+status: beta
+inputs:
+- id: input
+  type: table
+  formats: [csv, tsv, txt]
+  required: true
+- id: metacells
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+  flag: --metacells
+outputs: [result.svg, result.pdf, result.png, figure.json, run.log, data_used.csv, metacells_used.csv]
+runtime:
+  command: Rscript plugins/metacell_dim_plot/plot.R --input cells.csv --metacells metacells.csv --params params.json --output output_dir

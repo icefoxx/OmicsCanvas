@@ -1,0 +1,10 @@
+{
+  "source_column": "gene1",
+  "target_column": "gene2",
+  "weight_column": "weight",
+  "edge_group_column": "module",
+  "node_size_by": "connectivity",
+  "layout_algorithm": "stress",
+  "top_n": 8,
+  "label_size": 2.6
+}

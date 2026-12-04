@@ -1,0 +1,8 @@
+method,from,to,weight
+Cluster graph,HSPC,GMP,0.86
+Cluster graph,GMP,cMoP,0.58
+Cluster graph,GMP,Promyelocyte,0.55
+Cluster graph,cMoP,Monocyte,0.72
+Cluster graph,Promyelocyte,Neutrophil,0.77
+Cluster graph,cMoP,Promyelocyte,0.09
+Cluster graph,HSPC,cMoP,0.02

@@ -1,0 +1,363 @@
+summary: Sender by receiver heatmap of predicted cell-cell communication with incoming and
+  outgoing totals, its difference between conditions, or a ligand-receptor bubble matrix.
+observation_type: ligand-receptor predictions between annotated cell groups, optionally per
+  condition
+best_for:
+- Read exact communication values for every sender-receiver pair
+- Show signed changes between two conditions with group totals
+- Identify which ligand-receptor pairs carry signal between chosen groups
+input_requirements: 'One long table with one row per sender, receiver and ligand-receptor
+  pair: sender, receiver, probability, p-value, pathway, ligand and receptor (or interaction
+  name) and optional condition. Matrix and differential modes also accept one aggregated row
+  per sender-receiver pair. Optional group-size table for min_cells.'
+learn_more: Rows are senders and columns receivers; top bars sum incoming and right bars outgoing
+  values. Conditions share one colour scale. Differential mode uses a blue-white-red scale
+  centred at zero. Bubble mode shows the top ligand-receptor pairs for selected senders and
+  receivers, colour = probability and size = p-value class.
+interpretation:
+- id: cells
+  title: Cell colour
+  type: direct
+  text: Colour encodes count or strength from the row group to the column group; white cells
+    have no significant pair.
+- id: bars
+  title: Marginal bars
+  type: derived
+  text: Top bars are column sums (incoming) and right bars row sums (outgoing) of the shown
+    matrix.
+- id: bubbles
+  title: Bubble size
+  type: direct
+  text: Bubble size is a p-value class (p < 0.01, 0.01 to 0.05, above 0.05 only if the threshold
+    is raised) because permutation p-values are often exactly zero.
+cautions:
+- id: predicted
+  title: Predicted, not measured
+  text: Links are predicted from co-expression of ligand and receptor genes in each group.
+    They do not show that cells touch, share a niche or signal; spatial or functional data
+    are needed for that.
+- id: pvalue
+  title: Permutation p-values
+  text: The p-value permutes group labels within one pooled sample and says nothing about
+    reproducibility across animals or patients. Rows above pvalue_threshold are dropped and
+    counted in run.log and figure.json.
+- id: cell_numbers
+  title: Group size and detection
+  text: Communication probability rises with group abundance and with genes detected, so large
+    or transcript-rich groups gain links and low-UMI groups look quiet. Check group sizes,
+    use min_cells, and do not read a missing link as absent signalling.
+- id: differential
+  title: Descriptive differences
+  text: Differential views show the second minus the first condition of condition_order without
+    a statistical test. Do not call a change significant from them; with replicates, infer
+    per sample and test across samples.
+- id: single_pairs
+  title: Single pairs
+  text: Prefer pathways supported by several ligand-receptor pairs and confirm ligand and
+    receptor expression directly before interpreting one bubble.
+examples:
+- id: basic
+  title: Interaction counts by condition
+  description: Compare sender-receiver interaction counts between conditions
+  demo_id: basic
+  variant_id: basic
+  scenario: Compare sender-receiver interaction counts between conditions
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/cell_communication_heatmap/all_examples_gallery/basic.png
+  mappings: &id001
+    source_column: source
+    target_column: target
+    value_column: prob
+    pvalue_column: pval
+    pathway_column: pathway_name
+    condition_column: condition
+- id: strength_single
+  title: Interaction strength with values
+  description: Read summed communication probability for each pair
+  demo_id: strength_single
+  variant_id: strength_single
+  scenario: Read summed communication probability for each pair
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/cell_communication_heatmap/all_examples_gallery/strength_single.png
+  mappings: &id002
+    source_column: source
+    target_column: target
+    value_column: prob
+    pvalue_column: pval
+    pathway_column: pathway_name
+- id: differential
+  title: Differential strength
+  description: Show signed changes in strength in Mutant versus Control
+  demo_id: differential
+  variant_id: differential
+  scenario: Show signed changes in strength in Mutant versus Control
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/cell_communication_heatmap/all_examples_gallery/differential.png
+  mappings: *id001
+- id: lr_bubble
+  title: Ligand-receptor bubbles
+  description: Show which pairs carry signal between stromal and immune groups
+  demo_id: lr_bubble
+  variant_id: lr_bubble
+  scenario: Show which pairs carry signal between stromal and immune groups
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/cell_communication_heatmap/all_examples_gallery/lr_bubble.png
+  mappings: *id002
+- id: lr_bubble_comparison
+  title: Ligand-receptor comparison
+  description: Compare macrophage ligand-receptor signals between conditions
+  demo_id: lr_bubble_comparison
+  variant_id: lr_bubble_comparison
+  scenario: Compare macrophage ligand-receptor signals between conditions
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/cell_communication_heatmap/all_examples_gallery/lr_bubble_comparison.png
+  mappings: *id001
+customization:
+- label: Input table
+  default: auto
+  help: 'interactions: one row per sender, receiver and ligand-receptor pair (counts and strengths
+    are computed); aggregated: one row per sender-receiver pair with a ready value; auto:
+    detected from the column names.'
+  parameter: input_mode
+- label: Sender column
+  default: ''
+  help: 'Sending cell group. Empty: source, sender, from.'
+  parameter: source_column
+- label: Receiver column
+  default: ''
+  help: 'Receiving cell group. Empty: target, receiver, to.'
+  parameter: target_column
+- label: Probability column
+  default: ''
+  help: 'Communication probability per row (interactions) or the ready value (aggregated).
+    Empty: prob, probability, weight, strength, score, value, count.'
+  parameter: value_column
+- label: P-value column
+  default: ''
+  help: 'Permutation p-value per interaction; rows above pvalue_threshold are dropped. Empty:
+    pval, pvalue, p_value. Missing: all rows kept.'
+  parameter: pvalue_column
+- label: Pathway column
+  default: ''
+  help: 'Signaling pathway of each interaction. Empty: pathway_name, pathway, signaling.'
+  parameter: pathway_column
+- label: Ligand-receptor label column
+  default: ''
+  help: 'Label of each ligand-receptor pair (bubble mode rows). Empty: interaction_name_2,
+    interaction_name; else ligand - receptor.'
+  parameter: interaction_column
+- label: Ligand column
+  default: ''
+  help: 'Used to build pair labels when no label column exists. Empty: ligand.'
+  parameter: ligand_column
+- label: Receptor column
+  default: ''
+  help: 'Used to build pair labels when no label column exists. Empty: receptor.'
+  parameter: receptor_column
+- label: Condition column
+  default: ''
+  help: 'Condition (dataset) of each row, also read in the group size table. Empty: condition,
+    datasets, dataset. Missing: one condition.'
+  parameter: condition_column
+- label: Conditions
+  default: []
+  help: 'Conditions to show, in order; the first is the reference for differences. Empty:
+    all, in table order.'
+  parameter: condition_order
+- label: Plot type
+  default: matrix
+  help: 'matrix: sender x receiver heatmap per condition; differential: second minus first
+    condition; bubble: ligand-receptor pairs x sender -> receiver (needs the interaction table).'
+  parameter: plot_type
+- label: Measure
+  default: count
+  help: 'count: number of significant ligand-receptor pairs; strength: sum of communication
+    probabilities (matrix and differential).'
+  parameter: measure
+- label: Normalise per condition
+  default: none
+  help: 'total: divide each condition by its total (matrix and differential), so conditions
+    with different cell numbers compare as shares.'
+  parameter: normalize
+- label: P-value threshold
+  default: 0.05
+  help: Keep interactions with p <= this value (raw permutation p-value). Only for input_mode
+    = interactions with a p-value column.
+  parameter: pvalue_threshold
+- label: Minimum cells per group
+  default: 10
+  help: Groups with fewer cells in any shown condition are removed from all conditions. Needs
+    the group_sizes table.
+  parameter: min_cells
+- label: Groups to keep
+  default: []
+  help: 'Keep only interactions between these cell groups. Empty: all.'
+  parameter: groups_include
+- label: Groups to drop
+  default: []
+  help: Remove interactions involving these cell groups.
+  parameter: groups_exclude
+- label: Group order
+  default: []
+  help: 'Order of the cell groups. Empty: order of the group size table, else of the data.'
+  parameter: group_order
+- label: Pathways to keep
+  default: []
+  help: 'Keep only these signaling pathways. Empty: all.'
+  parameter: pathways_include
+- label: Pathways to drop
+  default: []
+  help: Remove these signaling pathways.
+  parameter: pathways_exclude
+- label: Senders
+  default: []
+  help: 'Only these sending groups (rows, or bubble columns), in this order. Empty: all.'
+  parameter: sources_include
+- label: Receivers
+  default: []
+  help: 'Only these receiving groups (columns, or bubble columns), in this order. Empty: all.'
+  parameter: targets_include
+- label: Ligand-receptor pairs
+  default: 25
+  help: 'Bubble mode: show the N pairs with the highest probability.'
+  parameter: top_n
+- label: Group rows by pathway
+  default: false
+  help: 'Bubble mode: one block of rows per pathway, labelled on the left.'
+  parameter: split_pathways
+- label: Cluster senders
+  default: false
+  help: Order senders by hierarchical clustering of the summed matrix (matrix and differential).
+  parameter: cluster_rows
+- label: Cluster receivers
+  default: false
+  help: Order receivers by hierarchical clustering of the summed matrix (matrix and differential).
+  parameter: cluster_columns
+- label: Marginal bars
+  default: true
+  help: Bars of the column sums (incoming, top) and row sums (outgoing, right); signed in
+    differential mode.
+  parameter: marginal_bar_show
+- label: Show values
+  default: false
+  help: Write the value in each non-empty cell (matrix and differential).
+  parameter: show_value
+- label: Value text size
+  default: 7
+  help: Font size of cell values (pt); needs show_value.
+  parameter: value_text_size
+- label: Cell border colour
+  default: '#FFFFFF'
+  help: Colour of the lines between cells (matrix and differential).
+  parameter: border_color
+- label: Largest bubble
+  default: 4
+  help: Bubble size for p < 0.01; 0.01-0.05 is drawn at 65% (bubble mode).
+  parameter: point_size
+- label: Value palette
+  default: auto
+  help: 'Colour scale of counts, strengths or probabilities. auto: Reds for matrices, Spectral
+    (blue low, red high) for bubbles.'
+  parameter: heatmap_palette
+- label: Decrease colour
+  default: '#2166AC'
+  help: Negative differences (plot_type = differential).
+  parameter: low_color
+- label: No-change colour
+  default: '#FFFFFF'
+  help: Zero difference (plot_type = differential).
+  parameter: mid_color
+- label: Increase colour
+  default: '#B2182B'
+  help: Positive differences (plot_type = differential).
+  parameter: high_color
+- label: Empty cell colour
+  default: '#FFFFFF'
+  help: Cells without any interaction (matrix and differential).
+  parameter: na_color
+- label: Group palette
+  default: Distinct
+  help: Colours of the group bars and annotation strips, in group order (matrix and differential).
+  parameter: palette
+- label: Group colours
+  default: {}
+  help: 'Map {group: colour} overriding the palette for single groups.'
+  parameter: group_colors
+- label: Title
+  default: ''
+  help: 'Empty: the measure (Number of interactions, Differential interaction strength, Ligand-receptor
+    communication).'
+  parameter: title
+- label: Show title
+  default: true
+  help: Hide to drop the title and its space.
+  parameter: title_show
+- label: Subtitle
+  default: ''
+  help: Optional line under the title.
+  parameter: subtitle
+- label: Title size
+  default: 13
+  help: Font size of the title (pt).
+  parameter: title_size
+- label: Column label size
+  default: 9
+  help: Font size of receiver (or bubble column) labels (pt).
+  parameter: x_axis_text_size
+- label: Row label size
+  default: 9
+  help: Font size of sender (or ligand-receptor) labels (pt).
+  parameter: y_axis_text_size
+- label: Column label angle
+  default: 90
+  help: Rotation of the column labels (degrees).
+  parameter: x_axis_text_angle
+- label: Show legend
+  default: true
+  help: Show the legends.
+  parameter: legend_show
+- label: Legend position
+  default: right
+  help: Where the legends go.
+  parameter: legend_position
+- label: Legend title
+  default: ''
+  help: 'Title of the colour scale. Empty: the measure, or Commun. prob. in bubble mode.'
+  parameter: legend_title
+- label: Legend text size
+  default: 9
+  help: Font size of legend labels (pt).
+  parameter: legend_text_size
+- label: Legend title size
+  default: 10
+  help: Font size of legend titles (pt).
+  parameter: legend_title_size
+- label: Font family
+  default: sans
+  help: Font family of all text.
+  parameter: font_family
+- label: Base font size
+  default: 11
+  help: 'Base font size (pt): panel titles and axis text scale with it.'
+  parameter: base_size
+- label: Width
+  default: 6.5
+  help: Figure width in inches.
+  parameter: width
+- label: Height
+  default: 5.5
+  help: Figure height in inches.
+  parameter: height
+- label: PNG resolution
+  default: 300
+  help: Dots per inch of result.png.
+  parameter: dpi
+reporting:
+  base_template: '{family_name}. Report measure, p-value threshold, minimum cells per group,
+    reference condition, selected senders and receivers and the number of ligand-receptor
+    pairs shown.'

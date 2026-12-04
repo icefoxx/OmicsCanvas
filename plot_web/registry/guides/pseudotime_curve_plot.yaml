@@ -1,0 +1,118 @@
+summary: Draw fitted expression curves of genes along pseudotime, per lineage, over the
+  cells with confidence bands, in panels by gene, lineage or gene module.
+observation_type: single cells ordered by an inferred pseudotime on one or more lineages,
+  or curves already fitted against pseudotime
+best_for:
+- Check whether a gene really changes along a trajectory, and on which branch
+- Show the order in which marker genes switch on and off along one lineage
+- Summarise gene modules as curves with their mean trend
+input_requirements: One per-cell table with a numeric pseudotime (one column per lineage,
+  or a pseudotime column plus a lineage column) and log-normalised expression, wide or
+  long, with an optional cell group column. Alternatively a fitted curve table with gene,
+  lineage, pseudotime, fit and optionally se.
+learn_more: Each gene is fitted against pseudotime on each lineage (GAM with a spline
+  basis of size spline_df, or loess) and predicted on an even grid. Bands are the fit
+  plus or minus z times its standard error at the chosen confidence level. Panels by
+  gene compare lineages; panels by lineage compare genes; panels by module show z-scored
+  gene curves clustered by shape with the module mean.
+interpretation:
+- id: curves
+  title: Curves and cells
+  type: direct
+  text: Lines are fitted mean expression; dots are the cells behind them, coloured by
+    group. Cell values above the cap quantile are drawn at the cap.
+- id: bands
+  title: Confidence bands
+  type: direct
+  text: Bands are pointwise intervals of the fitted mean, narrow where cells are dense.
+    They are not simultaneous bands and not a test of lineage difference.
+- id: modules
+  title: Module panels
+  type: direct
+  text: In module mode each gene's curves are z-scored across lineages, so panels compare
+    shapes, not levels. Thin lines are genes, thick lines the module mean per lineage.
+cautions:
+- id: pvalues
+  title: P values are a screen
+  text: Cells are not independent replicates and pseudotime was estimated from the same
+    expression, so gene selection by adjusted P is permissive. Rank by deviance explained
+    and confirm with replicate-aware tests.
+- id: trajectory
+  title: Trajectory quality
+  text: Curves are only as good as the pseudotime and branch assignment; no trajectory
+    inference is performed.
+- id: ranges
+  title: Lineage ranges
+  text: Lineages have their own pseudotime ranges; equal pseudotime on two lineages is
+    not necessarily the same biological stage.
+- id: zeros
+  title: Flat stretches at zero
+  text: Fits are clipped at zero for non-negative data; a flat zero stretch means not
+    detected, and dropout pulls fitted means below the expression of expressing cells.
+- id: conditions
+  title: Conditions
+  text: Drawing one lineage per condition is descriptive; comparing conditions along
+    pseudotime needs a model with a condition term.
+examples:
+- id: basic
+  title: 'Basic: genes on two lineages'
+  description: One panel per gene with the GAM curve and 95% band of each lineage over
+    the cells coloured by cell type.
+  demo_id: basic
+  variant_id: basic
+  scenario: Check chosen genes on both branches
+  data_note: Synthetic, seeded monocyte-to-macrophage cells; not real data.
+  preview_asset: plugins/pseudotime_curve_plot/all_examples_gallery/basic.png
+  mappings:
+    pseudotime_columns:
+    - Lineage1
+    - Lineage2
+    group_column: cell_type
+- id: genes_by_lineage
+  title: Order of genes on each lineage
+  description: One panel per lineage with several genes overlaid, showing the sequence
+    in which they switch on and off.
+  demo_id: genes_by_lineage
+  variant_id: genes_by_lineage
+  scenario: Show the order of marker events along each lineage
+  data_note: Synthetic, seeded monocyte-to-macrophage cells; not real data.
+  preview_asset: plugins/pseudotime_curve_plot/all_examples_gallery/genes_by_lineage.png
+  mappings:
+    pseudotime_columns:
+    - Lineage1
+    - Lineage2
+    facet_by: lineage
+- id: module_trends
+  title: Module trends
+  description: The 40 strongest genes clustered into modules by their z-scored curves;
+    thin lines are genes, thick lines the module mean.
+  demo_id: module_trends
+  variant_id: module_trends
+  scenario: Summarise gene modules as trends per lineage
+  data_note: Synthetic, seeded monocyte-to-macrophage cells; not real data.
+  preview_asset: plugins/pseudotime_curve_plot/all_examples_gallery/module_trends.png
+  mappings:
+    pseudotime_columns:
+    - Lineage1
+    - Lineage2
+    facet_by: module
+- id: fitted_curves
+  title: Pre-fitted curves with bands
+  description: Curves and standard errors from an earlier fit drawn without the cells,
+    with 99% pointwise bands.
+  demo_id: fitted_curves
+  variant_id: fitted_curves
+  scenario: Draw curves already fitted by another tool
+  data_note: Synthetic noise-free programme curves; not real data.
+  preview_asset: plugins/pseudotime_curve_plot/all_examples_gallery/fitted_curves.png
+  mappings:
+    feature_column: gene
+    lineage_column: lineage
+    pseudotime_column: pseudotime
+    fit_column: fit
+    se_column: se
+reporting:
+  base_template: '{family_name}. Report the pseudotime method and lineages, the smoother
+    (GAM spline_df or loess span), number of bins, how genes were chosen, the band
+    confidence level (pointwise), the cell value cap and, for module panels, the number
+    of modules.'

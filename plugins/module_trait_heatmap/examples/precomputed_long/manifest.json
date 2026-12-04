@@ -1,0 +1,15 @@
+{
+  "id": "precomputed_long",
+  "label": "Precomputed correlations",
+  "plugin_id": "module_trait_heatmap",
+  "plot_type": "precomputed_long",
+  "mode": "long",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/module_trait_correlations.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/module_trait_heatmap/plot.R --input plugins/module_trait_heatmap/examples/precomputed_long/input/module_trait_correlations.csv --params plugins/module_trait_heatmap/examples/precomputed_long/params.json --output /tmp/module_trait_heatmap_precomputed_long_out"
+  }
+}

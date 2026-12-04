@@ -1,0 +1,15 @@
+{
+  "id": "r_and_p_values",
+  "label": "r and p in each cell",
+  "plugin_id": "module_trait_heatmap",
+  "plot_type": "r_and_p_values",
+  "mode": "correlation",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/metacell_eigengenes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/module_trait_heatmap/plot.R --input plugins/module_trait_heatmap/examples/r_and_p_values/input/metacell_eigengenes.csv --params plugins/module_trait_heatmap/examples/r_and_p_values/params.json --output /tmp/module_trait_heatmap_r_and_p_values_out"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id_column": "cell",
+  "x_column": "UMAP_1",
+  "y_column": "UMAP_2",
+  "group_column": "cell_type",
+  "group_order": [
+    "HSPC",
+    "GMP",
+    "cMoP",
+    "Monocyte",
+    "Promyelocyte",
+    "Neutrophil"
+  ],
+  "color_by": "pseudotime",
+  "value_column": "pseudotime",
+  "root_groups": [
+    "HSPC"
+  ],
+  "terminal_groups": [
+    "Monocyte",
+    "Neutrophil"
+  ],
+  "title": "Myeloid differentiation"
+}

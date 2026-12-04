@@ -1,0 +1,19 @@
+{
+  "id_column": "cell",
+  "x_column": "UMAP_1",
+  "y_column": "UMAP_2",
+  "group_column": "cell_type",
+  "group_order": [
+    "HSPC",
+    "GMP",
+    "cMoP",
+    "Monocyte",
+    "Promyelocyte",
+    "Neutrophil"
+  ],
+  "color_by": "group",
+  "label_show": true,
+  "group_graph_label_show": true,
+  "group_graph_label_min": 0.1,
+  "title": "Group connectivity"
+}

@@ -1,0 +1,69 @@
+{
+  "data_mapping": {
+    "x_column": {"type": "column", "label": "X column", "default": "", "help": "Embedding x of each cell (and of each centroid in the metacell table). Empty = first of UMAP_1, dim1, x."},
+    "y_column": {"type": "column", "label": "Y column", "default": "", "help": "Embedding y. Empty = first of UMAP_2, dim2, y."},
+    "group_column": {"type": "column", "label": "Group column", "default": "", "help": "Cell type or cluster of each cell; the metacell majority group and purity are computed from it. Empty = cell_type, cluster or group."},
+    "metacell_column": {"type": "column", "label": "Metacell id column", "default": "", "help": "Metacell id of each cell (and the id column of the metacell table). Empty = metacell, metacell_id, SuperCell_id or SEACells_id."},
+    "size_column": {"type": "column", "label": "Metacell size column", "default": "", "help": "Metacell table only: cells per metacell. Empty = size or <method>_size; computed from cells when absent."},
+    "purity_column": {"type": "column", "label": "Metacell purity column", "default": "", "help": "Metacell table only: fraction of cells in the majority group. Empty = purity or <method>_purity; computed from cells when absent."},
+    "groups_include": {"type": "string_array", "label": "Groups to keep", "default": [], "help": "Cells by their group, metacells by their majority group."},
+    "groups_exclude": {"type": "string_array", "label": "Groups to drop", "default": []},
+    "group_order": {"type": "string_array", "label": "Group order", "default": [], "help": "Legend order; unlisted groups follow alphabetically."}
+  },
+  "marks": {
+    "metacell_color_by": {"type": "select", "label": "Metacell fill", "default": "group", "options": ["group", "purity", "none"], "help": "group = majority group colour; purity = sequential purity scale; none = hollow circles (outline only)."},
+    "metacell_size_min": {"type": "number", "label": "Smallest metacell size", "default": 1.5, "min": 0.2, "max": 10, "step": 0.1, "help": "Point size of the smallest metacell."},
+    "metacell_size_max": {"type": "number", "label": "Largest metacell size", "default": 6, "min": 0.5, "max": 20, "step": 0.5, "help": "Point size of the largest metacell."},
+    "metacell_stroke": {"type": "number", "label": "Metacell outline width", "default": 0.4, "min": 0, "max": 3, "step": 0.05},
+    "metacell_alpha": {"type": "number", "label": "Metacell opacity", "default": 0.9, "min": 0, "max": 1, "step": 0.05, "help": "Fill opacity; not used when metacell_color_by = none."},
+    "cells_show": {"type": "boolean", "label": "Show cells", "default": true},
+    "cell_color_by": {"type": "select", "label": "Cell colour", "default": "group", "options": ["group", "grey"], "help": "grey puts the colour on the metacells only."},
+    "point_size": {"type": "number", "label": "Cell point size", "default": 0.6, "min": 0.05, "max": 5, "step": 0.05},
+    "point_alpha": {"type": "number", "label": "Cell opacity", "default": 0.6, "min": 0, "max": 1, "step": 0.05},
+    "links_show": {"type": "boolean", "label": "Lines from cells to metacell", "default": false, "help": "Needs metacell ids in the cell table."},
+    "link_color_by": {"type": "select", "label": "Line colour", "default": "grey", "options": ["grey", "group"], "help": "Only when links_show = true."},
+    "link_width": {"type": "number", "label": "Line width", "default": 0.15, "min": 0.01, "max": 2, "step": 0.01, "help": "Only when links_show = true."},
+    "link_alpha": {"type": "number", "label": "Line opacity", "default": 0.35, "min": 0, "max": 1, "step": 0.05, "help": "Only when links_show = true."}
+  },
+  "highlight": {
+    "purity_threshold": {"type": "number", "label": "Purity threshold", "default": 0.8, "min": 0, "max": 1, "step": 0.05, "help": "Metacells below it are outlined and counted in the subtitle."},
+    "impure_highlight": {"type": "boolean", "label": "Outline low-purity metacells", "default": true, "help": "Has no visible effect when no metacell is below purity_threshold."},
+    "highlight_color": {"type": "color", "label": "Low-purity outline colour", "default": "#D7263D"}
+  },
+  "colors": {
+    "palette": {"type": "select", "label": "Palette", "default": "Set 2", "options": ["Set 2", "Dark 3", "Dynamic", "Viridis", "Zissou 1"]},
+    "group_colors": {"type": "object", "label": "Colour per group", "default": {}, "help": "{\"group\": \"#hex\"}; overrides the palette."},
+    "metacell_outline_color": {"type": "color", "label": "Metacell outline colour", "default": "#1A1A1A"},
+    "low_color": {"type": "color", "label": "Low purity colour", "default": "#B30000", "help": "Only for metacell_color_by = purity."},
+    "high_color": {"type": "color", "label": "High purity colour", "default": "#FFF7EC", "help": "Only for metacell_color_by = purity."}
+  },
+  "labels": {
+    "title": {"type": "string", "label": "Title", "default": ""},
+    "subtitle": {"type": "string", "label": "Subtitle", "default": "", "help": "Empty = automatic summary (cells, metacells, median size, low-purity count) when summary_show = true."},
+    "summary_show": {"type": "boolean", "label": "Automatic summary subtitle", "default": true, "help": "Ignored when subtitle is set."},
+    "xlab": {"type": "string", "label": "X axis title", "default": "", "help": "Empty = column name."},
+    "ylab": {"type": "string", "label": "Y axis title", "default": "", "help": "Empty = column name."},
+    "title_size": {"type": "number", "label": "Title size", "default": 13, "help": "Only visible when a title is set."},
+    "axis_label_size": {"type": "number", "label": "Axis title size", "default": 11},
+    "x_axis_text_angle": {"type": "number", "label": "X tick label angle", "default": 0}
+  },
+  "legend": {
+    "legend_show": {"type": "boolean", "label": "Show legend", "default": true},
+    "legend_position": {"type": "select", "label": "Legend position", "default": "right", "options": ["right", "bottom", "top", "left"]},
+    "legend_title": {"type": "string", "label": "Group legend title", "default": "", "help": "Empty = group column name."},
+    "size_legend_title": {"type": "string", "label": "Size legend title", "default": "", "help": "Empty = Cells per metacell."},
+    "legend_text_size": {"type": "number", "label": "Legend text size", "default": 9}
+  },
+  "theme": {
+    "font_family": {"type": "string", "label": "Font family", "default": "sans"},
+    "base_size": {"type": "number", "label": "Base font size", "default": 11},
+    "equal_aspect": {"type": "boolean", "label": "Equal axis scales", "default": true, "help": "Keep one embedding unit the same length on both axes."},
+    "panel_border_show": {"type": "boolean", "label": "Panel border", "default": false},
+    "grid_show": {"type": "boolean", "label": "Grid lines", "default": false}
+  },
+  "export": {
+    "width": {"type": "number", "label": "Width (in)", "default": 7.5},
+    "height": {"type": "number", "label": "Height (in)", "default": 5.5},
+    "dpi": {"type": "number", "label": "PNG dpi", "default": 300}
+  }
+}

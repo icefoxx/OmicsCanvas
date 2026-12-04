@@ -1,0 +1,17 @@
+id: metacell_qc_plot
+name: Metacell QC Plot
+version: 1.0.0
+description: Distributions of metacell size, purity, compactness and separation by group, with QC thresholds and the share of metacells failing them.
+language: R
+entrypoint: plot.R
+category: Distribution
+subcategory: General
+status: beta
+inputs:
+- id: input
+  type: table
+  formats: [csv, tsv, txt]
+  required: true
+outputs: [result.svg, result.pdf, result.png, figure.json, run.log, data_used.csv, qc_summary.csv]
+runtime:
+  command: Rscript plugins/metacell_qc_plot/plot.R --input metacells.csv --params params.json --output output_dir

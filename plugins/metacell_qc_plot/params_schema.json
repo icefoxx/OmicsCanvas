@@ -1,0 +1,356 @@
+{
+  "data_mapping": {
+    "input_mode": {
+      "type": "select",
+      "label": "Input shape",
+      "default": "auto",
+      "options": [
+        "auto",
+        "metacells",
+        "cells"
+      ],
+      "help": "metacells = one row per metacell with metric columns; cells = one row per cell, metrics computed; auto = cells when metacell ids repeat. Choosing the mode that auto detects gives the same figure."
+    },
+    "group_column": {
+      "type": "column",
+      "label": "Group column (x axis)",
+      "default": "",
+      "help": "Usually the sample. Empty = sample, orig.ident, condition or group. In cells mode separation is measured within each group."
+    },
+    "split_column": {
+      "type": "column",
+      "label": "Split column",
+      "default": "",
+      "help": "Optional second grouping drawn side by side within each group (e.g. condition or majority cell type)."
+    },
+    "size_column": {
+      "type": "column",
+      "label": "Size column",
+      "default": "",
+      "help": "Cells per metacell. Empty = size or <method>_size. Metacells mode."
+    },
+    "purity_column": {
+      "type": "column",
+      "label": "Purity column",
+      "default": "",
+      "help": "Fraction of cells in the majority cell type. Empty = purity or <method>_purity. Metacells mode."
+    },
+    "compactness_column": {
+      "type": "column",
+      "label": "Compactness column",
+      "default": "",
+      "help": "Spread of cells within a metacell (lower = tighter). Empty = compactness. Metacells mode."
+    },
+    "separation_column": {
+      "type": "column",
+      "label": "Separation column",
+      "default": "",
+      "help": "Distance to the nearest other metacell (higher = more distinct). Empty = separation. Metacells mode."
+    },
+    "value_columns": {
+      "type": "columns",
+      "label": "Extra metric columns",
+      "default": [],
+      "help": "Further numeric per-metacell metrics, one panel each."
+    },
+    "metrics_show": {
+      "type": "string_array",
+      "label": "Metrics to show",
+      "default": [],
+      "help": "Subset of panels by column name or label start (e.g. size, Purity). Empty = all found."
+    },
+    "metacell_column": {
+      "type": "column",
+      "label": "Metacell id column",
+      "default": "",
+      "help": "Cells mode: metacell id of each cell. Empty = metacell, metacell_id, SuperCell_id or SEACells_id."
+    },
+    "annotation_column": {
+      "type": "column",
+      "label": "Cell type column",
+      "default": "",
+      "help": "Cells mode: cell label used for purity. Empty = cell_type, celltype or cluster."
+    },
+    "feature_columns": {
+      "type": "columns",
+      "label": "Embedding columns",
+      "default": [],
+      "help": "Cells mode: coordinates used for compactness and separation (PCA or harmony dims are better than UMAP). Empty = UMAP_1/UMAP_2, dim1/dim2 or x/y."
+    },
+    "groups_include": {
+      "type": "string_array",
+      "label": "Groups to keep",
+      "default": []
+    },
+    "groups_exclude": {
+      "type": "string_array",
+      "label": "Groups to drop",
+      "default": []
+    },
+    "group_order": {
+      "type": "string_array",
+      "label": "Group order",
+      "default": [],
+      "help": "x-axis order; unlisted groups follow alphabetically."
+    }
+  },
+  "marks": {
+    "plot_type": {
+      "type": "select",
+      "label": "Plot type",
+      "default": "box",
+      "options": [
+        "box",
+        "violin",
+        "histogram"
+      ]
+    },
+    "points_show": {
+      "type": "boolean",
+      "label": "Show metacells as points",
+      "default": true,
+      "help": "Box and violin only."
+    },
+    "point_size": {
+      "type": "number",
+      "label": "Point size",
+      "default": 0.8,
+      "min": 0.1,
+      "max": 5,
+      "step": 0.1,
+      "help": "Box and violin only."
+    },
+    "point_alpha": {
+      "type": "number",
+      "label": "Point opacity",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "help": "Box and violin only."
+    },
+    "bins": {
+      "type": "integer",
+      "label": "Histogram bins",
+      "default": 20,
+      "min": 5,
+      "max": 100,
+      "help": "Histogram only."
+    },
+    "facet_ncol": {
+      "type": "integer",
+      "label": "Panels per row",
+      "default": 4,
+      "min": 1,
+      "max": 8,
+      "help": "Has no effect when there are no more panels than this."
+    }
+  },
+  "statistics": {
+    "size_threshold": {
+      "type": "number",
+      "label": "Minimum size",
+      "default": 0,
+      "min": 0,
+      "step": 1,
+      "help": "Metacells with fewer cells fail; 0 = no line."
+    },
+    "purity_threshold": {
+      "type": "number",
+      "label": "Minimum purity",
+      "default": 0.8,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "help": "Metacells below it fail; 0 = no line."
+    },
+    "compactness_threshold": {
+      "type": "number",
+      "label": "Maximum compactness",
+      "default": 0,
+      "min": 0,
+      "step": 0.1,
+      "help": "Metacells above it fail; 0 = no line. Units of the embedding."
+    },
+    "separation_threshold": {
+      "type": "number",
+      "label": "Minimum separation",
+      "default": 0,
+      "min": 0,
+      "step": 0.1,
+      "help": "Metacells below it fail; 0 = no line. Units of the embedding."
+    },
+    "threshold_fraction_show": {
+      "type": "boolean",
+      "label": "Show % failing per group",
+      "default": true,
+      "help": "Box and violin only; needs at least one threshold."
+    }
+  },
+  "colors": {
+    "color_by": {
+      "type": "select",
+      "label": "Fill by",
+      "default": "none",
+      "options": [
+        "none",
+        "group",
+        "split"
+      ],
+      "help": "none = single grey (box_fill); split needs split_column (and is used automatically when one is set)."
+    },
+    "box_fill": {
+      "type": "color",
+      "label": "Fill when not coloured",
+      "default": "#E5E5E5",
+      "help": "Only for color_by = none."
+    },
+    "palette": {
+      "type": "select",
+      "label": "Palette",
+      "default": "Set 2",
+      "options": [
+        "Set 2",
+        "Dark 3",
+        "Dynamic",
+        "Viridis",
+        "Zissou 1"
+      ],
+      "help": "Only when color_by is group or split."
+    },
+    "group_colors": {
+      "type": "object",
+      "label": "Colour per level",
+      "default": {},
+      "help": "{\"level\": \"#hex\"}; overrides the palette."
+    },
+    "threshold_color": {
+      "type": "color",
+      "label": "Threshold colour",
+      "default": "#D7263D"
+    }
+  },
+  "labels": {
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": "Subtitle",
+      "default": "",
+      "help": "Empty = metacell count and how to read thresholds."
+    },
+    "xlab": {
+      "type": "string",
+      "label": "X axis title",
+      "default": "",
+      "help": "Box and violin only; empty = none."
+    },
+    "ylab": {
+      "type": "string",
+      "label": "Y axis title",
+      "default": "",
+      "help": "Empty = none (panel titles name the metric); histogram: Metacells."
+    },
+    "label_size": {
+      "type": "number",
+      "label": "% label size",
+      "default": 2.6,
+      "min": 1,
+      "max": 8,
+      "step": 0.1,
+      "help": "Box and violin only."
+    },
+    "title_size": {
+      "type": "number",
+      "label": "Title size",
+      "default": 13,
+      "help": "Only visible when a title is set."
+    },
+    "axis_label_size": {
+      "type": "number",
+      "label": "Axis title size",
+      "default": 11,
+      "help": "Only visible when an axis title is shown."
+    },
+    "x_axis_text_angle": {
+      "type": "number",
+      "label": "X tick label angle",
+      "default": 45,
+      "help": "Box and violin only."
+    }
+  },
+  "legend": {
+    "legend_show": {
+      "type": "boolean",
+      "label": "Show legend",
+      "default": true,
+      "help": "Only when color_by is group or split."
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "Legend position",
+      "default": "right",
+      "options": [
+        "right",
+        "bottom",
+        "top",
+        "left"
+      ],
+      "help": "Only when color_by is group or split."
+    },
+    "legend_title": {
+      "type": "string",
+      "label": "Legend title",
+      "default": "",
+      "help": "Empty = the coloured column name."
+    },
+    "legend_text_size": {
+      "type": "number",
+      "label": "Legend text size",
+      "default": 9,
+      "help": "Only when color_by is group or split."
+    }
+  },
+  "theme": {
+    "font_family": {
+      "type": "string",
+      "label": "Font family",
+      "default": "sans"
+    },
+    "base_size": {
+      "type": "number",
+      "label": "Base font size",
+      "default": 11
+    },
+    "panel_border_show": {
+      "type": "boolean",
+      "label": "Panel border",
+      "default": false
+    },
+    "grid_show": {
+      "type": "boolean",
+      "label": "Grid lines",
+      "default": false
+    }
+  },
+  "export": {
+    "width": {
+      "type": "number",
+      "label": "Width (in)",
+      "default": 9
+    },
+    "height": {
+      "type": "number",
+      "label": "Height (in)",
+      "default": 4.2
+    },
+    "dpi": {
+      "type": "number",
+      "label": "PNG dpi",
+      "default": 300
+    }
+  }
+}

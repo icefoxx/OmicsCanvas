@@ -1,0 +1,29 @@
+id: trajectory_method_grid
+name: Trajectory Method Grid
+version: 1.0.0
+description: Grid of embeddings comparing pseudotime of several trajectory methods (rows) started from several roots (columns), with a group reference column showing each method's path.
+language: R
+entrypoint: plot.R
+category: Dimension
+subcategory: Trajectory
+status: beta
+inputs:
+- id: input
+  type: table
+  formats: [csv, tsv, txt]
+  required: true
+- id: curves
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+- id: graph
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+- id: group_edges
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+outputs: [result.svg, result.pdf, result.png, figure.json, run.log, data_used.csv, panel_medians.csv]
+runtime:
+  command: Rscript plugins/trajectory_method_grid/plot.R --input pseudotime_long.csv --curves curves.csv --params params.json --output output_dir

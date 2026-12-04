@@ -1,0 +1,8 @@
+{
+  "id_column": "cell",
+  "pseudotime_columns": ["Lineage1", "Lineage2"],
+  "group_column": "cell_type",
+  "features_include": ["Ccr2", "Cd74", "Lyve1", "Nr4a1"],
+  "facet_ncol": 2,
+  "title": "Expression along the two branches"
+}

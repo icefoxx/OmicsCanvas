@@ -1,0 +1,13 @@
+{
+  "input_mode": "metacells",
+  "group_column": "sample",
+  "plot_type": "histogram",
+  "color_by": "group",
+  "size_threshold": 10,
+  "metrics_show": [
+    "size",
+    "purity"
+  ],
+  "width": 7.5,
+  "height": 4
+}

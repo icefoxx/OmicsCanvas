@@ -1,0 +1,15 @@
+{
+  "id": "fitted_curves",
+  "label": "Pre-fitted curves with bands",
+  "plugin_id": "pseudotime_curve_plot",
+  "plot_type": "pseudotime_curve_plot",
+  "mode": "fitted",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/fitted_curves.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/pseudotime_curve_plot/plot.R --input plugins/pseudotime_curve_plot/examples/fitted_curves/input/fitted_curves.csv --params plugins/pseudotime_curve_plot/examples/fitted_curves/params.json --output /tmp/pseudotime_curve_plot_fitted_curves_out"
+  }
+}

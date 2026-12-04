@@ -1,0 +1,18 @@
+{
+  "id": "lr_bubble_comparison",
+  "label": "Macrophage signals in two conditions",
+  "plugin_id": "cell_communication_heatmap",
+  "plot_type": "bubble",
+  "mode": "bubble",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/cell_communication_heatmap/plot.R --input plugins/cell_communication_heatmap/examples/lr_bubble_comparison/input/interactions.csv --group_sizes plugins/cell_communication_heatmap/examples/lr_bubble_comparison/input/group_sizes.csv --params plugins/cell_communication_heatmap/examples/lr_bubble_comparison/params.json --output /tmp/cell_communication_heatmap_lr_bubble_comparison"
+  },
+  "blurb": "Macrophage-sent ligand-receptor pairs, Control and Mutant next to each other for every receiver.",
+  "howto": "plot_type=bubble; sources_include=[Macrophage]; condition_order=[Control, Mutant]"
+}

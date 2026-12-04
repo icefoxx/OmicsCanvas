@@ -1,0 +1,18 @@
+{
+  "id": "basic",
+  "label": "Number of interactions by condition",
+  "plugin_id": "cell_communication_network",
+  "plot_type": "circle",
+  "mode": "circle",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/cell_communication_network/plot.R --input plugins/cell_communication_network/examples/basic/input/interactions.csv --group_sizes plugins/cell_communication_network/examples/basic/input/group_sizes.csv --params plugins/cell_communication_network/examples/basic/params.json --output /tmp/cell_communication_network_basic"
+  },
+  "blurb": "Control and Mutant side by side on one edge-width scale: edges = number of significant ligand-receptor pairs from sender to receiver, node area = cells per group.",
+  "howto": "plot_type=circle; measure=count; condition column detected; group_sizes for node size"
+}

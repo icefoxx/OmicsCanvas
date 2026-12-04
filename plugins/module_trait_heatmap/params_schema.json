@@ -1,0 +1,364 @@
+{
+  "data_mapping": {
+    "input_mode": {
+      "type": "select",
+      "label": "Input shape",
+      "default": "auto",
+      "options": [
+        "auto",
+        "samples",
+        "long"
+      ],
+      "help": "samples = one row per metacell/sample with eigengene and trait columns; long = one row per module x trait with r and p; auto = long when module and trait columns exist. Choosing the mode that auto detects gives the same figure."
+    },
+    "module_prefix": {
+      "type": "string",
+      "label": "Eigengene column prefix",
+      "default": "ME",
+      "help": "Samples mode: eigengene columns start with it (ME, WGCNA_ME, ...); the prefix is stripped from module names. A prefix that matches no column falls back to ME (logged)."
+    },
+    "module_columns": {
+      "type": "columns",
+      "label": "Eigengene columns",
+      "default": [],
+      "help": "Samples mode: explicit eigengene columns; empty = all numeric columns with module_prefix."
+    },
+    "trait_columns": {
+      "type": "columns",
+      "label": "Trait columns",
+      "default": [],
+      "help": "Samples mode: numeric traits are used as they are; a two-level category becomes one indicator (level 2 vs level 1); more levels give one indicator per level. Empty = all non-eigengene, non-id columns."
+    },
+    "group_column": {
+      "type": "column",
+      "label": "Group column",
+      "default": "",
+      "help": "Only for statistic = group_mean_z: the groups that become heatmap columns. Empty = cell_type, group or cluster."
+    },
+    "module_column": {
+      "type": "column",
+      "label": "Module column",
+      "default": "",
+      "help": "Long mode. Empty = module."
+    },
+    "trait_column": {
+      "type": "column",
+      "label": "Trait column",
+      "default": "",
+      "help": "Long mode. Empty = trait."
+    },
+    "value_column": {
+      "type": "column",
+      "label": "Correlation column",
+      "default": "",
+      "help": "Long mode. Empty = r, cor, correlation, rho or value."
+    },
+    "pvalue_column": {
+      "type": "column",
+      "label": "P value column",
+      "default": "",
+      "help": "Long mode, optional. Empty = p_val, p, pvalue or p_value."
+    },
+    "padj_column": {
+      "type": "column",
+      "label": "Adjusted p column",
+      "default": "",
+      "help": "Long mode, optional; when absent p_adjust_method is applied to the p column."
+    },
+    "grey_drop": {
+      "type": "boolean",
+      "label": "Drop grey module",
+      "default": true,
+      "help": "Samples mode: grey holds unassigned genes and is usually hidden."
+    },
+    "features_include": {
+      "type": "string_array",
+      "label": "Modules to keep",
+      "default": []
+    },
+    "features_exclude": {
+      "type": "string_array",
+      "label": "Modules to drop",
+      "default": []
+    },
+    "groups_include": {
+      "type": "string_array",
+      "label": "Traits to keep",
+      "default": [],
+      "help": "Names as shown on the columns (after encoding)."
+    },
+    "groups_exclude": {
+      "type": "string_array",
+      "label": "Traits to drop",
+      "default": []
+    },
+    "group_order": {
+      "type": "string_array",
+      "label": "Level order",
+      "default": [],
+      "help": "Order of categorical levels; the first of a two-level trait is the reference."
+    }
+  },
+  "statistics": {
+    "statistic": {
+      "type": "select",
+      "label": "Statistic",
+      "default": "correlation",
+      "options": [
+        "correlation",
+        "group_mean_z"
+      ],
+      "help": "correlation = eigengene vs trait with p; group_mean_z = mean eigengene per group, Z-scored across groups (no test). Samples mode only."
+    },
+    "correlation_method": {
+      "type": "select",
+      "label": "Correlation",
+      "default": "pearson",
+      "options": [
+        "pearson",
+        "spearman",
+        "kendall"
+      ],
+      "help": "statistic = correlation only."
+    },
+    "p_adjust_method": {
+      "type": "select",
+      "label": "Multiple testing correction",
+      "default": "BH",
+      "options": [
+        "BH",
+        "bonferroni",
+        "holm",
+        "none"
+      ],
+      "help": "Over all module x trait cells. Ignored when an adjusted p column is supplied."
+    },
+    "p_value_type": {
+      "type": "select",
+      "label": "P value shown",
+      "default": "adjusted",
+      "options": [
+        "adjusted",
+        "raw"
+      ],
+      "help": "Used for stars and p text."
+    }
+  },
+  "labels": {
+    "cell_text": {
+      "type": "select",
+      "label": "Text in cells",
+      "default": "r_stars",
+      "options": [
+        "r_stars",
+        "r_p",
+        "stars",
+        "r",
+        "none"
+      ],
+      "help": "r_p = r with p below it; stars: * <0.05, ** <0.01, *** <0.001."
+    },
+    "nonsig_text_hide": {
+      "type": "boolean",
+      "label": "Text only for p < 0.05",
+      "default": false
+    },
+    "cell_text_size": {
+      "type": "number",
+      "label": "Cell text size (pt)",
+      "default": 8,
+      "min": 3,
+      "max": 16,
+      "step": 0.5,
+      "help": "r_p uses 7 when not set."
+    },
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "default": ""
+    },
+    "title_size": {
+      "type": "number",
+      "label": "Title size",
+      "default": 13,
+      "help": "Only visible when a title is set."
+    },
+    "caption": {
+      "type": "string",
+      "label": "Caption",
+      "default": "",
+      "help": "Empty = automatic method note when caption_show = true."
+    },
+    "caption_show": {
+      "type": "boolean",
+      "label": "Automatic method caption",
+      "default": true
+    },
+    "x_axis_text_size": {
+      "type": "number",
+      "label": "Trait label size (pt)",
+      "default": 10
+    },
+    "y_axis_text_size": {
+      "type": "number",
+      "label": "Module label size (pt)",
+      "default": 10
+    },
+    "x_axis_text_angle": {
+      "type": "number",
+      "label": "Trait label angle",
+      "default": 45,
+      "min": 0,
+      "max": 90
+    }
+  },
+  "layout": {
+    "cluster_rows": {
+      "type": "boolean",
+      "label": "Cluster modules",
+      "default": true,
+      "help": "Hierarchical clustering of modules by their row of values; off = row_order then input order."
+    },
+    "cluster_columns": {
+      "type": "boolean",
+      "label": "Cluster traits",
+      "default": false
+    },
+    "row_order": {
+      "type": "string_array",
+      "label": "Module order",
+      "default": [],
+      "help": "Used when cluster_rows = false."
+    },
+    "column_order": {
+      "type": "string_array",
+      "label": "Trait order",
+      "default": [],
+      "help": "Used when cluster_columns = false."
+    },
+    "module_annotation_show": {
+      "type": "boolean",
+      "label": "Module colour strip",
+      "default": true,
+      "help": "Uses the module name as colour when it is a colour name."
+    },
+    "square_cells": {
+      "type": "boolean",
+      "label": "Fixed cell size",
+      "default": false,
+      "help": "Off = cells fill the canvas."
+    },
+    "cell_size": {
+      "type": "number",
+      "label": "Cell size (mm)",
+      "default": 10,
+      "min": 3,
+      "max": 30,
+      "help": "Only when square_cells = true."
+    },
+    "cell_border_color": {
+      "type": "color",
+      "label": "Cell border colour",
+      "default": "#FFFFFF"
+    },
+    "cell_border_width": {
+      "type": "number",
+      "label": "Cell border width",
+      "default": 0.8,
+      "min": 0,
+      "max": 4,
+      "step": 0.1
+    }
+  },
+  "colors": {
+    "low_color": {
+      "type": "color",
+      "label": "Negative colour",
+      "default": "#2166AC"
+    },
+    "mid_color": {
+      "type": "color",
+      "label": "Zero colour",
+      "default": "#F7F7F7"
+    },
+    "high_color": {
+      "type": "color",
+      "label": "Positive colour",
+      "default": "#B2182B"
+    },
+    "color_limits": {
+      "type": "number_array",
+      "label": "Colour limits",
+      "default": [],
+      "help": "Two numbers, symmetric around 0 recommended. Empty = [-1, 1] for correlations, else rounded maximum |value|."
+    },
+    "na_color": {
+      "type": "color",
+      "label": "Missing cell colour",
+      "default": "#BDBDBD",
+      "help": "Only visible when a module x trait cell has no value."
+    }
+  },
+  "legend": {
+    "legend_show": {
+      "type": "boolean",
+      "label": "Show legend",
+      "default": true
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "Legend position",
+      "default": "right",
+      "options": [
+        "right",
+        "bottom"
+      ]
+    },
+    "legend_title": {
+      "type": "string",
+      "label": "Legend title",
+      "default": "",
+      "help": "Empty = statistic name (e.g. Pearson r)."
+    },
+    "legend_title_size": {
+      "type": "number",
+      "label": "Legend title size",
+      "default": 10
+    },
+    "legend_text_size": {
+      "type": "number",
+      "label": "Legend text size",
+      "default": 9
+    }
+  },
+  "theme": {
+    "font_family": {
+      "type": "string",
+      "label": "Font family",
+      "default": "sans"
+    },
+    "base_size": {
+      "type": "number",
+      "label": "Base font size",
+      "default": 11,
+      "help": "Sets the caption size."
+    }
+  },
+  "export": {
+    "width": {
+      "type": "number",
+      "label": "Width (in)",
+      "default": 7
+    },
+    "height": {
+      "type": "number",
+      "label": "Height (in)",
+      "default": 5.5
+    },
+    "dpi": {
+      "type": "number",
+      "label": "PNG dpi",
+      "default": 300
+    }
+  }
+}

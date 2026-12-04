@@ -1,0 +1,350 @@
+summary: 'Directed network of predicted cell-cell communication: arrows between cell groups
+  sized by the number or summed strength of significant ligand-receptor pairs, per condition,
+  as a difference, or as a chord diagram.'
+observation_type: aggregated ligand-receptor predictions between annotated cell groups, optionally
+  per condition and pathway
+best_for:
+- Show who signals to whom overall or within one pathway
+- Compare communication networks between two conditions on one scale
+- Highlight sender-receiver links that gain or lose signal
+input_requirements: 'One long table with one row per sender, receiver and ligand-receptor
+  pair: sender, receiver, communication probability, optional p-value, pathway and condition
+  columns (or one aggregated row per sender-receiver pair). An optional group-size table (group,
+  n_cells, condition) sets node area and the min_cells filter.'
+learn_more: Count is the number of significant ligand-receptor pairs per sender-receiver link;
+  strength is the sum of their probabilities. Panels share one width scale so conditions compare
+  directly. The differential mode subtracts the first condition from the second (red higher,
+  blue lower). Node area follows cell number; self-loops are autocrine signals.
+interpretation:
+- id: edges
+  title: Edge width
+  type: direct
+  text: Width is linear in count or strength from sender to receiver; edges take the sender
+    colour and arrows point to the receiver.
+- id: nodes
+  title: Node size
+  type: direct
+  text: Node area is proportional to cells per group when a group-size table is supplied;
+    differential mode draws equal nodes.
+- id: difference
+  title: Differential edges
+  type: derived
+  text: Red edges are higher and blue edges lower in the second condition; width is the absolute
+    change.
+cautions:
+- id: predicted
+  title: Predicted, not measured
+  text: Links are predicted from co-expression of ligand and receptor genes in each group.
+    They do not show that cells touch, share a niche or signal; spatial or functional data
+    are needed for that.
+- id: pvalue
+  title: Permutation p-values
+  text: The p-value permutes group labels within one pooled sample and says nothing about
+    reproducibility across animals or patients. Rows above pvalue_threshold are dropped and
+    counted in run.log and figure.json.
+- id: cell_numbers
+  title: Group size and detection
+  text: Communication probability rises with group abundance and with genes detected, so large
+    or transcript-rich groups gain links and low-UMI groups look quiet. Check group sizes,
+    use min_cells, and do not read a missing link as absent signalling.
+- id: differential
+  title: Descriptive differences
+  text: Differential views show the second minus the first condition of condition_order without
+    a statistical test. Do not call a change significant from them; with replicates, infer
+    per sample and test across samples.
+- id: count_strength
+  title: Count versus strength
+  text: Count weighs every pair equally and depends on the ligand-receptor database; strength
+    is a model score comparable only within one analysis run. They can change in opposite
+    directions.
+examples:
+- id: basic
+  title: Interaction counts by condition
+  description: Compare the number of interactions between Control and Mutant on one scale
+  demo_id: basic
+  variant_id: basic
+  scenario: Compare the number of interactions between Control and Mutant on one scale
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/cell_communication_network/all_examples_gallery/basic.png
+  mappings: &id001
+    source_column: source
+    target_column: target
+    value_column: prob
+    pvalue_column: pval
+    pathway_column: pathway_name
+    condition_column: condition
+- id: strength_single
+  title: Strongest links in one condition
+  description: Show the strongest 60% of links in one condition
+  demo_id: strength_single
+  variant_id: strength_single
+  scenario: Show the strongest 60% of links in one condition
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/cell_communication_network/all_examples_gallery/strength_single.png
+  mappings: &id002
+    source_column: source
+    target_column: target
+    value_column: prob
+    pvalue_column: pval
+    pathway_column: pathway_name
+- id: differential
+  title: Differential network
+  description: Show links that gain or lose interactions in Mutant
+  demo_id: differential
+  variant_id: differential
+  scenario: Show links that gain or lose interactions in Mutant
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/cell_communication_network/all_examples_gallery/differential.png
+  mappings: *id001
+- id: pathway_panels
+  title: Pathway panels
+  description: Compare CCL, VEGF and SPP1 networks between conditions
+  demo_id: pathway_panels
+  variant_id: pathway_panels
+  scenario: Compare CCL, VEGF and SPP1 networks between conditions
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/cell_communication_network/all_examples_gallery/pathway_panels.png
+  mappings: *id001
+- id: chord
+  title: Chord diagram
+  description: Show signal flow of two chemokine pathways as a chord diagram
+  demo_id: chord
+  variant_id: chord
+  scenario: Show signal flow of two chemokine pathways as a chord diagram
+  data_note: Independent synthetic data (9 cell groups, 18 ligand-receptor pairs, Control
+    and Mutant), not project or published data.
+  preview_asset: plugins/cell_communication_network/all_examples_gallery/chord.png
+  mappings: *id002
+customization:
+- label: Input table
+  default: auto
+  help: 'interactions: one row per sender, receiver and ligand-receptor pair (counts and strengths
+    are computed); aggregated: one row per sender-receiver pair with a ready value; auto:
+    detected from the column names.'
+  parameter: input_mode
+- label: Sender column
+  default: ''
+  help: 'Sending cell group. Empty: source, sender, from.'
+  parameter: source_column
+- label: Receiver column
+  default: ''
+  help: 'Receiving cell group. Empty: target, receiver, to.'
+  parameter: target_column
+- label: Probability column
+  default: ''
+  help: 'Communication probability per row (interactions) or the ready value (aggregated).
+    Empty: prob, probability, weight, strength, score, value, count.'
+  parameter: value_column
+- label: P-value column
+  default: ''
+  help: 'Permutation p-value per interaction; rows above pvalue_threshold are dropped. Empty:
+    pval, pvalue, p_value. Missing: all rows kept.'
+  parameter: pvalue_column
+- label: Pathway column
+  default: ''
+  help: 'Signaling pathway of each interaction. Empty: pathway_name, pathway, signaling.'
+  parameter: pathway_column
+- label: Condition column
+  default: ''
+  help: 'Condition (dataset) of each row, also read in the group size table. Empty: condition,
+    datasets, dataset. Missing: one condition.'
+  parameter: condition_column
+- label: Conditions
+  default: []
+  help: 'Conditions to show, in order; the first is the reference for differences. Empty:
+    all, in table order.'
+  parameter: condition_order
+- label: Plot type
+  default: circle
+  help: 'circle: one network per condition (and pathway); differential: second minus first
+    condition, red = higher, blue = lower; chord: chord diagram.'
+  parameter: plot_type
+- label: Measure
+  default: count
+  help: 'count: number of significant ligand-receptor pairs per sender-receiver; strength:
+    sum of their communication probabilities.'
+  parameter: measure
+- label: Normalise per condition
+  default: none
+  help: 'total: divide each condition (and pathway panel) by its total, so conditions with
+    different cell numbers or depth compare as shares.'
+  parameter: normalize
+- label: P-value threshold
+  default: 0.05
+  help: Keep interactions with p <= this value (raw permutation p-value). Only for input_mode
+    = interactions with a p-value column.
+  parameter: pvalue_threshold
+- label: Minimum cells per group
+  default: 10
+  help: Groups with fewer cells in any shown condition are removed from all conditions. Needs
+    the group_sizes table.
+  parameter: min_cells
+- label: Groups to keep
+  default: []
+  help: 'Keep only interactions between these cell groups. Empty: all.'
+  parameter: groups_include
+- label: Groups to drop
+  default: []
+  help: Remove interactions involving these cell groups.
+  parameter: groups_exclude
+- label: Group order
+  default: []
+  help: 'Order of the cell groups. Empty: order of the group size table, else of the data.'
+  parameter: group_order
+- label: Pathways to keep
+  default: []
+  help: 'Keep only these signaling pathways. Empty: all.'
+  parameter: pathways_include
+- label: Pathways to drop
+  default: []
+  help: Remove these signaling pathways.
+  parameter: pathways_exclude
+- label: One panel per pathway
+  default: false
+  help: 'Draw each pathway in its own row of panels (pathways_include, else the top_n strongest).
+    Off: pathways are summed.'
+  parameter: split_pathways
+- label: Pathway panels
+  default: 4
+  help: Number of strongest pathways drawn when split_pathways is on and pathways_include
+    is empty.
+  parameter: top_n
+- label: Shared scale across panels
+  default: true
+  help: 'Same edge-width and node-size scale in every panel (needed to compare conditions).
+    Off: each panel scaled to its own maximum, no width legend.'
+  parameter: shared_scale
+- label: Strongest edges shown
+  default: 1
+  help: Fraction of the non-zero edges kept per panel, strongest first (1 = all).
+  parameter: edge_top_fraction
+- label: Show self loops
+  default: true
+  help: Draw signaling of a group to itself (autocrine).
+  parameter: self_loop_show
+- label: Thinnest edge
+  default: 0.3
+  help: Line width of the weakest edge (ggplot units).
+  parameter: edge_width_min
+- label: Thickest edge
+  default: 3
+  help: Line width of the strongest edge (ggplot units).
+  parameter: edge_width_max
+- label: Edge opacity
+  default: 0.6
+  help: Opacity of edges and chord links (0-1).
+  parameter: edge_alpha
+- label: Edge curvature
+  default: 0.2
+  help: Bend of the edges; A->B and B->A bend to opposite sides (not for chord).
+  parameter: edge_curvature
+- label: Arrow size
+  default: 1.6
+  help: Arrowhead length in mm (not for chord).
+  parameter: arrow_size
+- label: Smallest node
+  default: 0.04
+  help: Node radius of the smallest group as a fraction of the circle radius; node area follows
+    the cell number in group_sizes (not for chord).
+  parameter: node_size_min
+- label: Largest node
+  default: 0.11
+  help: Node radius of the largest group (fraction of the circle radius); also the size used
+    without group_sizes.
+  parameter: node_size_max
+- label: Group palette
+  default: Distinct
+  help: Colours of the cell groups, in group order.
+  parameter: palette
+- label: Group colours
+  default: {}
+  help: 'Map {group: colour} overriding the palette for single groups.'
+  parameter: group_colors
+- label: Increase colour
+  default: '#B2182B'
+  help: Edges higher in the second condition (plot_type = differential).
+  parameter: high_color
+- label: Decrease colour
+  default: '#2166AC'
+  help: Edges lower in the second condition (plot_type = differential).
+  parameter: low_color
+- label: Title
+  default: ''
+  help: 'Empty: the measure, e.g. Number of interactions or Differential interaction strength
+    (Mutant vs Control).'
+  parameter: title
+- label: Show title
+  default: true
+  help: Hide to drop the title and its space.
+  parameter: title_show
+- label: Subtitle
+  default: ''
+  help: Optional line under the title.
+  parameter: subtitle
+- label: Title size
+  default: 13
+  help: Font size of the title (pt).
+  parameter: title_size
+- label: Show group labels
+  default: true
+  help: Write the group names around the circle.
+  parameter: label_show
+- label: Group label size
+  default: 3.5
+  help: Size of the group names (ggplot units, 3.5 is about 10 pt).
+  parameter: label_size
+- label: Label wrap width
+  default: 14
+  help: Wrap group names longer than this many characters.
+  parameter: label_wrap_width
+- label: Show legend
+  default: true
+  help: Show the legends.
+  parameter: legend_show
+- label: Legend position
+  default: right
+  help: Where the legends go.
+  parameter: legend_position
+- label: Legend title
+  default: ''
+  help: 'Title of the colour legend (plot_type = differential). Empty: Change.'
+  parameter: legend_title
+- label: Legend text size
+  default: 9
+  help: Font size of legend labels (pt).
+  parameter: legend_text_size
+- label: Legend title size
+  default: 10
+  help: Font size of legend titles (pt).
+  parameter: legend_title_size
+- label: Width legend title
+  default: ''
+  help: 'Title of the edge-width legend. Empty: the measure.'
+  parameter: size_legend_title
+- label: Font family
+  default: sans
+  help: Font family of all text.
+  parameter: font_family
+- label: Base font size
+  default: 11
+  help: 'Base font size (pt): panel titles and axis text scale with it.'
+  parameter: base_size
+- label: Width
+  default: 6.5
+  help: Figure width in inches.
+  parameter: width
+- label: Height
+  default: 5
+  help: Figure height in inches.
+  parameter: height
+- label: PNG resolution
+  default: 300
+  help: Dots per inch of result.png.
+  parameter: dpi
+reporting:
+  base_template: '{family_name}. Report measure (count or strength), p-value threshold, minimum
+    cells per group, normalization, reference condition and pathway filters.'

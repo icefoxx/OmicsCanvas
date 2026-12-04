@@ -1,0 +1,16 @@
+{
+  "id": "separate_modules",
+  "label": "One panel per module",
+  "plugin_id": "module_network_plot",
+  "plot_type": "separate_modules",
+  "mode": "separate",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/edges.csv",
+    "nodes": "input/nodes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/module_network_plot/plot.R --input plugins/module_network_plot/examples/separate_modules/input/edges.csv --nodes plugins/module_network_plot/examples/separate_modules/input/nodes.csv --params plugins/module_network_plot/examples/separate_modules/params.json --output /tmp/module_network_plot_separate_modules_out"
+  }
+}

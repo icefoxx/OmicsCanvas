@@ -1,0 +1,15 @@
+{
+  "id": "loess_lineages",
+  "label": "Lineages fitted through pseudotime",
+  "plugin_id": "trajectory_dim_plot",
+  "plot_type": "loess_lineages",
+  "mode": "lineage_loess",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/trajectory_dim_plot/plot.R --input plugins/trajectory_dim_plot/examples/loess_lineages/input/cells.csv --params plugins/trajectory_dim_plot/examples/loess_lineages/params.json --output /tmp/trajectory_dim_plot_loess_lineages"
+  }
+}

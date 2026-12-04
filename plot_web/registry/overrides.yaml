@@ -2205,3 +2205,800 @@ families:
         visible: true
         section: more
         order: 2
+  pseudotime_gene_heatmap:
+    name: Pseudotime Gene Heatmap
+    short_name: Pseudotime Gene Heatmap
+    description: Genes that change along pseudotime, binned per lineage and split into
+      expression modules.
+    aliases:
+    - pseudotime heatmap
+    - gene dynamics heatmap
+    - trajectory gene modules
+    analysis_contexts:
+    - single_cell
+    - trajectory
+    - gene_expression
+    tasks:
+    - trajectory
+    - expression_pattern
+    - gene_clustering
+    data_requirements:
+      required_roles:
+      - feature
+      - expression
+      optional_roles:
+      - group
+      accepted_types:
+        feature: categorical
+        expression: numeric
+        group: categorical
+    variants:
+    - id: branches
+      name: Two branches with marks and module terms
+      short_description: Macrophage lineage flipped so both branches start in the middle;
+        TF and surface tick columns, top genes called out and e
+      representative_example: branches
+      gallery:
+        visible: true
+        section: recommended
+        order: 2
+    - id: basic
+      name: 'Basic: one lineage with cell-type bar'
+      short_description: Genes fitted along the macrophage lineage, split into six modules
+        that peak in order, with the dominant cell type of eac
+      representative_example: basic
+      gallery:
+        visible: true
+        section: more
+        order: 1
+    - id: fitted_curves
+      name: Pre-fitted curves, 0-1 scaling
+      short_description: Curves fitted elsewhere (gene, lineage, pseudotime, fit) drawn
+        without refitting; modules by hierarchical clustering and
+      representative_example: fitted_curves
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: long_input
+      name: Long-format cells, loess fit
+      short_description: One row per cell, lineage and gene; loess smoothing on 60 bins,
+        every gene name printed, legends below.
+      representative_example: long_input
+      gallery:
+        visible: true
+        section: more
+        order: 4
+  pseudotime_curve_plot:
+    name: Pseudotime Gene Curves
+    short_name: Pseudotime Gene Curves
+    description: Fitted expression curves along pseudotime per gene, lineage or module,
+      over the cells.
+    aliases:
+    - pseudotime curves
+    - gene trends
+    - expression along trajectory
+    analysis_contexts:
+    - single_cell
+    - trajectory
+    - gene_expression
+    tasks:
+    - trajectory
+    - expression_pattern
+    data_requirements:
+      required_roles:
+      - feature
+      - expression
+      optional_roles:
+      - group
+      accepted_types:
+        feature: categorical
+        expression: numeric
+        group: categorical
+    variants:
+    - id: basic
+      name: 'Basic: genes on two lineages'
+      short_description: One panel per gene with the GAM curve and 95% band of each
+        lineage over the cells coloured by cell type.
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: genes_by_lineage
+      name: Order of genes on each lineage
+      short_description: One panel per lineage with several genes overlaid, showing
+        the sequence in which they switch on and off.
+      representative_example: genes_by_lineage
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: module_trends
+      name: Module trends
+      short_description: The 40 strongest genes clustered into modules by their z-scored
+        curves; thin lines are genes, thick lines the module mea
+      representative_example: module_trends
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: fitted_curves
+      name: Pre-fitted curves with bands
+      short_description: Curves and standard errors from an earlier fit drawn without
+        the cells, with 99% pointwise bands.
+      representative_example: fitted_curves
+      gallery:
+        visible: true
+        section: more
+        order: 4
+  trajectory_dim_plot:
+    name: Trajectory Embedding
+    short_name: Trajectory Embedding
+    description: Embedding coloured by pseudotime or group with lineage curves, graph,
+      velocity arrows and outlines.
+    aliases:
+    - pseudotime UMAP
+    - lineage curves
+    - trajectory graph
+    - velocity arrows
+    analysis_contexts:
+    - single_cell
+    - trajectory
+    tasks:
+    - trajectory
+    data_requirements:
+      required_roles:
+      - x_embedding
+      - y_embedding
+      optional_roles:
+      - group
+      - weight
+      accepted_types:
+        x_embedding: numeric
+        y_embedding: numeric
+        group: categorical
+        weight: numeric
+    variants:
+    - id: basic
+      name: Pseudotime with lineage curves
+      short_description: Cells coloured by pseudotime, two fitted lineage curves with
+        arrows, root and terminal states marked.
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: group_graph
+      name: Group connectivity graph
+      short_description: Cell types as nodes at their median position, edges weighted
+        by connectivity, weights above 0.1 printed.
+      representative_example: group_graph
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: velocity_grid
+      name: Velocity arrows on a grid
+      short_description: Per-cell velocity averaged on a 20 x 20 grid; grid points with
+        kernel mass below 6 are left empty (Gaussian kernel), wit
+      representative_example: velocity_grid
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: loess_lineages
+      name: Lineages fitted through pseudotime
+      short_description: A loess curve through the cells of each pseudotime column,
+        whiskers join each cell to its fitted position.
+      representative_example: loess_lineages
+      gallery:
+        visible: true
+        section: more
+        order: 4
+    - id: principal_graph
+      name: Principal graph on pseudotime
+      short_description: Edges of a learned tree drawn as segments over cells coloured
+        by pseudotime scaled to 0-1.
+      representative_example: principal_graph
+      gallery:
+        visible: true
+        section: more
+        order: 5
+    - id: transitions_custom
+      name: Directed transitions and cell arrows
+      short_description: Transition probabilities drawn as arrows between cell types,
+        350 per-cell velocity arrows, legend below.
+      representative_example: transitions_custom
+      gallery:
+        visible: true
+        section: more
+        order: 6
+  trajectory_method_grid:
+    name: Trajectory Method Grid
+    short_name: Trajectory Method Grid
+    description: Grid of embeddings comparing trajectory methods (rows) and start points
+      (columns).
+    aliases:
+    - trajectory comparison
+    - root comparison
+    - method comparison grid
+    analysis_contexts:
+    - single_cell
+    - trajectory
+    tasks:
+    - trajectory
+    - sample_comparison
+    data_requirements:
+      required_roles:
+      - x_embedding
+      - y_embedding
+      optional_roles:
+      - group
+      accepted_types:
+        x_embedding: numeric
+        y_embedding: numeric
+        group: categorical
+    variants:
+    - id: basic
+      name: Four methods, two roots
+      short_description: Rows are methods, columns the group reference plus one pseudotime
+        panel per root; a panel whose root group does not have
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: shared_scale
+      name: Shared pseudotime scale
+      short_description: Two methods on one unscaled colour bar, so the range of each
+        method can be compared; nothing is hidden.
+      representative_example: shared_scale
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: method_scale_custom
+      name: Scaled per method, custom layout
+      short_description: Pseudotime rescaled once per method (both roots share the range),
+        reference column, outlines and median subtitles off, r
+      representative_example: method_scale_custom
+      gallery:
+        visible: true
+        section: more
+        order: 3
+  composition_test_dotplot:
+    name: Composition Enrichment Test
+    short_name: Composition Enrichment Test
+    description: Cluster by condition dot matrix of composition enrichment (odds ratio
+      or Ro/e) with Fisher or sample-level test p values.
+    aliases:
+    - composition test
+    - cell proportion enrichment
+    - odds ratio dot plot
+    - Ro/e
+    analysis_contexts:
+    - single_cell
+    - cell_composition
+    - composition
+    tasks:
+    - cell_composition
+    - sample_comparison
+    data_requirements:
+      required_roles:
+      - cluster
+      - condition
+      optional_roles:
+      - sample
+      accepted_types:
+        cluster: categorical
+        condition: categorical
+        sample: categorical
+    variants:
+    - id: basic
+      name: Per-cell Fisher test
+      short_description: 'Ten cell types in three conditions: log2 odds ratio as colour,
+        -log10 BH-adjusted p as dot size, cell totals in the marg'
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: stars_percent
+      name: Stars and percentages, clustered rows
+      short_description: Equal-size dots with the share of each cell type per condition
+        written inside, stars for adjusted p, faded non-significa
+      representative_example: stars_percent
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: sample_replicates
+      name: Sample-level test with replicates
+      short_description: 'Same cells tested at the sample level (three replicates per
+        condition): only the consistent shifts stay significant; the'
+      representative_example: sample_replicates
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: count_matrix
+      name: Count matrix, Ro/e
+      short_description: 'Clusters x tissues count matrix: observed/expected ratio as
+        colour, counts in the cells, rows and columns clustered.'
+      representative_example: count_matrix
+      gallery:
+        visible: true
+        section: more
+        order: 4
+  cell_communication_network:
+    name: Cell Communication Network
+    short_name: Cell Communication Network
+    description: Circle or chord network of interaction count or strength between cell
+      groups, per condition or as a difference.
+    aliases:
+    - cell-cell communication
+    - ligand receptor network
+    - interaction circle plot
+    analysis_contexts:
+    - single_cell
+    - network
+    tasks:
+    - network
+    - sample_comparison
+    data_requirements:
+      required_roles:
+      - source
+      - target
+      optional_roles:
+      - weight
+      - condition
+      accepted_types:
+        source: categorical
+        target: categorical
+        weight: numeric
+        condition: categorical
+    variants:
+    - id: basic
+      name: Number of interactions by condition
+      short_description: 'Control and Mutant side by side on one edge-width scale: edges
+        = number of significant ligand-receptor pairs from sender'
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: strength_single
+      name: Strongest links in one condition
+      short_description: Interaction strength in one condition, keeping the strongest
+        60% of links.
+      representative_example: strength_single
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: differential
+      name: Differential number of interactions
+      short_description: 'Mutant minus Control: red edges gained, blue edges lost; width
+        = absolute change.'
+      representative_example: differential
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: pathway_panels
+      name: Pathway networks by condition
+      short_description: One row per pathway (CCL, VEGF, SPP1), one column per condition,
+        shared scale.
+      representative_example: pathway_panels
+      gallery:
+        visible: true
+        section: more
+        order: 4
+    - id: chord
+      name: Chord diagram of CXCL and CCL
+      short_description: Chord layout of the summed CXCL and CCL strength; sector width
+        = total signal sent and received.
+      representative_example: chord
+      gallery:
+        visible: true
+        section: more
+        order: 5
+  cell_communication_heatmap:
+    name: Cell Communication Heatmap
+    short_name: Cell Communication Heatmap
+    description: Sender by receiver heatmap of interaction count or strength, its difference,
+      or ligand-receptor bubbles.
+    aliases:
+    - interaction heatmap
+    - ligand receptor bubble
+    - sender receiver heatmap
+    analysis_contexts:
+    - single_cell
+    - network
+    tasks:
+    - network
+    - heatmap
+    data_requirements:
+      required_roles:
+      - source
+      - target
+      optional_roles:
+      - weight
+      - pvalue
+      - condition
+      accepted_types:
+        source: categorical
+        target: categorical
+        weight: numeric
+        pvalue: numeric
+        condition: categorical
+    variants:
+    - id: basic
+      name: Interaction counts by condition
+      short_description: Number of significant ligand-receptor pairs per sender (rows)
+        and receiver (columns) in Control and Mutant on one colour
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: strength_single
+      name: Interaction strength with values
+      short_description: Summed communication probability in one condition with the
+        value in each cell.
+      representative_example: strength_single
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: differential
+      name: Differential interaction strength
+      short_description: Mutant minus Control on a diverging scale centred at zero;
+        signed marginal sums.
+      representative_example: differential
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: lr_bubble
+      name: Ligand-receptor bubbles by pathway
+      short_description: Ligand-receptor pairs (rows, grouped by pathway) for selected
+        senders and receivers; colour = probability, size = p-valu
+      representative_example: lr_bubble
+      gallery:
+        visible: true
+        section: more
+        order: 4
+    - id: lr_bubble_comparison
+      name: Macrophage signals in two conditions
+      short_description: Macrophage-sent ligand-receptor pairs, Control and Mutant next
+        to each other for every receiver.
+      representative_example: lr_bubble_comparison
+      gallery:
+        visible: true
+        section: more
+        order: 5
+  signaling_role_plot:
+    name: Signaling Role Plot
+    short_name: Signaling Role Plot
+    description: Outgoing and incoming signaling strength per cell group and pathway
+      as a heatmap or scatter.
+    aliases:
+    - signaling role
+    - sender receiver role
+    - outgoing incoming
+    analysis_contexts:
+    - single_cell
+    - network
+    tasks:
+    - network
+    - ranking
+    data_requirements:
+      required_roles:
+      - source
+      - target
+      optional_roles:
+      - weight
+      - condition
+      accepted_types:
+        source: categorical
+        target: categorical
+        weight: numeric
+        condition: categorical
+    variants:
+    - id: basic
+      name: Outgoing signaling patterns by condition
+      short_description: Pathways x groups, row-scaled per condition; top bars = total
+        outgoing strength per group, right bars = per pathway.
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: incoming_single
+      name: Incoming signaling patterns
+      short_description: Receiving role of each group per pathway in one condition.
+      representative_example: incoming_single
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: role_scatter
+      name: Dominant senders and receivers
+      short_description: Total outgoing vs incoming strength per group; point size =
+        number of interactions.
+      representative_example: role_scatter
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: scatter_comparison
+      name: Role shifts between conditions
+      short_description: Arrows from Control to Mutant position of each group.
+      representative_example: scatter_comparison
+      gallery:
+        visible: true
+        section: more
+        order: 4
+    - id: role_table
+      name: Overall roles from a role table
+      short_description: Pre-computed role table (group, pathway, outgoing, incoming,
+        condition) drawn as overall (sum) roles, top 12 pathways.
+      representative_example: role_table
+      gallery:
+        visible: true
+        section: more
+        order: 5
+  metacell_dim_plot:
+    name: Metacell Embedding
+    short_name: Metacell Embedding
+    description: Cells on an embedding with metacell centroids sized by metacell size
+      and coloured by group or purity.
+    aliases:
+    - metacell UMAP
+    - metacell centroids
+    - SEACells plot
+    analysis_contexts:
+    - single_cell
+    - cell_clustering
+    tasks:
+    - cell_clustering
+    - highlighting
+    data_requirements:
+      required_roles:
+      - x_embedding
+      - y_embedding
+      optional_roles:
+      - group
+      - size
+      accepted_types:
+        x_embedding: numeric
+        y_embedding: numeric
+        group: categorical
+        size: numeric
+    variants:
+    - id: basic
+      name: Metacells on the cell embedding
+      short_description: Cells coloured by cell type with metacell centroids sized by
+        the number of cells; low-purity metacells are outlined in r
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: purity_links
+      name: Purity with cell-to-metacell lines
+      short_description: Grey cells joined to their metacell; centroids filled by purity
+        so mixed metacells at cell-type borders stand out.
+      representative_example: purity_links
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: precomputed_centroids
+      name: Precomputed metacell table
+      short_description: Centroids, sizes and purity read from a metacell table exported
+        with the analysis; hollow circles as in the classic meta
+      representative_example: precomputed_centroids
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: custom_style
+      name: Monocyte lineage, styled
+      short_description: A subset of groups with lines coloured by cell type, larger
+        centroids and the legend below the panel.
+      representative_example: custom_style
+      gallery:
+        visible: true
+        section: more
+        order: 4
+  metacell_qc_plot:
+    name: Metacell QC
+    short_name: Metacell QC
+    description: Distributions of metacell size, purity, compactness and separation
+      with thresholds marked.
+    aliases:
+    - metacell quality
+    - metacell purity
+    - metacell size distribution
+    analysis_contexts:
+    - single_cell
+    - cell_clustering
+    tasks:
+    - distribution
+    - summary
+    data_requirements:
+      required_roles:
+      - group
+      optional_roles:
+      - metadata
+      accepted_types:
+        group: categorical
+        metadata: numeric
+    variants:
+    - id: basic
+      name: Metacell QC per sample
+      short_description: 'Size, purity, compactness and separation per sample; the dashed
+        line marks purity 0.8 and red numbers give the share of '
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: by_cell_type_violin
+      name: By cell type and condition
+      short_description: Violins by majority cell type, split by condition, with purity
+        and compactness thresholds.
+      representative_example: by_cell_type_violin
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: histogram_thresholds
+      name: Histograms with thresholds
+      short_description: Stacked histograms of metacell size and purity coloured by
+        sample, with minimum size and purity marked.
+      representative_example: histogram_thresholds
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: from_cells
+      name: Metrics computed from cells
+      short_description: 'One row per cell: the plugin computes size, purity, compactness
+        and separation (within each sample) before plotting.'
+      representative_example: from_cells
+      gallery:
+        visible: true
+        section: more
+        order: 4
+  module_trait_heatmap:
+    name: Module-Trait Heatmap
+    short_name: Module-Trait Heatmap
+    description: Correlation of co-expression module eigengenes with traits, with r
+      and p in the cells.
+    aliases:
+    - WGCNA module trait
+    - eigengene correlation
+    - module trait relationship
+    analysis_contexts:
+    - single_cell
+    - gene_expression
+    - network
+    tasks:
+    - correlation
+    - gene_clustering
+    data_requirements:
+      required_roles:
+      - feature
+      - metadata
+      optional_roles:
+      - pvalue
+      accepted_types:
+        feature: categorical
+        metadata: numeric
+        pvalue: numeric
+    variants:
+    - id: basic
+      name: Module-trait correlations
+      short_description: Pearson correlation of each module eigengene with condition,
+        cell-type indicators and metacell size; stars give BH-adjus
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: r_and_p_values
+      name: r and p in each cell
+      short_description: Spearman r with the adjusted p below it, fixed module order
+        and clustered traits.
+      representative_example: r_and_p_values
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: group_mean_z
+      name: Mean eigengene by cell type
+      short_description: Mean eigengene per cell type, Z-scored across cell types (no
+        test).
+      representative_example: group_mean_z
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: precomputed_long
+      name: Precomputed correlations
+      short_description: A long module x trait table with r, p and adjusted p; text
+        only where adjusted p < 0.05.
+      representative_example: precomputed_long
+      gallery:
+        visible: true
+        section: more
+        order: 4
+  module_network_plot:
+    name: Module Hub Network
+    short_name: Module Hub Network
+    description: Hub-gene co-expression network per module from an edge table, sized
+      by kME or connectivity.
+    aliases:
+    - WGCNA network
+    - hub genes
+    - co-expression network
+    analysis_contexts:
+    - single_cell
+    - gene_expression
+    - network
+    tasks:
+    - network
+    - gene_clustering
+    data_requirements:
+      required_roles:
+      - source
+      - target
+      optional_roles:
+      - weight
+      - group
+      accepted_types:
+        source: categorical
+        target: categorical
+        weight: numeric
+        group: categorical
+    variants:
+    - id: basic
+      name: Hub genes of all modules
+      short_description: Top 10 hub genes per module by kME in one force-directed layout;
+        nodes sized by kME, edges by weight.
+      representative_example: basic
+      gallery:
+        visible: true
+        section: recommended
+        order: 1
+    - id: separate_modules
+      name: One panel per module
+      short_description: Each module laid out on its own, edges in the module colour
+        and only the five strongest hubs labelled.
+      representative_example: separate_modules
+      gallery:
+        visible: true
+        section: more
+        order: 2
+    - id: connectivity_kk
+      name: Connectivity hubs with cross-module edges
+      short_description: Three modules ranked by intramodular connectivity in a Kamada-Kawai
+        layout; weak interferon-monocyte edges are kept.
+      representative_example: connectivity_kk
+      gallery:
+        visible: true
+        section: more
+        order: 3
+    - id: edges_only
+      name: Edge table only
+      short_description: 'Without a node table: modules come from the edge table and
+        hubs are ranked and sized by summed within-module edge weight'
+      representative_example: edges_only
+      gallery:
+        visible: true
+        section: more
+        order: 4

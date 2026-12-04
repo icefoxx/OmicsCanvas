@@ -1,0 +1,16 @@
+{
+  "id": "principal_graph",
+  "label": "Principal graph on pseudotime",
+  "plugin_id": "trajectory_dim_plot",
+  "plot_type": "principal_graph",
+  "mode": "graph",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/cells.csv",
+    "graph": "input/graph.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/trajectory_dim_plot/plot.R --input plugins/trajectory_dim_plot/examples/principal_graph/input/cells.csv --graph plugins/trajectory_dim_plot/examples/principal_graph/input/graph.csv --params plugins/trajectory_dim_plot/examples/principal_graph/params.json --output /tmp/trajectory_dim_plot_principal_graph"
+  }
+}

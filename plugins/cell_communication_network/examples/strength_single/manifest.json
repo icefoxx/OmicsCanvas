@@ -1,0 +1,18 @@
+{
+  "id": "strength_single",
+  "label": "Strongest links in one condition",
+  "plugin_id": "cell_communication_network",
+  "plot_type": "circle",
+  "mode": "circle",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/cell_communication_network/plot.R --input plugins/cell_communication_network/examples/strength_single/input/interactions.csv --group_sizes plugins/cell_communication_network/examples/strength_single/input/group_sizes.csv --params plugins/cell_communication_network/examples/strength_single/params.json --output /tmp/cell_communication_network_strength_single"
+  },
+  "blurb": "Interaction strength in one condition, keeping the strongest 60% of links.",
+  "howto": "measure=strength; edge_top_fraction=0.6"
+}

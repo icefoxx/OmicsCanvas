@@ -1,0 +1,8 @@
+{
+  "input_mode": "wide",
+  "id_column": "cell",
+  "pseudotime_columns": ["Lineage1"],
+  "annotation_columns": ["cell_type"],
+  "feature_columns": [],
+  "title": "Genes changing from monocyte to macrophage"
+}

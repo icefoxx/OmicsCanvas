@@ -1,0 +1,687 @@
+{
+  "data_mapping": {
+    "color_by": {
+      "type": "select",
+      "label": "Colour cells by",
+      "default": "group",
+      "help": "group = categorical group_column; pseudotime = numeric value_column with a colour bar.",
+      "options": [
+        "group",
+        "pseudotime"
+      ]
+    },
+    "id_column": {
+      "type": "column",
+      "label": "Cell id column",
+      "default": "cell",
+      "help": "Matches the velocity table (cell-level modes). Empty = cell, cell_id or barcode."
+    },
+    "x_column": {
+      "type": "column",
+      "label": "Embedding X column",
+      "default": "UMAP_1",
+      "help": "Numeric. Falls back to UMAP_1, dim1 or x."
+    },
+    "y_column": {
+      "type": "column",
+      "label": "Embedding Y column",
+      "default": "UMAP_2",
+      "help": "Numeric. Falls back to UMAP_2, dim2 or y."
+    },
+    "group_column": {
+      "type": "column",
+      "label": "Group column",
+      "default": "cell_type",
+      "help": "Cell type or cluster; used for colours, outlines, names, markers and group-graph nodes."
+    },
+    "value_column": {
+      "type": "column",
+      "label": "Pseudotime column",
+      "default": "pseudotime",
+      "help": "Only for color_by = pseudotime. Cells with NA are drawn in na_color."
+    },
+    "lineage_columns": {
+      "type": "columns",
+      "label": "Lineage pseudotime columns",
+      "default": [],
+      "help": "One loess curve per column, fitted through the cells that have a value (cells off the lineage are NA)."
+    },
+    "vx_column": {
+      "type": "column",
+      "label": "Velocity X column",
+      "default": "velocity_1",
+      "help": "Column of the velocity table. Falls back to vx, velocity_1, velocity_x, dx."
+    },
+    "vy_column": {
+      "type": "column",
+      "label": "Velocity Y column",
+      "default": "velocity_2",
+      "help": "Column of the velocity table. Falls back to vy, velocity_2, velocity_y, dy."
+    },
+    "groups_include": {
+      "type": "string_array",
+      "label": "Groups to keep",
+      "default": []
+    },
+    "groups_exclude": {
+      "type": "string_array",
+      "label": "Groups to drop",
+      "default": []
+    },
+    "group_order": {
+      "type": "string_array",
+      "label": "Group order",
+      "default": [],
+      "help": "Legend and colour order; groups not listed follow alphabetically."
+    }
+  },
+  "marks": {
+    "point_size": {
+      "type": "number",
+      "label": "Point size",
+      "default": 0.8,
+      "min": 0.05,
+      "max": 6,
+      "step": 0.05
+    },
+    "point_alpha": {
+      "type": "number",
+      "label": "Point opacity",
+      "default": 0.8,
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    },
+    "lineage_line_width": {
+      "type": "number",
+      "label": "Lineage curve width",
+      "default": 1,
+      "help": "Only with a curves table or lineage_columns.",
+      "min": 0.2,
+      "max": 4,
+      "step": 0.1
+    },
+    "line_bg": {
+      "type": "color",
+      "label": "Curve halo colour",
+      "default": "#FFFFFF",
+      "help": "Halo drawn under each lineage curve."
+    },
+    "line_bg_stroke": {
+      "type": "number",
+      "label": "Curve halo extra width",
+      "default": 0.5,
+      "help": "Added to lineage_line_width for the halo; 0 = no halo.",
+      "min": 0,
+      "max": 4,
+      "step": 0.1
+    },
+    "lineage_arrow": {
+      "type": "boolean",
+      "label": "Arrow at curve end",
+      "default": true,
+      "help": "Points towards increasing pseudotime / the last row of each curve."
+    },
+    "lineage_arrow_length_mm": {
+      "type": "number",
+      "label": "Curve arrow length (mm)",
+      "default": 2.5,
+      "min": 0.5,
+      "max": 8,
+      "step": 0.5
+    },
+    "whiskers": {
+      "type": "boolean",
+      "label": "Whiskers",
+      "default": false,
+      "help": "Only for lineage_columns: segment from each fitted point to its cell."
+    },
+    "whiskers_linewidth": {
+      "type": "number",
+      "label": "Whisker width",
+      "default": 0.5,
+      "help": "Only with whiskers.",
+      "min": 0.1,
+      "max": 2,
+      "step": 0.1
+    },
+    "whiskers_alpha": {
+      "type": "number",
+      "label": "Whisker opacity",
+      "default": 0.5,
+      "help": "Only with whiskers.",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    },
+    "graph_color": {
+      "type": "color",
+      "label": "Graph edge colour",
+      "default": "#000000",
+      "help": "Only with a graph table (x, y, xend, yend)."
+    },
+    "graph_line_width": {
+      "type": "number",
+      "label": "Graph edge width",
+      "default": 0.6,
+      "help": "Only with a graph table.",
+      "min": 0.1,
+      "max": 4,
+      "step": 0.1
+    },
+    "graph_alpha": {
+      "type": "number",
+      "label": "Graph edge opacity",
+      "default": 0.8,
+      "help": "Only with a graph table.",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    }
+  },
+  "colors": {
+    "palette": {
+      "type": "select",
+      "label": "Group palette",
+      "default": "Paired",
+      "help": "Group colours: cells with color_by = group, and outlines/names in either mode (no effect for color_by = pseudotime without outline_show or label_show).",
+      "options": [
+        "Paired",
+        "Spectral",
+        "Set1",
+        "Set2",
+        "Dark2",
+        "Set3",
+        "npg",
+        "jco",
+        "d3-category20"
+      ]
+    },
+    "group_colors": {
+      "type": "object",
+      "label": "Colour per group",
+      "default": {},
+      "help": "{\"group\": \"#hex\"}; overrides the palette."
+    },
+    "pseudotime_palette": {
+      "type": "select",
+      "label": "Pseudotime palette",
+      "default": "Spectral",
+      "help": "Low to high; Spectral and RdYlBu run blue (early) to red (late).",
+      "options": [
+        "Spectral",
+        "viridis",
+        "magma",
+        "plasma",
+        "cividis",
+        "RdYlBu",
+        "YlOrRd",
+        "YlGnBu"
+      ]
+    },
+    "pseudotime_scale": {
+      "type": "select",
+      "label": "Pseudotime scaling",
+      "default": "none",
+      "help": "minmax rescales to 0-1 (compare shapes, not absolute values). Only for color_by = pseudotime.",
+      "options": [
+        "none",
+        "minmax"
+      ]
+    },
+    "na_color": {
+      "type": "color",
+      "label": "Colour of cells without pseudotime",
+      "default": "#D9D9D9",
+      "help": "Only for color_by = pseudotime."
+    },
+    "lineage_color_mode": {
+      "type": "select",
+      "label": "Lineage colouring",
+      "default": "lineage",
+      "help": "lineage = one colour per lineage with a legend; single = lineage_color for all (fitted-curve style).",
+      "options": [
+        "lineage",
+        "single"
+      ]
+    },
+    "lineage_palette": {
+      "type": "select",
+      "label": "Lineage palette",
+      "default": "Dark2",
+      "help": "Only for lineage_color_mode = lineage.",
+      "options": [
+        "Dark2",
+        "Set1",
+        "Set2",
+        "Paired",
+        "npg",
+        "jco"
+      ]
+    },
+    "lineage_color": {
+      "type": "color",
+      "label": "Single lineage colour",
+      "default": "#000000",
+      "help": "Only for lineage_color_mode = single."
+    }
+  },
+  "statistics": {
+    "span": {
+      "type": "number",
+      "label": "Loess span",
+      "default": 0.75,
+      "help": "Only for lineage_columns. Smaller follows the cells more closely.",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05
+    },
+    "trim": {
+      "type": "number_array",
+      "label": "Pseudotime quantiles kept",
+      "default": [
+        0.01,
+        0.99
+      ],
+      "help": "Only for lineage_columns: cells outside these quantiles are not used in the fit."
+    },
+    "outline_level": {
+      "type": "number",
+      "label": "Outline cell fraction",
+      "default": 0.85,
+      "help": "Only with outline_show: the contour encloses about this fraction of each group's cells.",
+      "min": 0.3,
+      "max": 0.99,
+      "step": 0.01
+    },
+    "outline_bandwidth": {
+      "type": "number",
+      "label": "Outline bandwidth",
+      "default": 0,
+      "help": "Kernel bandwidth in embedding units; 0 = automatic (normal reference, at least 12% of the span, 22% below 60 cells). Only with outline_show.",
+      "min": 0,
+      "max": 10,
+      "step": 0.1
+    }
+  },
+  "annotation": {
+    "group_graph_threshold": {
+      "type": "number",
+      "label": "Group-graph edge threshold",
+      "default": 0.01,
+      "help": "Only with a group_edges table: edges with weight at or below this are dropped.",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "group_graph_directed": {
+      "type": "boolean",
+      "label": "Directed group graph",
+      "default": false,
+      "help": "true = transitions (arrows, both directions kept); false = connectivities (a-b merged with b-a)."
+    },
+    "group_graph_edge_color": {
+      "type": "color",
+      "label": "Group-graph edge colour",
+      "default": "#333333",
+      "help": "Only with a group_edges table."
+    },
+    "group_graph_edge_alpha": {
+      "type": "number",
+      "label": "Group-graph edge opacity",
+      "default": 0.8,
+      "help": "Only with a group_edges table.",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    },
+    "group_graph_edge_width_range": {
+      "type": "number_array",
+      "label": "Edge width range",
+      "default": [
+        0.2,
+        2
+      ],
+      "help": "Smallest and largest edge width."
+    },
+    "group_graph_node_size_range": {
+      "type": "number_array",
+      "label": "Node size range",
+      "default": [
+        2,
+        10
+      ],
+      "help": "Node size scales with the number of cells in the group."
+    },
+    "group_graph_node_fill": {
+      "type": "color",
+      "label": "Node fill",
+      "default": "#FFFFFF",
+      "help": "Only with a group_edges table."
+    },
+    "group_graph_node_color": {
+      "type": "color",
+      "label": "Node outline",
+      "default": "#333333",
+      "help": "Only with a group_edges table."
+    },
+    "group_graph_label_show": {
+      "type": "boolean",
+      "label": "Print edge weights",
+      "default": false,
+      "help": "Only with a group_edges table."
+    },
+    "group_graph_label_min": {
+      "type": "number",
+      "label": "Smallest printed weight",
+      "default": 0.1,
+      "help": "Only with group_graph_label_show.",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "group_graph_label_size": {
+      "type": "number",
+      "label": "Edge weight text size",
+      "default": 2.8,
+      "help": "Only with group_graph_label_show (ggplot size units).",
+      "min": 1,
+      "max": 6,
+      "step": 0.1
+    },
+    "group_graph_legend_show": {
+      "type": "boolean",
+      "label": "Group-graph legends",
+      "default": true,
+      "help": "Edge-weight and node-size legends. Only with a group_edges table."
+    },
+    "velocity_mode": {
+      "type": "select",
+      "label": "Velocity arrows",
+      "default": "grid",
+      "help": "grid = Gaussian-kernel average on a grid; cell = evenly spaced subset of cell arrows; supplied = draw the velocity table rows at their own x/y. Only with a velocity table.",
+      "options": [
+        "grid",
+        "cell",
+        "supplied"
+      ]
+    },
+    "velocity_grid_n": {
+      "type": "integer",
+      "label": "Grid points per axis",
+      "default": 25,
+      "help": "Only for velocity_mode = grid.",
+      "min": 5,
+      "max": 60,
+      "step": 1
+    },
+    "velocity_min_mass": {
+      "type": "number",
+      "label": "Minimum kernel mass",
+      "default": 1,
+      "help": "Only for velocity_mode = grid: grid points with less summed cell weight are empty. Raise for large data sets.",
+      "min": 0,
+      "max": 100,
+      "step": 0.5
+    },
+    "velocity_n_cells": {
+      "type": "integer",
+      "label": "Cell arrows",
+      "default": 500,
+      "help": "Only for velocity_mode = cell.",
+      "min": 10,
+      "max": 5000,
+      "step": 10
+    },
+    "velocity_scale": {
+      "type": "number",
+      "label": "Arrow length factor",
+      "default": 1,
+      "help": "Multiplies the automatic arrow length. Only with a velocity table.",
+      "min": 0.1,
+      "max": 10,
+      "step": 0.1
+    },
+    "velocity_color": {
+      "type": "color",
+      "label": "Arrow colour",
+      "default": "#000000",
+      "help": "Only with a velocity table."
+    },
+    "velocity_line_width": {
+      "type": "number",
+      "label": "Arrow width",
+      "default": 0.4,
+      "help": "Only with a velocity table.",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1
+    },
+    "velocity_alpha": {
+      "type": "number",
+      "label": "Arrow opacity",
+      "default": 1,
+      "help": "Only with a velocity table.",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    },
+    "velocity_arrow_length_mm": {
+      "type": "number",
+      "label": "Arrow head length (mm)",
+      "default": 1.5,
+      "help": "Only with a velocity table.",
+      "min": 0.3,
+      "max": 6,
+      "step": 0.1
+    }
+  },
+  "highlight": {
+    "outline_show": {
+      "type": "boolean",
+      "label": "Group outlines",
+      "default": false,
+      "help": "Density contour per group in a darker group colour."
+    },
+    "outline_line_width": {
+      "type": "number",
+      "label": "Outline width",
+      "default": 0.7,
+      "help": "Only with outline_show.",
+      "min": 0.1,
+      "max": 3,
+      "step": 0.1
+    },
+    "outline_darken": {
+      "type": "number",
+      "label": "Outline and name darkening",
+      "default": 0.65,
+      "help": "Group colour x this factor (1 = same colour). Only with outline_show or label_show.",
+      "min": 0.2,
+      "max": 1,
+      "step": 0.05
+    },
+    "root_groups": {
+      "type": "string_array",
+      "label": "Root groups",
+      "default": [],
+      "help": "Diamond at the median position of each group. The root is chosen, not inferred."
+    },
+    "terminal_groups": {
+      "type": "string_array",
+      "label": "Terminal groups",
+      "default": [],
+      "help": "Triangle at the median position of each group."
+    },
+    "root_color": {
+      "type": "color",
+      "label": "Root marker colour",
+      "default": "#D7301F",
+      "help": "Only with root_groups."
+    },
+    "terminal_color": {
+      "type": "color",
+      "label": "Terminal marker colour",
+      "default": "#252525",
+      "help": "Only with terminal_groups."
+    },
+    "marker_size": {
+      "type": "number",
+      "label": "Marker size",
+      "default": 4.5,
+      "help": "Only with root_groups or terminal_groups.",
+      "min": 1,
+      "max": 12,
+      "step": 0.5
+    }
+  },
+  "labels": {
+    "label_show": {
+      "type": "boolean",
+      "label": "Group names",
+      "default": false,
+      "help": "Names at the group medians, darkened group colour with a white halo."
+    },
+    "label_size": {
+      "type": "number",
+      "label": "Group name size",
+      "default": 3.4,
+      "help": "Only with label_show (ggplot size units).",
+      "min": 1,
+      "max": 8,
+      "step": 0.1
+    },
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": "Subtitle",
+      "default": ""
+    },
+    "xlab": {
+      "type": "string",
+      "label": "X axis title",
+      "default": "",
+      "help": "Empty = x column name."
+    },
+    "ylab": {
+      "type": "string",
+      "label": "Y axis title",
+      "default": "",
+      "help": "Empty = y column name."
+    },
+    "title_size": {
+      "type": "number",
+      "label": "Title size",
+      "default": 13,
+      "min": 6,
+      "max": 30
+    },
+    "axis_label_size": {
+      "type": "number",
+      "label": "Axis title size",
+      "default": 11,
+      "min": 6,
+      "max": 24
+    }
+  },
+  "legend": {
+    "legend_show": {
+      "type": "boolean",
+      "label": "Show legend",
+      "default": true
+    },
+    "legend_position": {
+      "type": "select",
+      "label": "Legend position",
+      "default": "right",
+      "options": [
+        "right",
+        "bottom",
+        "top",
+        "left"
+      ]
+    },
+    "legend_title": {
+      "type": "string",
+      "label": "Colour legend title",
+      "default": "",
+      "help": "Empty = group or pseudotime column name."
+    },
+    "legend_title_size": {
+      "type": "number",
+      "label": "Legend title size",
+      "default": 11,
+      "min": 6,
+      "max": 20
+    },
+    "legend_text_size": {
+      "type": "number",
+      "label": "Legend text size",
+      "default": 9,
+      "min": 5,
+      "max": 18
+    }
+  },
+  "theme": {
+    "font_family": {
+      "type": "string",
+      "label": "Font family",
+      "default": "sans"
+    },
+    "base_size": {
+      "type": "number",
+      "label": "Base font size",
+      "default": 11,
+      "min": 6,
+      "max": 20
+    },
+    "aspect_ratio": {
+      "type": "number",
+      "label": "Panel aspect ratio",
+      "default": 1,
+      "help": "Height / width of the panel; 0 = fill the canvas.",
+      "min": 0,
+      "max": 3,
+      "step": 0.05
+    },
+    "panel_border_show": {
+      "type": "boolean",
+      "label": "Panel border",
+      "default": false
+    },
+    "grid_show": {
+      "type": "boolean",
+      "label": "Grid lines",
+      "default": false
+    }
+  },
+  "export": {
+    "width": {
+      "type": "number",
+      "label": "Width (in)",
+      "default": 6.5,
+      "min": 2,
+      "max": 30,
+      "step": 0.1
+    },
+    "height": {
+      "type": "number",
+      "label": "Height (in)",
+      "default": 5.5,
+      "min": 2,
+      "max": 30,
+      "step": 0.1
+    },
+    "dpi": {
+      "type": "number",
+      "label": "PNG dpi",
+      "default": 300,
+      "min": 72,
+      "max": 1200
+    }
+  }
+}

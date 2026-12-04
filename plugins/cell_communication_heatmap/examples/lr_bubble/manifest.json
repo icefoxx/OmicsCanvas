@@ -1,0 +1,18 @@
+{
+  "id": "lr_bubble",
+  "label": "Ligand-receptor bubbles by pathway",
+  "plugin_id": "cell_communication_heatmap",
+  "plot_type": "bubble",
+  "mode": "bubble",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/interactions.csv",
+    "group_sizes": "input/group_sizes.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/cell_communication_heatmap/plot.R --input plugins/cell_communication_heatmap/examples/lr_bubble/input/interactions.csv --group_sizes plugins/cell_communication_heatmap/examples/lr_bubble/input/group_sizes.csv --params plugins/cell_communication_heatmap/examples/lr_bubble/params.json --output /tmp/cell_communication_heatmap_lr_bubble"
+  },
+  "blurb": "Ligand-receptor pairs (rows, grouped by pathway) for selected senders and receivers; colour = probability, size = p-value class.",
+  "howto": "plot_type=bubble; sources_include; targets_include; split_pathways=true"
+}

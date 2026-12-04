@@ -1,0 +1,17 @@
+{
+  "input_mode": "wide",
+  "id_column": "cell",
+  "pseudotime_columns": ["Lineage1", "Lineage2"],
+  "lineages_flip": ["Lineage1"],
+  "annotation_columns": ["cell_type", "sample"],
+  "annotation_colors": {"sample": {"Day 3": "#9ECAE1", "Day 7": "#3182BD"}},
+  "n_modules": 7,
+  "feature_marks": {
+    "TF": ["Klf4", "Maf", "Mafb", "Nr4a1", "Pparg", "Cebpb", "Fos", "Egr1"],
+    "Surface": ["Ccr2", "Ly6c2", "Sell", "Cd74", "Mrc1", "Cd163", "Lyve1", "Folr2", "Timd4", "Itgal", "Spn", "Cd36", "Cx3cr1", "Csf1r", "Treml4", "Adgre4"]
+  },
+  "label_top_n": 2,
+  "title": "Macrophage and patrolling-monocyte branches",
+  "width": 12,
+  "height": 8
+}

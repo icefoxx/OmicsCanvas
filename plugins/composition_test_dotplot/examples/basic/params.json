@@ -1,0 +1,6 @@
+{
+  "input_mode": "cells",
+  "row_column": "cell_type",
+  "column_column": "condition",
+  "title": "Cell-type enrichment by condition"
+}

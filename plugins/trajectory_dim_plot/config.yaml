@@ -1,0 +1,37 @@
+id: trajectory_dim_plot
+name: Trajectory Embedding
+version: 1.0.0
+description: Cells on an embedding coloured by group or pseudotime, with lineage curves, a principal graph, a weighted group graph, velocity arrows, group outlines and root/terminal markers.
+language: R
+entrypoint: plot.R
+category: Dimension
+subcategory: Trajectory
+status: beta
+inputs:
+- id: input
+  type: table
+  formats: [csv, tsv, txt]
+  required: true
+- id: curves
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+- id: group_edges
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+- id: group_nodes
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+- id: velocity
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+- id: graph
+  type: table
+  formats: [csv, tsv, txt]
+  required: false
+outputs: [result.svg, result.pdf, result.png, figure.json, run.log, data_used.csv, curves_used.csv, group_edges_used.csv, velocity_used.csv, outlines_used.csv]
+runtime:
+  command: Rscript plugins/trajectory_dim_plot/plot.R --input cells.csv --curves curves.csv --params params.json --output output_dir

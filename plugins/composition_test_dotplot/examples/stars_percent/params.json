@@ -1,0 +1,14 @@
+{
+  "input_mode": "cells",
+  "row_column": "cell_type",
+  "column_column": "condition",
+  "size_by": "none",
+  "stars_show": true,
+  "cell_text": "percent_column",
+  "nonsig_alpha": 0.35,
+  "cluster_rows": true,
+  "dot_scale": 0.95,
+  "title": "Share of each cell type per condition (%)",
+  "width": 6,
+  "height": 5.5
+}

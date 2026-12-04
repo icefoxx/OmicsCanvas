@@ -82,6 +82,18 @@ Legacy:
 - `minimal` — Minimal
 - `blank` — Blank
 - `large_dataset` — Large dataset
+## cell_communication_heatmap
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
+## cell_communication_network
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
 ## circular_bar_plot
 - `recommended` — Recommended
 - `publication` — Publication
@@ -125,6 +137,12 @@ Legacy:
 - `blank` — Blank
 - `large_dataset` — Large dataset
 ## combo_bar_dot_matrix
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
+## composition_test_dotplot
 - `recommended` — Recommended
 - `publication` — Publication
 - `minimal` — Minimal
@@ -335,6 +353,30 @@ Legacy:
 - `minimal` — Minimal
 - `blank` — Blank
 - `large_dataset` — Large dataset
+## metacell_dim_plot
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
+## metacell_qc_plot
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
+## module_network_plot
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
+## module_trait_heatmap
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
 ## nomogram_plot
 - `recommended` — Recommended
 - `publication` — Publication
@@ -348,6 +390,18 @@ Legacy:
 - `blank` — Blank
 - `large_dataset` — Large dataset
 ## protein_variant_plot
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
+## pseudotime_curve_plot
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
+## pseudotime_gene_heatmap
 - `recommended` — Recommended
 - `publication` — Publication
 - `minimal` — Minimal
@@ -401,6 +455,12 @@ Legacy:
 - `minimal` — Minimal
 - `blank` — Blank
 - `large_dataset` — Large dataset
+## signaling_role_plot
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
 ## spatial_region_plot
 - `recommended` — Recommended
 - `publication` — Publication
@@ -432,6 +492,18 @@ Legacy:
 - `blank` — Blank
 - `large_dataset` — Large dataset
 ## threshold_matrix_heatmap
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
+## trajectory_dim_plot
+- `recommended` — Recommended
+- `publication` — Publication
+- `minimal` — Minimal
+- `blank` — Blank
+- `large_dataset` — Large dataset
+## trajectory_method_grid
 - `recommended` — Recommended
 - `publication` — Publication
 - `minimal` — Minimal

@@ -1,0 +1,25 @@
+{
+  "source_column": "gene1",
+  "target_column": "gene2",
+  "weight_column": "weight",
+  "node_id_column": "gene",
+  "group_column": "module",
+  "connectivity_column": "connectivity",
+  "hub_rank_by": "connectivity",
+  "node_size_by": "connectivity",
+  "layout_algorithm": "kk",
+  "cross_module_edges": true,
+  "groups_include": [
+    "turquoise",
+    "brown",
+    "blue"
+  ],
+  "top_n": 12,
+  "selected_labels": [
+    "STAT1",
+    "CD14"
+  ],
+  "title": "Interferon and monocyte hubs",
+  "width": 8,
+  "height": 5
+}
