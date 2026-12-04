@@ -24,15 +24,8 @@ roughCluster <- function(expM, D = 1, method = 'pearson'){
 }
 
 toDenseMatrix <- function(x) {
-  if (!inherits(x, "dgCMatrix")) {
-    return(as.matrix(x))
-  } else {
-    .row_pos <- x@i
-    .col_pos <- findInterval(seq_along(x@x) - 1, x@p[-1])
-    .out <- bayNorm::asMatrix(rp = .row_pos, cp = .col_pos, z = x@x, nrows = x@Dim[1], ncols = x@Dim[2])
-    attr(.out, "dimnames") <- list(x@Dimnames[[1]], x@Dimnames[[2]])
-    return(.out)
-  }
+  ## bayNorm::asMatrix returned wrong values here: decimals cut and entries in the wrong column.
+  return(as.matrix(x))
 }
 
 normByX.matrix <- function(mat, type = 'column'){

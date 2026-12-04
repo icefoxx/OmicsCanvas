@@ -132,8 +132,6 @@ is.url <-function(x) {
 ckPacsR <- function(packages, sources = c('auto'), libloc = .libPaths()[1], forceUpdate = FALSE){
   .devtools.require <- str2lang('suppressPackageStartupMessages(requireNamespace("devtools", quietly = TRUE))')
   .devtools.flag <- eval(.devtools.require)
-  if (!.devtools.flag) install.packages("devtools")
-  if (!eval(.devtools.require)) stop("Failed to install devtools. Please install it manually before automatical installation.")
   .source.option <- c('Bioc', 'CRAN', 'github', 'auto')
   .run.option <- c('install_version', 'install_version', 'github', 'auto')
   .run.option.2 <- c('p_install_version', 'p_install_version', 'p_install_version_gh', 'auto')
@@ -174,6 +172,20 @@ ckPacsR <- function(packages, sources = c('auto'), libloc = .libPaths()[1], forc
     }
     .pkg.status <- suppressPackageStartupMessages(requireNamespace(.pkg_name, quietly = TRUE))
     if (!.pkg.status || utils::packageVersion(.pkg_name) < package_version(.pkg.version)) {
+      ## Compatibility change: do not install devtools (or prompt for a CRAN
+      ## mirror) when all requested packages already satisfy the requirements.
+      if (!.devtools.flag) {
+        .repos <- getOption('repos')
+        if (is.null(.repos) || !length(.repos) ||
+            !('CRAN' %in% names(.repos)) || identical(unname(.repos['CRAN']), '@CRAN@')) {
+          .repos <- c(CRAN = 'https://cloud.r-project.org')
+        }
+        utils::install.packages('devtools', repos = .repos)
+        .devtools.flag <- eval(.devtools.require)
+        if (!.devtools.flag) {
+          stop('Failed to install devtools. Please install it manually before automatic installation.')
+        }
+      }
       print_message("Updating package: \"", .pkg_name, "\" ...")
       .t <- 1
       while (isFALSE(.status_list[i])) {
@@ -224,41 +236,16 @@ ckPacsR <- function(packages, sources = c('auto'), libloc = .libPaths()[1], forc
 #' }
 #' @export
 ######unfinish
-ckPacsPy <- function(packages, env = NULL, conda = "auto", force = FALSE, pip_alternative = FALSE, pip_options = c(), ...) {
-  .env <- getOpt(env, 'SCA_env')
-  if (identical(conda, "auto")) {
-    .conda <- findConda()
-  } else {
-    options(reticulate.conda_binary = conda)
-    .conda <- findConda()
-  }
-  env <- env_exist(conda = conda, envname = envname)
-  if (isFALSE(env)) {
-    warning(envname, " python environment does not exist. Create it with the PrepareEnv function...", immediate. = TRUE)
-    PrepareEnv()
-  }
-  if (isTRUE(force)) {
-    pkg_installed <- setNames(rep(FALSE, length(packages)), packages)
-    pip_options <- c(pip_options, "--force-reinstall")
-  } else {
-    pkg_installed <- exist_Python_pkgs(packages = packages, envname = envname, conda = conda)
-  }
-  if (sum(!pkg_installed) > 0) {
-    pkgs_to_install <- names(pkg_installed)[!pkg_installed]
-    message("Try to install ", paste0(pkgs_to_install, collapse = ","), " ...")
-    if (isTRUE(pip)) {
-      pkgs_to_install <- c("pip", pkgs_to_install)
-    }
-    tryCatch(expr = {
-      conda_install(conda = conda, packages = pkgs_to_install, envname = envname, pip = pip, pip_options = pip_options, ...)
-    }, error = identity)
-  }
-  
-  pkg_installed <- exist_Python_pkgs(packages = packages, envname = envname, conda = conda)
-  if (sum(!pkg_installed) > 0) {
-    stop("Failed to install the package(s): ", paste0(names(pkg_installed)[!pkg_installed], collapse = ","), " into the environment \"", envname, "\". Please install manually.")
-  } else {
-    return(invisible(NULL))
-  }
+ckPacsPy <- function(packages, python = .sca.python()) {
+  .code <- paste0("import importlib.util as u, sys; sys.exit(0 if u.find_spec(sys.argv[1]) else 1)")
+  .missing <- packages[vapply(packages, function(.p) system2(python, c("-c", shQuote(.code), .p), stdout = FALSE, stderr = FALSE) != 0, logical(1))]
+  if (length(.missing) > 0) stop("Python package(s) not found in ", python, ": ", paste(.missing, collapse = ", "))
+  return(invisible(NULL))
 }
 
+## Names used by CellPredict, on top of ckDataType.
+check_DataType <- function(srt = NULL, data = NULL, slot = "data", assay = NULL) {
+  if (is.null(data)) data <- slot(srt[[if (is.null(assay)) Seurat::DefaultAssay(srt) else assay]], name = slot)
+  return(switch(ckDataType(data), rawCounts = "raw_counts", countsLogNormal = "log_normalized_counts",
+                rawCountsNormalized = "raw_normalized_counts", "unknown"))
+}

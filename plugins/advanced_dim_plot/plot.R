@@ -686,7 +686,7 @@ load_sca_advdim_reference <- function() {
   # Shared SCA helper library (one canonical copy for all plugins): <repo>/R/sca
   helper_dir <- file.path(dirname(normalizePath(script_path, mustWork = FALSE)), '..', '..', 'R', 'sca')
   if (!dir.exists(helper_dir)) helper_dir <- file.path('R', 'sca')
-  `%||%` <<- function(x, y) if (is.null(x) || length(x) == 0) y else x
+  assign("%||%", function(x, y) if (is.null(x) || length(x) == 0) y else x, envir = .GlobalEnv)
   ckPacsR <<- function(packages, ...) {
     packages <- sub('@.*$', '', packages)
     packages <- sub('^.*/', '', packages)
@@ -798,6 +798,11 @@ params_to_advdim_args <- function(params, df, x_col, y_col, id_col, group_col, s
       label = as_bool(get_param(params, 'label_show', get_param(params, 'label', TRUE)), TRUE),
       label.size = num_param(params, 'label_size', num_param(params, 'label.size', 4)),
       label.insitu = as_bool(get_param_any(params, c('label.insitu', 'label_insitu'), FALSE), FALSE),
+      # Numbered map labels with 'n: name' legend keys unless names are drawn in situ (pre-merge default).
+      show_cluster_idx = as_bool(get_param_any(params, c('show_cluster_idx', 'show.cluster.idx'), !as_bool(get_param_any(params, c('label.insitu', 'label_insitu'), FALSE), FALSE)), TRUE),
+      cluster_idx_start = num_param(params, 'cluster_idx_start', 1),
+      # Keep a 'Background' legend key for masked cells.
+      bg.legend = as_bool(get_param_any(params, c('bg_legend', 'bg.legend'), TRUE), TRUE),
       label.repel = as_bool(get_param_any(params, c('label.repel', 'label_repel'), FALSE), FALSE),
       label.repulsion = num_param(params, 'label_force', num_param(params, 'label.repulsion', 20)),
       label.pt.size = num_param(params, 'label_point_size', num_param(params, 'label.pt.size', 1)),

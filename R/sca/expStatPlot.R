@@ -1,5 +1,5 @@
 formatDF4statPlot <- function(df, stat.by = NULL, group.by = NULL, split.by = NULL, 
-                              bg.by = NULL, stat.by.factorize = T, plot.type = plot.type, 
+                              bg.by = NULL, stat.by.factorize = T, plot.type = "violin", 
                               add.rownames = 'cells', return.all = F){
   .group.by <- group.by
   .split.by <- split.by
@@ -101,7 +101,14 @@ expStatPlot <- function (expM, meta.data, stat.by, group.by = 'orig.ident', spli
                       seed = 10086, ...) 
 {
   suppressPackageStartupMessages({
-    library(tidyverse)
+    ## Compatibility change: load the installed tidyverse components
+    ## individually rather than requiring the meta-package.
+    library(ggplot2)
+    library(dplyr)
+    library(tidyr)
+    library(purrr)
+    library(tibble)
+    library(stringr)
     library(rlang)
     library(gtable)
     library(patchwork)

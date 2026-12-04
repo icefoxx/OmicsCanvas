@@ -128,7 +128,7 @@ load_sca_groupheatmap_reference <- function() {
   helper_dir <- file.path(dirname(normalizePath(script_path, mustWork = FALSE)), '..', '..', 'R', 'sca')
   if (!dir.exists(helper_dir)) helper_dir <- file.path('R', 'sca')
 
-  `%||%` <<- function(x, y) if (is.null(x) || length(x) == 0) y else x
+  assign("%||%", function(x, y) if (is.null(x) || length(x) == 0) y else x, envir = .GlobalEnv)
   ckPacsR <<- function(packages, ...) {
     packages <- sub('@.*$', '', packages)
     packages <- sub('^.*/', '', packages)
@@ -298,6 +298,9 @@ build_groupheatmap_args <- function(df, params) {
     annotation_track_gap = num_param_any(params, c('annotation_track_gap'), 0.02),
     annotation_pie_y_span = num_param_any(params, c('annotation_pie_y_span'), 0.5),
     annotation_pie_mode = get_param_any(params, c('annotation_pie_mode'), 'flush'),
+    show_group_strip = as_bool(get_param_any(params, c('show_group_strip'), TRUE), TRUE),
+    # NULL keeps the data range for z-score colours (pre-merge look); e.g. [-2, 2] fixes it.
+    dot_zscore_limits = { .zl <- get_param_any(params, c('dot_zscore_limits'), NULL); if (is.null(.zl)) NULL else as.numeric(unlist(.zl)) },
     annotation_attach = as_bool(get_param_any(params, c('annotation_attach'), TRUE), TRUE),
     annotation_row_frame = as_bool(get_param_any(params, c('annotation_row_frame'), FALSE), FALSE),
     show_annotation_frame = as_bool(get_param_any(params, c('show_annotation_frame'), TRUE), TRUE),

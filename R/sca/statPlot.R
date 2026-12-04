@@ -11,7 +11,12 @@ statPlot <- function(df, stat.by = NULL, group.by = NULL, split.by = NULL, bg.by
                      theme.use = "themeDefault", theme.args = list(),
                      combine = TRUE, nrow = NULL, ncol = NULL, byrow = TRUE, 
                      force = FALSE, seed = 10086) {
-  .require.pacs <- c('tidyverse', 'ggrepel', 'patchwork', 'gtable')
+  ## Compatibility change: the workflow environment installs the individual
+  ## tidyverse components used here, not the optional tidyverse meta-package.
+  .require.pacs <- c(
+    'ggplot2', 'dplyr', 'tidyr', 'purrr', 'tibble', 'stringr',
+    'readr', 'ggrepel', 'patchwork', 'gtable'
+  )
   invisible(sapply(.require.pacs, library, quietly = TRUE, character.only = T))
   set.seed(seed)
   .stat.type <- match.arg(stat.type)

@@ -94,7 +94,18 @@ paletteCustomize <- function(x, n = 100, display = FALSE, codes = T,
                              type = "auto", matched = FALSE, reverse = FALSE,  
                              keep.na = FALSE, color.na = "grey80") {
   .palette.type <- match.arg(type, c("auto", "discrete", "continuous"))
-  .palette.path <- palettePath %||% paste0(getwd(), '/', 'palettes.rds')
+  ## Compatibility change: palettes.rds is stored next to the project scripts
+  ## in this workflow, while test.R runs with reports as its working directory.
+  if (is.null(palettePath)) {
+    .default.palette.path <- file.path(getwd(), "palettes.rds")
+    if (file.exists(.default.palette.path)) {
+      .palette.path <- .default.palette.path
+    } else {
+      .palette.path <- file.path(getwd(), "scripts", "palettes.rds")
+    }
+  } else {
+    .palette.path <- palettePath
+  }
   .palette.lst <- readRDS(.palette.path)
   .palette.names <- names(.palette.lst)
   if (isTRUE(display)){
@@ -667,7 +678,7 @@ add_grob.local <- function (gtable, grob, position = c("top", "bottom", "left", 
 
 
 DE.color.gradient <- function(x, colors=c("#456700", "white", "#990000"), colsteps=100) {
-  if (as.numeric(x) <= 5 && length(x) <= 5 ) stop('At least 5 colors are returned') 
+  if (if (length(x) == 1) as.numeric(x) <= 5 else length(x) <= 5) stop('At least 5 colors are returned') 
   .x <- if (is.numeric(x) & length(x) == 1) seq.int(x) else seq_along(x)
   return( colorRampPalette(colors) (colsteps) [ findInterval(.x, seq(min(.x), max(.x), length.out=colsteps)) ] )
 }

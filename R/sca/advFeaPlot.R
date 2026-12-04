@@ -40,7 +40,9 @@ advFeaPlot <- function (data, graph = NULL, lineage = NULL, group.by = NULL, spl
                         nrow = NULL, ncol = NULL, byrow = TRUE, force = FALSE, seed = 10086) 
 {
   suppressPackageStartupMessages({
-    library(tidyverse)
+    library(dplyr)
+    library(ggplot2)
+    library(scales)
     library(rlang)
     library(ggrepel)
     library(ggnewscale)
@@ -145,7 +147,7 @@ advFeaPlot <- function (data, graph = NULL, lineage = NULL, group.by = NULL, spl
     print(cell.column.nm)
   }
   .feas <- colnames(data)
-  .instric.v <- c('x', 'y', group.by, split.by)
+  .instric.v <- c('x', 'y', group.by, split.by, lineages)
   .feas.plot <- setdiff(.feas, .instric.v)
   if (length(.feas.plot) == 0) cli::cli_abort('At least 1 feature detected in the data except the xy loci information.')
   if (length(.feas.plot) > 20 && !isTRUE(force)) {
@@ -497,7 +499,7 @@ advFeaPlot <- function (data, graph = NULL, lineage = NULL, group.by = NULL, spl
           filter(value >= quantile(value[is.finite(value)], quantile.cutoff[2], na.rm = TRUE) & 
                    value <= quantile(value[is.finite(value)], 0.99, na.rm = TRUE)) %>%
           reframe(x = median(.data[["x"]]), y = median(.data[["y"]])) %>% 
-          drop_na() %>% as.data.frame() 
+          tidyr::drop_na() %>% as.data.frame() 
         colnames(.label.df)[1] <- "label"
         .label.df[, "rank"] <- seq_len(nrow(.label.df))
         if (isTRUE(label.insitu)) {
@@ -530,7 +532,7 @@ advFeaPlot <- function (data, graph = NULL, lineage = NULL, group.by = NULL, spl
           filter(value >= quantile(value[is.finite(value)], quantile.cutoff[2], na.rm = TRUE) & 
                    value <= quantile(value[is.finite(value)], 0.99, na.rm = TRUE)) %>%
           reframe(x = median(.data[["x"]]), y = median(.data[["y"]])) %>% 
-          drop_na() %>% as.data.frame()
+          tidyr::drop_na() %>% as.data.frame()
         colnames(.label.df)[1] <- "label"
         .label.df[, "rank"] <- seq_len(nrow(.label.df))
         if (isTRUE(label.repel)) {
@@ -588,12 +590,12 @@ advFeaPlot <- function (data, graph = NULL, lineage = NULL, group.by = NULL, spl
       }
       legend <- do.call(rbind, .lst.legend.new)
       if (!is.null(lineages)) {
-        lineages_layers <- c(list(new_scale_color()), 
-                             lineages_layers)
-        suppressMessages({
-          legend_curve <- get_legend(ggplot() + lineages_layers + 
-                                       theme_scp())
-        })
+        lineages_layers <- c(list(new_scale_color()), lineageLayers(
+          data, lineages, trim = lineages_trim, span = lineages_span, palette = lineages_palette,
+          palcolor = lineages_palcolor, arrow = lineages_arrow, linewidth = lineages_linewidth,
+          line.bg = lineages_line_bg, line.bg.stroke = lineages_line_bg_stroke, whiskers = lineages_whiskers,
+          whiskers.linewidth = lineages_whiskers_linewidth, whiskers.alpha = lineages_whiskers_alpha))
+        legend_curve <- get_legend.local(ggplot() + lineages_layers + themeDefault())
         legend <- add_grob.local(legend, legend_curve, "top")
         p <- suppressMessages({
           p + lineages_layers + theme(legend.position = "none")
@@ -801,19 +803,12 @@ advFeaPlot <- function (data, graph = NULL, lineage = NULL, group.by = NULL, spl
                                                              title.hjust = 0, order = 1))
                       p_base <- p
                       if (!is.null(lineages)) {
-                        lineages_layers <- c(list(new_scale_color()), 
-                                             lineages_layers)
-                        suppressMessages({
-                          legend_list[["lineages"]] <- get_legend(ggplot() + 
-                                                                    lineages_layers + theme_scp(legend.position = "bottom", 
-                                                                                                legend.direction = legend.direction))
-                        })
-                        p <- suppressWarnings({
-                          p + lineages_layers + theme(legend.position = "none")
-                        })
-                        if (is.null(legend_list[["lineages"]])) {
-                          legend_list["lineages"] <- list(NULL)
-                        }
+                        lineages_layers <- c(list(new_scale_color()), lineageLayers(
+                          data, lineages, trim = lineages_trim, span = lineages_span, palette = lineages_palette,
+                          palcolor = lineages_palcolor, arrow = lineages_arrow, linewidth = lineages_linewidth,
+                          line.bg = lineages_line_bg, line.bg.stroke = lineages_line_bg_stroke, whiskers = lineages_whiskers,
+                          whiskers.linewidth = lineages_whiskers_linewidth, whiskers.alpha = lineages_whiskers_alpha))
+                        p <- suppressMessages(p + lineages_layers)
                       }
                       if (isTRUE(label)) {
                         #p$data tried the .dat not work. here is the problem

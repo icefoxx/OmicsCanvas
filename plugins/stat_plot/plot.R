@@ -153,7 +153,7 @@ load_sca_stat_reference <- function() {
   attach_pkgs(c('tidyverse', 'ggrepel', 'patchwork', 'gtable', 'cli'))
 
   # Define helpers that statPlot / sourced SCA code rely on.
-  `%||%` <<- function(x, y) if (is.null(x) || length(x) == 0) y else x
+  assign("%||%", function(x, y) if (is.null(x) || length(x) == 0) y else x, envir = .GlobalEnv)
   scale01 <<- function(x) {
     x <- as.numeric(x)
     rng <- range(x, na.rm = TRUE)

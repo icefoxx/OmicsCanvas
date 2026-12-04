@@ -134,7 +134,7 @@ load_sca_advfea_reference <- function() {
   helper_dir <- file.path(dirname(normalizePath(script_path, mustWork = FALSE)), '..', '..', 'R', 'sca')
   if (!dir.exists(helper_dir)) helper_dir <- file.path('R', 'sca')
 
-  `%||%` <<- function(x, y) if (is.null(x) || length(x) == 0) y else x
+  assign("%||%", function(x, y) if (is.null(x) || length(x) == 0) y else x, envir = .GlobalEnv)
   ckPacsR <<- function(packages, ...) {
     packages <- sub('@.*$', '', packages)
     packages <- sub('^.*/', '', packages)

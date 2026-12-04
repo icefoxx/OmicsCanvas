@@ -90,13 +90,13 @@ avgVolcano <- function(markers.seu, highlightN = 5 , features = NULL, clusterOrd
     alpha = 0.1, 
     show.legend = FALSE
   ) +
-    geom_text_repel(
+    ggrepel::geom_text_repel(
       data = markers.seu,
       aes(x = xj, y = avg_log2FC, label = Feature),
       max.overlaps = 1000
     ) +
     ggtitle(label = title)+
-    geom_text(aes(x = !!ensym(cluster.key), y = 0, label = str_wrap(!!ensym(cluster.key), width = 15)), size = 3) +
+    geom_text(aes(x = !!ensym(cluster.key), y = 0, label = stringr::str_wrap(!!ensym(cluster.key), width = 15)), size = 3) +
     theme(
       axis.line.x = element_blank(), 
       axis.text.x = element_blank(), 
@@ -250,6 +250,10 @@ volcanoPlot <- function(df, features.label = NULL, split.by = NULL,
   #  .df <- .df[order(abs(.df[, "avg_log2FC"]), decreasing = FALSE, na.last = FALSE), , drop = FALSE]
   .df[, "distance"] <- .df[, "x"]^2 + .df[, "y"]^2
   .plist <- list()
+  if (is.null(split.by)) {
+    split.by <- "All"
+    .df[[split.by]] <- split.by
+  }
   .df[['split.by']] <- .df[[split.by]]
   .df.use.lst <- split(.df, .df[[split.by]])
   .split.vars <- names(.df.use.lst)
@@ -277,7 +281,7 @@ volcanoPlot <- function(df, features.label = NULL, split.by = NULL,
       geom_point(data = .df.use[.df.use[["DE"]] & .df.use[["border"]], , drop = FALSE], aes(x = x, y = y, color = .data[[.color.by]]), size = pt.size, alpha = pt.alpha, position = .jitter) +
       geom_hline(yintercept = 0, color = "black", linetype = 1) +
       geom_vline(xintercept = 0, color = "grey", linetype = 2) +
-      geom_text_repel(
+      ggrepel::geom_text_repel(
         data = .df.use[.df.use[["label"]], , drop = FALSE], aes(x = x, y = y, label = gene),
         min.segment.length = 0, max.overlaps = 100, segment.colour = "grey40",
         color = label.fg, bg.color = label.bg, bg.r = label.bg.r, size = label.size, force = 20,
@@ -285,7 +289,7 @@ volcanoPlot <- function(df, features.label = NULL, split.by = NULL,
       ) +
       labs(x = .xlab, y = .ylab) +
       scale_color_gradientn(
-        name = .color.by, colors = palette_scp(palette = palette, palcolor = palcolor),
+        name = .color.by, colors = paletteCustomize(palette = palette, palcolor = palcolor),
         values = scale01(unique(c(min(c(.df.use[, .color.by], 0), na.rm = TRUE), 0, max(.df.use[, .color.by], na.rm = TRUE)))),
         guide = guide_colorbar(frame.colour = "black", ticks.colour = "black", title.hjust = 0, order = 1)
       ) +

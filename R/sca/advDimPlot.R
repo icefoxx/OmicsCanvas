@@ -6,7 +6,7 @@ advDimPlot <- function (data, group.by = NULL, split.by = NULL, stat.plot.by = N
                         show.stat = ifelse(identical(theme.use, "themeBlank"), FALSE, TRUE), 
                         palette = ifelse(isTRUE(feature.comp), "Set1", "Spectral"), 
                         palcolor = NULL, pt.size = NULL, pt.alpha = 1, 
-                        bg.cutoff = 0, bg.color = "grey80", show.mark = FALSE,
+                        bg.cutoff = 0, bg.color = "grey80", bg.legend = FALSE, show.mark = FALSE,
                         mark.type = c("hull", "ellipse", "rect", "circle"), 
                         mark.expand = unit(3, "mm"), mark.alpha = 0.1, mark.linetype = 1,
                         stat.plot.source = "percent", stat.plot.type = "pie", 
@@ -21,8 +21,9 @@ advDimPlot <- function (data, group.by = NULL, split.by = NULL, stat.plot.by = N
                         non.highlight.col = "grey50", non.highlight.alpha = NULL,
                         coexp = FALSE, feature.comp = FALSE,
                         color.mix.mode = c("blend", "average", "screen", "multiply"),
-                        label.size = 4, label.bg.r = 0.1, label.insitu = FALSE, 
-                        label.repel = FALSE,  label.repulsion = 20, 
+                        label.size = 4, label.bg.r = 0.1, label.insitu = FALSE,
+                        show_cluster_idx = FALSE, cluster_idx_start = 0,
+                        label.repel = FALSE,  label.repulsion = 20,
                         label.pt.size = 1, label.pt.color = "black", 
                         label.fg = "white", label.bg = "black",
                         label.seg.color = "black", lineages = NULL, 
@@ -32,6 +33,10 @@ advDimPlot <- function (data, group.by = NULL, split.by = NULL, stat.plot.by = N
                         lineages_linewidth = 1, lineages_line_bg = "white", 
                         lineages_line_bg_stroke = 0.5, lineages_whiskers = FALSE, 
                         lineages_whiskers_linewidth = 0.5, lineages_whiskers_alpha = 0.5, 
+                        paga_type = "connectivities", paga_edge_threshold = 0.01, paga_edge_size = c(0.2, 2),
+                        paga_edge_color = "grey30", paga_edge_alpha = 0.8, paga_node_size = c(2, 10),
+                        velocity_plot_type = c("grid", "raw", "stream"), velocity_n_grid = 25, velocity_min_mass = 1,
+                        velocity_scale = 1, velocity_color = "black", velocity_linewidth = 0.4, velocity_alpha = 1,
                         edge.size = c(0.05, 0.5), edge.alpha = 0.1, edge.color = "grey40",
                         hex = FALSE, hex.count = T, hex.linewidth = 0.5, 
                         hex.color = "grey90", hex.bins = 50, hex.binwidth = NULL, 
@@ -41,7 +46,10 @@ advDimPlot <- function (data, group.by = NULL, split.by = NULL, stat.plot.by = N
                         theme.use = "themeDefault", theme.args = list(), combine = TRUE, 
                         nrow = NULL, ncol = NULL, byrow = TRUE, force = FALSE, seed = 10086) 
 {
-  .std.pacs <- c("tidyverse", "ggnewscale", "gtable", "scattermore", "ggrepel", "rlang")
+  ## Compatibility change: this host has the individual tidyverse components,
+  ## not the tidyverse meta-package.
+  .std.pacs <- c("ggplot2", "dplyr", "tidyr", "purrr", "tibble", "stringr",
+                 "ggnewscale", "gtable", "scattermore", "ggrepel", "rlang")
   invisible(suppressPackageStartupMessages(lapply(.std.pacs, library, character.only = TRUE)))
   set.seed(seed)
   .color.mix.mode <- match.arg(color.mix.mode)
@@ -145,23 +153,14 @@ advDimPlot <- function (data, group.by = NULL, split.by = NULL, stat.plot.by = N
     .label.tb <- .label.tb[.label.tb != 0]
     .cells.highlight <- cells.highlight
     if (isTRUE(.cells.highlight)) .cells.highlight <- .cell.all[!.cells.dim]
-    if (isTRUE(label.insitu)) {
-      .label.use <- paste0(names(.label.tb))
-      if (isTRUE(show.stat)) {
-        .label.use <- paste0(names(.label.tb), "(", .label.tb, ")")
-      } 
-    } else {
-      if (isTRUE(label)) {
-        .label.use <- paste0(seq_along(.label.tb), ": ", names(.label.tb))
-        if (isTRUE(show.stat)) {
-          .label.use <- paste0(seq_along(.label.tb), ": ", names(.label.tb), "(", .label.tb, ")")
-        }
-      } else {
-        .label.use <- paste0(names(.label.tb))
-        if (isTRUE(show.stat)) {
-          .label.use <- paste0(names(.label.tb), "(", .label.tb, ")")
-        }
-      }
+    .label.use <- paste0(names(.label.tb))
+    if (isTRUE(show.stat)) {
+      .label.use <- paste0(names(.label.tb), "(", .label.tb, ")")
+    }
+    ## The index prefix only applies when numbers, not names, are drawn on the map.
+    .show.idx <- isTRUE(label) && !isTRUE(label.insitu) && isTRUE(show_cluster_idx)
+    if (.show.idx) {
+      .label.use <- paste0(seq_along(.label.tb) + cluster_idx_start - 1, ": ", .label.use)
     }
     #here
     .dat[["group.by"]] <- .dat[[.g]]
@@ -205,8 +204,8 @@ advDimPlot <- function (data, group.by = NULL, split.by = NULL, stat.plot.by = N
       new_scale_color())
     }
     if (!is.null(graph)) {
-      net <- visGraph(graph = graph, loci = .dat, edge.color = "black", 
-                      edge.alpha = 0.5, edge.size = c(0.5, 5), show.legend = F)
+      net <- visGraph(graph = graph, loci = .dat, edge.color = edge.color, 
+                      edge.alpha = max(edge.alpha, 0.8), edge.size = edge.size[2], show.legend = F)
     } else {
       net <- NULL
     }
@@ -321,13 +320,15 @@ advDimPlot <- function (data, group.by = NULL, split.by = NULL, stat.plot.by = N
     .label.fun <- function(br) { lab <- unname(.label.map[as.character(br)]); lab[is.na(br)] <- "Background"; lab }
     p <- p + scale_color_manual(name = .scale.name, 
                                 values = .scale.value, 
-                                labels = .label.fun, 
+                                breaks = if (isTRUE(bg.legend)) waiver() else names(.label.tb),  # list only real groups; NA (background/other split) cells stay grey and out of the legend
+                                labels = if (isTRUE(bg.legend)) .label.fun else .label.use, 
                                 na.value = bg.color, 
                                 guide = guide_legend(title.hjust = 0, order = 1, 
                                                      override.aes = list(size = 4, alpha = 1))) + 
       scale_fill_manual(name = .scale.name, 
                         values = .scale.value, 
-                        labels = .label.fun, 
+                        breaks = if (isTRUE(bg.legend)) waiver() else names(.label.tb),  # list only real groups; NA (background/other split) cells stay grey and out of the legend
+                        labels = if (isTRUE(bg.legend)) .label.fun else .label.use, 
                         na.value = bg.color,
                         guide = guide_legend(title.hjust = 0, order = 1))
     
@@ -376,58 +377,29 @@ advDimPlot <- function (data, group.by = NULL, split.by = NULL, stat.plot.by = N
       .lst.legend[["stat.by"]] <- get_legend.local(.stat.leg.plot)
       p <- p + .stat.plot.sub.lst
     }
-    if (!is.null(lineages)) {
-      lineages_layers <- c(list(new_scale_color()), lineages_layers)
-      suppressMessages({
-        .lst.legend[["lineages"]] <- get_legend(ggplot() + 
-                                                  lineages_layers + theme_scp(legend.position = "bottom", 
-                                                                              legend.direction = legend.direction))
-      })
-      p <- suppressWarnings({
-        p + lineages_layers + theme(legend.position = "none")
-      })
-      if (is.null(.lst.legend[["lineages"]])) {
-        .lst.legend["lineages"] <- list(NULL)
-      }
-    }
     if (!is.null(paga)) {
-      paga_layers <- c(list(new_scale_color()), paga_layers)
-      if (g != paga$groups) {
-        suppressMessages({
-          .lst.legend[["paga"]] <- get_legend(ggplot() + 
-                                                paga_layers + theme_scp(legend.position = "bottom", 
-                                                                        legend.direction = legend.direction))
-        })
-      }
-      p <- suppressWarnings({
-        p + paga_layers + theme(legend.position = "none")
-      })
-      if (is.null(legend_list[["paga"]])) {
-        .lst.legend["paga"] <- list(NULL)
-      }
+      if (split.by != "All.groups") cli::cli_abort("`paga` cannot be drawn on a split plot.")
+      p <- p + pagaLayers(paga, .df, type = paga_type, edge.threshold = paga_edge_threshold, edge.size = paga_edge_size,
+                          edge.color = paga_edge_color, edge.alpha = paga_edge_alpha, node.size = paga_node_size)
     }
     if (!is.null(velocity)) {
-      velocity_layers <- c(list(new_scale_color()), 
-                           list(new_scale("size")), velocity_layers)
-      if (velocity_plot_type != "raw") {
-        suppressMessages({
-          .lst.legend[["velocity"]] <- get_legend(ggplot() + 
-                                                    velocity_layers + theme_scp(legend.position = "bottom", 
-                                                                                legend.direction = legend.direction))
-        })
-      }
-      p <- suppressWarnings({
-        p + velocity_layers + theme(legend.position = "none")
-      })
-      if (is.null(.lst.legend[["velocity"]])) {
-        .lst.legend["velocity"] <- list(NULL)
-      }
+      if (split.by != "All.groups") cli::cli_abort("`velocity` cannot be drawn on a split plot.")
+      p <- p + velocityLayers(.df, velocity, cell.column.nm = cell.column.nm, type = velocity_plot_type[1],
+                              n.grid = velocity_n_grid, min.mass = velocity_min_mass, scale = velocity_scale,
+                              color = velocity_color, linewidth = velocity_linewidth, alpha = velocity_alpha, seed = seed)
+    }
+    if (!is.null(lineages)) {
+      p <- p + new_scale_color() +
+        lineageLayers(.df, lineages, trim = lineages_trim, span = lineages_span, palette = lineages_palette,
+                      palcolor = lineages_palcolor, arrow = lineages_arrow, linewidth = lineages_linewidth,
+                      line.bg = lineages_line_bg, line.bg.stroke = lineages_line_bg_stroke, whiskers = lineages_whiskers,
+                      whiskers.linewidth = lineages_whiskers_linewidth, whiskers.alpha = lineages_whiskers_alpha)
     }
     if (isTRUE(label)) {
       .label.df <- aggregate(p$data[, c("x", "y")], by = list(p$data[["group.by"]]), FUN = median)
       colnames(.label.df)[1] <- "label"
       .label.df <- .label.df[!is.na(.label.df[, "label"]), , drop = FALSE]
-      if (!isTRUE(label.insitu)) .label.df[, "label"] <- seq_len(nrow(.label.df))
+      if (.show.idx) .label.df[, "label"] <- seq_len(nrow(.label.df)) + cluster_idx_start - 1
       if (isTRUE(label.repel)) {
         p <- p + geom_point(data = .label.df, 
                             mapping = aes(x = .data[["x"]], y = .data[["y"]]), 

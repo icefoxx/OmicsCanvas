@@ -151,7 +151,7 @@ load_sca_reference <- function() {
   if (!dir.exists(helper_dir)) helper_dir <- file.path('R', 'sca')
 
   # Locally define helpers that lineagePlot.R / util.plot.R expect.
-  `%||%` <<- function(x, y) if (is.null(x) || length(x) == 0) y else x
+  assign("%||%", function(x, y) if (is.null(x) || length(x) == 0) y else x, envir = .GlobalEnv)
   scale01 <<- function(x) (x - min(x, na.rm = TRUE)) / (max(x, na.rm = TRUE) - min(x, na.rm = TRUE))
   # DefaultReduction stub (lineagePlot calls it only when reduction is NULL;
   # not used in CLI mode but defined for safe sourcing).

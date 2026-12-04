@@ -1,8 +1,8 @@
 # CLI compatibility patches for OmicsCanvas dot_plot plugin.
 # These definitions make jjDotPlot1 usable outside the SCA Shiny environment.
-`%||%` <- function(x, y) if (is.null(x) || length(x) == 0) y else x
+if (!exists("%||%", envir = .GlobalEnv, inherits = FALSE)) `%||%` <- function(x, y) if (is.null(x) || length(x) == 0) y else x
 
-PercentAbove <- function(x, threshold = 0) {
+if (!exists("PercentAbove", envir = .GlobalEnv, inherits = FALSE)) PercentAbove <- function(x, threshold = 0) {
   Seurat::PercentAbove(x, threshold = threshold)
 }
 

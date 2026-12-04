@@ -1,3 +1,15 @@
+# GroupHeatmap_v3.R
+# v3: hierarchical column annotations, optional block separators, top/bottom position tracks,
+# and adaptive position-track labels, while retaining v2 scaling modes.
+# Modified 2026-10-09 (v2): dotplot mode honors `summary = "mean"`,
+# `summary = "log1p"`, `summary = "zscore"`, and `summary = "within_group_zscore"`.
+# `within_group_zscore` scales each feature separately within a user-selected
+# parent grouping variable (e.g. Cluster) across its displayed subgroups.
+# For global z-score dotplots,
+# scaling is gene-wise across all plotted groups (e.g. Cluster x Treatment together),
+# never separately by treatment. `pct_exp` remains unscaled.
+# New arguments: `dot_zscore_limits` (default c(-2,2)) and `dot_fill_limits`.
+
 .safe_palette <- function(x, palette = "Paired", palcolor = NULL, type = "discrete", n = 101, color.na = "grey80") {
   tryCatch(
     paletteCustomize(x = x, palette = palette, palcolor = palcolor, type = type, n = n, matched = FALSE, color.na = color.na),
@@ -74,7 +86,18 @@ GroupHeatmap <- function(
     violin_mode = c("plain", "blocks"),
     violin_cluster_features = FALSE,
     style = c("merge", "seperate"),
-    summary = c("mean", "zscore", "log1p"),
+    summary = c("mean", "zscore", "log1p", "within_group_zscore"),
+    within_group_by = NULL,
+    # v3 hierarchical dotplot layout controls
+    position_tracks_side = c("bottom", "top"),
+    column_split_by = NULL,
+    column_split_lwd = 1.0,
+    column_split_color = "grey30",
+    position_label_angle = c("auto", "0", "45", "90"),
+    position_label_wrap = TRUE,
+    position_label_max_chars = 18,
+    position_label_size = 3,
+    position_label_abbrev = NULL,
     group_heatmap_split_by_annotation = FALSE,
     heatmap_palette = "YlOrRd",
     heatmap_palcolor = NULL,
@@ -112,13 +135,15 @@ GroupHeatmap <- function(
     add_dot = FALSE,
     add_reticle = FALSE,
     dot_range = c(0.5, 3.5),
+    dot_zscore_limits = c(-2, 2),
+    dot_fill_limits = NULL,
     border = TRUE,
     group_sep = " | ",
-    annotation_pie_scale = 0.88,
-    annotation_track_scale = 1.0,
-    annotation_track_gap = 0.02,
-    annotation_pie_y_span = 0.5,
-    annotation_pie_mode = c("flush", "round"),
+    annotation_pie_scale = 0.32,
+    annotation_track_scale = 0.8,
+    annotation_track_gap = 0.01,
+    annotation_pie_y_span = 0.28,
+    annotation_pie_mode = c("round", "flush"),
     annotation_attach = TRUE,
     annotation_row_frame = FALSE,
     show_annotation_frame = TRUE,
@@ -129,7 +154,7 @@ GroupHeatmap <- function(
     annotation_label_face = "plain",
     annotation_label_family = "",
     annotation_label_margin_pt = 4,
-    track_heights = c(group = 0.9, categorical = 1.45, numeric = 1.7, dot = 5),
+    track_heights = c(group = 0.55, categorical = 0.9, numeric = 1.35, dot = 6),
     clustered_dotplot_row_mm = NULL,
     clustered_dotplot_col_mm = NULL,
     clustered_dotplot_max_height_mm = 220,
@@ -147,8 +172,20 @@ GroupHeatmap <- function(
     legend_key_size_pt = NULL,
     legend_scale = 1,
     return_data = FALSE,
+    heatmap_show_column_names = FALSE,
+    show_group_strip = FALSE,
     ...
 ) {
+  ## cell_annotation_palcolor may be one colour vector for every annotation (as before) or a list with one entry per annotation,
+  ## named by the annotation (group.by / cell_annotation name or its top_annotation_labels label) or given in order.
+  .anno_palcolor <- function(k = NA, nm = NULL) {
+    .pc <- cell_annotation_palcolor
+    if (!is.list(.pc)) return(.pc)
+    .lab <- if (exists("top_annotation_labels", inherits = TRUE) && !is.null(top_annotation_labels)) top_annotation_labels else character()
+    for (.n in c(nm, names(.lab)[match(nm, .lab)], .lab[nm])) if (!is.null(names(.pc)) && length(.n) && !is.na(.n) && .n %in% names(.pc)) return(.pc[[.n]])
+    if (is.null(names(.pc)) && !is.na(k) && k <= length(.pc)) return(.pc[[k]])
+    NULL
+  }
   if (is.null(srt)) stop("Input `srt` is NULL.")
   if (!requireNamespace("ComplexHeatmap", quietly = TRUE)) {
     stop("Package `ComplexHeatmap` is required.")
@@ -168,7 +205,20 @@ GroupHeatmap <- function(
   }
 
   .summary <- match.arg(summary)
+  if (identical(.summary, "within_group_zscore") &&
+      !(match.arg(plot_type) %in% c("dotplot", "clustered_dotplot"))) {
+    stop("`summary = 'within_group_zscore'` is currently supported for `plot_type = 'dotplot'` and `plot_type = 'clustered_dotplot'`.")
+  }
   .plot_type <- match.arg(plot_type)
+  position_tracks_side <- match.arg(position_tracks_side)
+  position_label_angle <- match.arg(position_label_angle)
+  if (!is.null(column_split_by)) {
+    column_split_by <- as.character(column_split_by)[1]
+    .column_split_allowed <- unique(c(group.by, cell_annotation))
+    if (!(column_split_by %in% .column_split_allowed)) {
+      stop("`column_split_by` must be one of `group.by` or `cell_annotation`.")
+    }
+  }
   .heatmap_mode <- match.arg(heatmap_mode)
   .violin_mode <- match.arg(violin_mode)
   .style <- match.arg(style)
@@ -236,11 +286,11 @@ GroupHeatmap <- function(
   .orientation.base <- .orientation
   .group.expand <- ggplot2::expansion(add = c(0.5, 0.5))
   annotation_track_scale <- as.numeric(annotation_track_scale)[1]
-  if (is.na(annotation_track_scale) || annotation_track_scale <= 0) annotation_track_scale <- 1.0
+  if (is.na(annotation_track_scale) || annotation_track_scale <= 0) annotation_track_scale <- 0.8
   annotation_track_gap <- as.numeric(annotation_track_gap)[1]
-  if (is.na(annotation_track_gap) || annotation_track_gap < 0) annotation_track_gap <- 0.02
+  if (is.na(annotation_track_gap) || annotation_track_gap < 0) annotation_track_gap <- 0.01
   annotation_pie_y_span <- as.numeric(annotation_pie_y_span)[1]
-  if (is.na(annotation_pie_y_span) || annotation_pie_y_span <= 0) annotation_pie_y_span <- 0.5
+  if (is.na(annotation_pie_y_span) || annotation_pie_y_span <= 0) annotation_pie_y_span <- 0.28
     annotation_pie_mode <- match.arg(annotation_pie_mode)
     annotation_attach <- isTRUE(annotation_attach)
     annotation_row_frame <- isTRUE(annotation_row_frame)
@@ -460,14 +510,14 @@ GroupHeatmap <- function(
         if (diff(.xr) == 0) .xr <- c(.xr[1] - 1, .xr[2] + 1)
         .anno.cols[[.nm]] <- circlize::colorRamp2(
           seq(.xr[1], .xr[2], length.out = 101),
-          .safe_palette(.x, palette = ifelse(length(cell_annotation_palette) >= i, cell_annotation_palette[[i]], "Paired"), palcolor = cell_annotation_palcolor, type = "continuous")
+          .safe_palette(.x, palette = ifelse(length(cell_annotation_palette) >= i, cell_annotation_palette[[i]], "Paired"), palcolor = .anno_palcolor(i, .nm), type = "continuous")
         )
       } else {
         .x <- factor(.x, levels = unique(as.character(.x)))
         .anno.cols[[.nm]] <- .safe_palette(
           .x,
           palette = ifelse(length(cell_annotation_palette) >= i, cell_annotation_palette[[i]], "Paired"),
-          palcolor = cell_annotation_palcolor,
+          palcolor = .anno_palcolor(i, .nm),
           type = "discrete"
         )
       }
@@ -739,7 +789,7 @@ GroupHeatmap <- function(
 
     .ht <- ComplexHeatmap::Heatmap(
       matrix = .mat.plot,
-      name = switch(.summary, mean = "Expression", log1p = "log1p(expression)", zscore = "zscore(normalized counts)"),
+      name = switch(.summary, mean = "Expression", log1p = "log1p(expression)", zscore = "zscore(normalized counts)", within_group_zscore = "within-group zscore"),
       col = .col.fun,
       top_annotation = .top.anno,
       left_annotation = .left.anno,
@@ -753,11 +803,12 @@ GroupHeatmap <- function(
       cluster_columns = cluster_columns,
       show_row_names = show_row_names,
       row_labels = .row.labels,
-      show_column_names = FALSE,
+      show_column_names = isTRUE(heatmap_show_column_names),
       row_names_gp = .row.names.gp,
       row_names_side = row_names_side,
       border = border,
-      rect_gp = grid::gpar(col = if (isTRUE(border)) "grey85" else NA)
+      rect_gp = grid::gpar(col = if (isTRUE(border)) "grey85" else NA),
+      ...
     )
 
     if (isTRUE(return_data)) {
@@ -1181,7 +1232,7 @@ GroupHeatmap <- function(
       .anno.cols <- .safe_palette(
         factor(unique(.anno.tab$value), levels = unique(.anno.tab$value)),
         palette = palette.use,
-        palcolor = cell_annotation_palcolor,
+        palcolor = .anno_palcolor(NA, anno),
         type = "discrete"
       )
       if (!.horizontal_blocks_mode && requireNamespace("scatterpie", quietly = TRUE)) {
@@ -1191,14 +1242,19 @@ GroupHeatmap <- function(
         .anno.wide$y <- 1
         .pie.cols <- setdiff(colnames(.anno.wide), c("group", "x", "y"))
         if (length(.pie.cols) > 0) {
-          # scatterpie radius = diff(range(x))/50 * pie_scale. Treat annotation_pie_scale
-          # as a relative diameter in group-slot units (1.0 ≈ fill the column width).
-          .x.span <- max(1, diff(range(.anno.wide$x, na.rm = TRUE)))
-          .rel.diameter <- min(0.98, max(0.2, as.numeric(annotation_pie_scale)[1]))
-          .target.r <- .rel.diameter / 2
-          .pie.scale.use <- .target.r * 50 / .x.span
-          .y.span <- max(as.numeric(annotation_pie_y_span)[1], .target.r * 1.12)
-          .pie.y.lim <- c(1 - .y.span, 1 + .y.span)
+          if (identical(annotation_pie_mode, "flush")) {
+            # scatterpie radius = diff(range(x))/50 * pie_scale; here annotation_pie_scale is a
+            # relative diameter in group-slot units (1.0 fills the column width).
+            .x.span <- max(1, diff(range(.anno.wide$x, na.rm = TRUE)))
+            .target.r <- min(0.98, max(0.2, as.numeric(annotation_pie_scale)[1])) / 2
+            .pie.scale.use <- .target.r * 50 / .x.span
+            .y.span <- max(as.numeric(annotation_pie_y_span)[1], .target.r * 1.12)
+            .pie.y.lim <- c(1 - .y.span, 1 + .y.span)
+          } else {
+            .pie.scale.auto <- min(0.9, 0.9 * 14 / max(14, length(group_levels)))
+            .pie.scale.use <- min(max(annotation_pie_scale, 0.42), .pie.scale.auto)
+            .pie.y.lim <- .pie.y.limits(.pie.scale.use)
+          }
           .plot <- ggplot2::ggplot() +
             scatterpie::geom_scatterpie(data = .anno.wide, ggplot2::aes(x = x, y = y), cols = .pie.cols, color = "black", pie_scale = .pie.scale.use) +
             ggplot2::scale_fill_manual(values = .anno.cols, name = anno) +
@@ -1215,13 +1271,11 @@ GroupHeatmap <- function(
 	              panel.border = ggplot2::element_rect(fill = NA, colour = "black", linewidth = 1),
                 plot.margin = .annotation.margin
 	            ) + .annotation.label.theme()
-          # Avoid aspect.ratio in vertical stacks: it letterboxes panels and breaks
-          # column alignment with the main gene panel under cowplot::align_plots.
-          if (identical(annotation_pie_mode, "round") && isTRUE(.horizontal_blocks_mode)) {
+          if (identical(annotation_pie_mode, "round")) {
             .pie.aspect <- diff(.pie.y.lim) / max(1, length(group_levels))
             .plot <- .plot + ggplot2::theme(aspect.ratio = .pie.aspect)
           }
-	          return(list(plot = .plot, height = track_heights[["categorical"]] * annotation_track_scale))
+	          return(list(plot = .plot, height = track_heights[["categorical"]] * annotation_track_scale * if (identical(annotation_pie_mode, "round")) 0.75 else 1))
 	        }
 	      }
       if (.horizontal_blocks_mode && requireNamespace("scatterpie", quietly = TRUE)) {
@@ -1295,7 +1349,7 @@ GroupHeatmap <- function(
             plot.margin = grid::unit(c(0, 0, 0, 0), "pt")
           ) + .annotation.label.theme()
       }
-	      list(plot = .plot, height = track_heights[["categorical"]] * annotation_track_scale)
+	      list(plot = .plot, height = track_heights[["categorical"]] * annotation_track_scale * 0.75)
 	    }
 
     .resolve_dot_size_range <- function(n_features, base_range = dot_range) {
@@ -1308,15 +1362,100 @@ GroupHeatmap <- function(
       c(.base[1], .max.size)
     }
 
+    .prepare_dot_summary <- function(dot.df) {
+      # Global feature-wise Z-score across all displayed groups.
+      dot.df$zscore <- ave(dot.df$mean_exp, dot.df$feature, FUN = function(x) {
+        .sd <- stats::sd(x, na.rm = TRUE)
+        if (is.na(.sd) || .sd == 0) rep(0, length(x)) else as.numeric(scale(x))
+      })
+      dot.df$log1p_mean_exp <- log1p(dot.df$mean_exp)
+
+      # Optional feature-wise Z-score within a parent group (for example,
+      # Control vs Mutant scaled separately inside each Cluster).
+      dot.df$within_group_zscore <- NA_real_
+      if (identical(.summary, "within_group_zscore")) {
+        if (is.null(within_group_by) || length(within_group_by) != 1L) {
+          stop("`summary = 'within_group_zscore'` requires exactly one `within_group_by` metadata column.")
+        }
+        .wg <- as.character(within_group_by)[1]
+        if (!(.wg %in% .group.by)) {
+          stop("`within_group_by` must be one of the variables supplied in `group.by`.")
+        }
+
+        # In merged multi-variable dotplots, dot.df contains group_id rather than
+        # each original grouping variable. Recover the parent variable from the
+        # cell-level plotting metadata using the exact group_id mapping.
+        if (!(.wg %in% colnames(dot.df))) {
+          if (!("group_id" %in% colnames(dot.df)) || !("group_id" %in% colnames(.plot.df))) {
+            stop("Could not recover `within_group_by` from the dotplot groups.")
+          }
+          .wg.map <- unique(as.data.frame(.plot.df[, c("group_id", .wg), with = FALSE]))
+          if (anyDuplicated(as.character(.wg.map$group_id))) {
+            stop("Each displayed `group_id` must map to exactly one `within_group_by` value.")
+          }
+          .lookup <- stats::setNames(as.character(.wg.map[[.wg]]), as.character(.wg.map$group_id))
+          dot.df[[.wg]] <- unname(.lookup[as.character(dot.df$group_id)])
+        }
+        if (anyNA(dot.df[[.wg]])) {
+          stop("Some dotplot groups could not be mapped to `within_group_by`.")
+        }
+
+        .key <- interaction(as.character(dot.df$feature), as.character(dot.df[[.wg]]),
+                            drop = TRUE, lex.order = TRUE)
+        dot.df$within_group_zscore <- ave(dot.df$mean_exp, .key, FUN = function(x) {
+          .sd <- stats::sd(x, na.rm = TRUE)
+          # A single subgroup or zero variance has no estimable within-group Z-score.
+          # Use 0 for plotting while preserving a deterministic neutral value.
+          if (length(x) < 2L || is.na(.sd) || .sd == 0) rep(0, length(x)) else as.numeric(scale(x))
+        })
+      }
+
+      dot.df$plot_value <- switch(.summary,
+        mean = dot.df$mean_exp,
+        log1p = dot.df$log1p_mean_exp,
+        zscore = dot.df$zscore,
+        within_group_zscore = dot.df$within_group_zscore
+      )
+      dot.df
+    }
+
+    .dot_fill_spec <- function(dot.df) {
+      .vals <- dot.df$plot_value
+      .finite <- .vals[is.finite(.vals)]
+      if (length(.finite) == 0) .finite <- c(0, 1)
+      .limits <- if (!is.null(dot_fill_limits)) {
+        as.numeric(dot_fill_limits)[1:2]
+      } else if (.summary %in% c("zscore", "within_group_zscore")) {
+        as.numeric(dot_zscore_limits)[1:2]
+      } else {
+        range(.finite, na.rm = TRUE)
+      }
+      if (length(.limits) < 2 || any(!is.finite(.limits)) || .limits[1] >= .limits[2]) {
+        .limits <- range(.finite, na.rm = TRUE)
+        if (.limits[1] == .limits[2]) .limits <- .limits + c(-0.5, 0.5)
+      }
+      list(
+        limits = .limits,
+        breaks = pretty(.limits, n = 5),
+        name = switch(.summary,
+          mean = "Mean expression",
+          log1p = "log1p(mean expression)",
+          zscore = "Scaled average expression",
+          within_group_zscore = "Within-group scaled expression"
+        )
+      )
+    }
+
     .build_dot_plot <- function(dot.df, xvar, xlevels, ylevels = NULL) {
+      dot.df <- .prepare_dot_summary(dot.df)
       .dot.cols <- .safe_palette(seq(-1, 1, length.out = 101), palette = heatmap_palette, palcolor = heatmap_palcolor, type = "continuous")
-      .dot.breaks <- pretty(range(dot.df$zscore, na.rm = TRUE), n = 5)
-      .dot.breaks <- .dot.breaks[.dot.breaks >= min(dot.df$zscore, na.rm = TRUE) & .dot.breaks <= max(dot.df$zscore, na.rm = TRUE)]
+      .fill.spec <- .dot_fill_spec(dot.df)
+      .dot.breaks <- .fill.spec$breaks
       .dot.size.range <- .resolve_dot_size_range(length(unique(as.character(dot.df$feature))))
       if (identical(.orientation.base, "horizontal")) {
         .p <- ggplot2::ggplot(dot.df, ggplot2::aes(x = .data$feature, y = .data[[xvar]])) +
-          ggplot2::geom_point(ggplot2::aes(size = .data$pct_exp, fill = .data$zscore), shape = 21, color = "black", stroke = point_stroke) +
-          ggplot2::scale_fill_gradientn(colours = .dot.cols, limits = range(dot.df$zscore, na.rm = TRUE), breaks = .dot.breaks, name = "zscore(normalized counts)") +
+          ggplot2::geom_point(ggplot2::aes(size = .data$pct_exp, fill = .data$plot_value), shape = 21, color = "black", stroke = point_stroke) +
+          ggplot2::scale_fill_gradientn(colours = .dot.cols, limits = .fill.spec$limits, breaks = .dot.breaks, name = .fill.spec$name, oob = scales::squish) +
           ggplot2::scale_size(range = .dot.size.range, labels = scales::percent, name = "Percent") +
           ggplot2::scale_x_discrete(limits = rev(levels(dot.df$feature)), expand = ggplot2::expansion(add = 0.6)) +
           ggplot2::scale_y_discrete(limits = xlevels) +
@@ -1334,8 +1473,9 @@ GroupHeatmap <- function(
         .x.positions <- stats::setNames(seq_along(.x.levels), .x.levels)
         dot.df$x_id <- unname(.x.positions[as.character(dot.df[[xvar]])])
         .p <- ggplot2::ggplot(dot.df, ggplot2::aes(x = .data$x_id, y = .data$feature)) +
-          ggplot2::geom_point(ggplot2::aes(size = .data$pct_exp, fill = .data$zscore), shape = 21, color = "black", stroke = point_stroke) +
-          ggplot2::scale_fill_gradientn(colours = .dot.cols, limits = range(dot.df$zscore, na.rm = TRUE), breaks = .dot.breaks, name = "zscore(normalized counts)") +
+          ggplot2::geom_point(ggplot2::aes(size = .data$pct_exp, fill = .data$plot_value), shape = 21, color = "black", stroke = point_stroke) +
+          { if (length(.column_split_positions()) > 0) ggplot2::geom_vline(xintercept = .column_split_positions(), color = column_split_color, linewidth = column_split_lwd) } +
+          ggplot2::scale_fill_gradientn(colours = .dot.cols, limits = .fill.spec$limits, breaks = .dot.breaks, name = .fill.spec$name, oob = scales::squish) +
           ggplot2::scale_size(range = .dot.size.range, labels = scales::percent, name = "Percent") +
           ggplot2::scale_x_continuous(limits = c(0.5, length(.x.levels) + 0.5), breaks = seq_along(.x.levels), labels = .x.levels, expand = c(0, 0)) +
           ggplot2::labs(x = NULL, y = NULL) +
@@ -1474,7 +1614,7 @@ GroupHeatmap <- function(
       .cols <- .safe_palette(
         factor(unique(.tab$value), levels = unique(.tab$value)),
         palette = palette.use,
-        palcolor = cell_annotation_palcolor,
+        palcolor = .anno_palcolor(NA, anno),
         type = "discrete"
       )
       if (.horizontal_blocks_mode && requireNamespace("scatterpie", quietly = TRUE)) {
@@ -1560,22 +1700,25 @@ GroupHeatmap <- function(
         .sd <- stats::sd(x, na.rm = TRUE)
         if (is.na(.sd) || .sd == 0) rep(0, length(x)) else as.numeric(scale(x))
       })
+      .dot.df <- .prepare_dot_summary(.dot.df)
+      .fill.spec <- .dot_fill_spec(.dot.df)
 
       .main.dot <- ggplot2::ggplot(.dot.df, ggplot2::aes(x = .data$feature, y = .data$group_id)) +
         ggplot2::geom_tile(
-          ggplot2::aes(fill = .data$zscore),
+          ggplot2::aes(fill = .data$plot_value),
           width = 0.98,
           height = 0.98,
           alpha = 0.28,
           color = "#E8C66A",
           linewidth = 0.25
         ) +
-        ggplot2::geom_point(ggplot2::aes(size = .data$pct_exp, fill = .data$zscore), shape = 21, color = "black", stroke = point_stroke) +
+        ggplot2::geom_point(ggplot2::aes(size = .data$pct_exp, fill = .data$plot_value), shape = 21, color = "black", stroke = point_stroke) +
         ggplot2::scale_fill_gradientn(
           colours = .safe_palette(seq(-1, 1, length.out = 101), palette = heatmap_palette, palcolor = heatmap_palcolor, type = "continuous"),
-          limits = range(.dot.df$zscore, na.rm = TRUE),
-          breaks = pretty(range(.dot.df$zscore, na.rm = TRUE), n = 5),
-          name = "zscore(normalized counts)"
+          limits = .fill.spec$limits,
+          breaks = .fill.spec$breaks,
+          name = .fill.spec$name,
+          oob = scales::squish
         ) +
         ggplot2::scale_size(range = .resolve_dot_size_range(length(.feature.levels.blocks)), labels = scales::percent, name = "Percent") +
         ggplot2::scale_x_discrete(limits = .feature.levels.blocks, expand = c(0, 0)) +
@@ -1784,6 +1927,7 @@ GroupHeatmap <- function(
         .dot.df$feature <- factor(.dot.df$feature, levels = rev(.feature.levels))
         .dot.df[[.g]] <- factor(.dot.df[[.g]], levels = .group.levels)
         .dot.df$zscore <- ave(.dot.df$mean_exp, .dot.df$feature, FUN = function(x) { .sd <- stats::sd(x, na.rm = TRUE); if (is.na(.sd) || .sd == 0) rep(0, length(x)) else as.numeric(scale(x)) })
+        .dot.df <- .prepare_dot_summary(.dot.df)
         .p.dot <- .build_dot_plot(.dot.df, .g, .group.levels, ylevels = levels(.feature.df$feature))
         .p.feature.anno <- NULL
         .panel.right.width <- 0.12
@@ -1857,21 +2001,45 @@ GroupHeatmap <- function(
       .ends <- cumsum(.runs$lengths)
       .starts <- .ends - .runs$lengths + 1
       .centers <- (.starts + .ends) / 2
+      .labels <- .runs$values
+      if (!is.null(position_label_abbrev)) {
+        .map <- position_label_abbrev
+        if (is.list(.map)) .map <- unlist(.map, use.names = TRUE)
+        if (!is.null(names(.map))) {
+          .hit <- .labels %in% names(.map)
+          .labels[.hit] <- unname(.map[.labels[.hit]])
+        }
+      }
+      if (isTRUE(position_label_wrap)) {
+        .labels <- vapply(.labels, function(.x) {
+          if (nchar(.x) <= position_label_max_chars) return(.x)
+          paste(strwrap(.x, width = position_label_max_chars), collapse = "\n")
+        }, character(1))
+      }
+      .angle <- if (identical(position_label_angle, "auto")) {
+        .maxchar <- max(nchar(gsub("\\n", "", .labels)), 0)
+        .minrun <- min(.runs$lengths)
+        if (.maxchar <= 8 || .minrun >= 3) 0 else if (.maxchar <= 18) 45 else 90
+      } else as.numeric(position_label_angle)
+      .hjust <- if (.angle == 0) 0.5 else if (.angle == 45) 0 else 0.5
+      .vjust <- if (.angle == 0) 0.5 else if (.angle == 45) 0.5 else 0.5
       .track.df <- data.frame(
-        label = .runs$values,
+        label = .labels,
+        raw_label = .runs$values,
         start = .starts,
         end = .ends,
         center = .centers
       )
-      ggplot2::ggplot(.track.df) +
+      .p <- ggplot2::ggplot(.track.df) +
         ggplot2::geom_segment(
           ggplot2::aes(x = .data$start - 0.45, xend = .data$end + 0.45, y = 0.5, yend = 0.5),
           linewidth = 0.4,
           color = "grey30"
         ) +
         ggplot2::geom_text(
-          ggplot2::aes(x = .data$center, y = 0.78, label = .data$label),
-          size = 3
+          ggplot2::aes(x = .data$center, y = 0.72, label = .data$label),
+          size = position_label_size, angle = .angle, hjust = .hjust, vjust = .vjust,
+          lineheight = 0.9
         ) +
         ggplot2::scale_x_continuous(limits = c(0.5, n + 0.5), expand = c(0, 0)) +
         ggplot2::scale_y_continuous(limits = c(0, 1), expand = c(0, 0), position = position_track_label_side) +
@@ -1880,19 +2048,22 @@ GroupHeatmap <- function(
         ggplot2::theme(
           axis.title.y.left = if (identical(position_track_label_side, "left")) {
             ggplot2::element_text(angle = 0, vjust = 0.5, hjust = 1)
-          } else {
-            ggplot2::element_blank()
-          },
+          } else ggplot2::element_blank(),
           axis.title.y.right = if (identical(position_track_label_side, "right")) {
             ggplot2::element_text(angle = 0, vjust = 0.5, hjust = 0)
-          } else {
-            ggplot2::element_blank()
-          },
-          axis.text = ggplot2::element_blank(),
-          axis.ticks = ggplot2::element_blank(),
-          panel.grid = ggplot2::element_blank(),
-          panel.border = ggplot2::element_blank()
-        )
+          } else ggplot2::element_blank(),
+          axis.text = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
+          panel.grid = ggplot2::element_blank(), panel.border = ggplot2::element_blank(),
+          plot.margin = grid::unit(c(1, 0, 1, 0), "pt")
+        ) + ggplot2::coord_cartesian(clip = "off")
+      .p
+    }
+
+    .column_split_positions <- function() {
+      if (is.null(column_split_by)) return(numeric())
+      .vals <- as.character(.group.meta[[column_split_by]])
+      if (length(.vals) < 2) return(numeric())
+      which(.vals[-1] != .vals[-length(.vals)]) + 0.5
     }
 
     .track.plots <- list()
@@ -1922,6 +2093,7 @@ GroupHeatmap <- function(
     .dot.df$feature <- factor(.dot.df$feature, levels = rev(.feature.levels))
     .dot.df$group_id <- factor(.dot.df$group_id, levels = .group.levels)
     .dot.df$zscore <- ave(.dot.df$mean_exp, .dot.df$feature, FUN = function(x) { .sd <- stats::sd(x, na.rm = TRUE); if (is.na(.sd) || .sd == 0) rep(0, length(x)) else as.numeric(scale(x)) })
+    .dot.df <- .prepare_dot_summary(.dot.df)
     .p.dot <- .build_dot_plot(.dot.df, "group_id", .group.levels, ylevels = levels(.feature.df$feature))
     .p.feature.anno <- NULL
     .panel.right.width <- 0.12
@@ -2029,37 +2201,30 @@ GroupHeatmap <- function(
         })
       }
       .position.track.panels <- lapply(.position.tracks, .wrap_with_feature_space)
-      .group.strip.df <- data.frame(
-        group = factor(.group.levels, levels = .group.levels),
-        x = seq_along(.group.levels),
-        y = 1,
-        stringsAsFactors = FALSE
-      )
-      .group.strip <- ggplot2::ggplot(.group.strip.df, ggplot2::aes(x = .data$x, y = .data$y, fill = .data$group)) +
-        ggplot2::geom_tile(width = 1, height = 1, color = "black", linewidth = 0.45) +
-        ggplot2::scale_fill_manual(values = .group.cols.primary, guide = "none") +
-        ggplot2::scale_x_continuous(
-          limits = c(0.5, length(.group.levels) + 0.5),
-          breaks = seq_along(.group.levels),
-          labels = .group.axis.labels,
-          expand = c(0, 0),
-          position = "top"
-        ) +
-        ggplot2::scale_y_continuous(expand = c(0, 0)) +
-        ggplot2::labs(x = NULL, y = if (isTRUE(show_annotation_label)) .group.by[1] else NULL) +
-        themeDefault() +
-        ggplot2::theme(
-          axis.text.x = if (isTRUE(show_column_names)) ggplot2::element_text(size = 11, margin = ggplot2::margin(b = 2)) else ggplot2::element_blank(),
-          axis.ticks.x = if (isTRUE(show_column_names)) ggplot2::element_line() else ggplot2::element_blank(),
-          axis.text.y = ggplot2::element_blank(),
-          axis.ticks.y = ggplot2::element_blank(),
-          panel.grid = ggplot2::element_blank(),
-          panel.border = ggplot2::element_rect(fill = NA, colour = "black", linewidth = 1),
-          plot.margin = .annotation.margin
-        ) + .annotation.label.theme()
-      .group.strip.panel <- .wrap_with_feature_space(.group.strip)
-      .panel.components <- list(.group.strip.panel)
-      .panel.heights <- c(track_heights[["group"]] * annotation_track_scale)
+      .panel.components <- list()
+      .panel.heights <- numeric()
+      if (isTRUE(show_group_strip)) {
+        ## Optional colour strip of the plotted groups above the annotation tracks.
+        .group.strip.df <- data.frame(group = factor(.group.levels, levels = .group.levels), x = seq_along(.group.levels), y = 1)
+        .group.strip <- ggplot2::ggplot(.group.strip.df, ggplot2::aes(x = .data$x, y = .data$y, fill = .data$group)) +
+          ggplot2::geom_tile(width = 1, height = 1, color = "black", linewidth = 0.45) +
+          ggplot2::scale_fill_manual(values = .group.cols.primary, guide = "none") +
+          ggplot2::scale_x_continuous(limits = c(0.5, length(.group.levels) + 0.5), breaks = seq_along(.group.levels),
+                                      labels = .group.axis.labels, expand = c(0, 0), position = "top") +
+          ggplot2::scale_y_continuous(expand = c(0, 0)) +
+          ggplot2::labs(x = NULL, y = if (isTRUE(show_annotation_label)) .group.by[1] else NULL) +
+          themeDefault() +
+          ggplot2::theme(
+            axis.text.x = ggplot2::element_text(size = 11, margin = ggplot2::margin(b = 2)),
+            axis.ticks.x = ggplot2::element_line(),
+            axis.text.y = ggplot2::element_blank(), axis.ticks.y = ggplot2::element_blank(),
+            panel.grid = ggplot2::element_blank(),
+            panel.border = ggplot2::element_rect(fill = NA, colour = "black", linewidth = 1),
+            plot.margin = .annotation.margin
+          ) + .annotation.label.theme()
+        .panel.components <- list(.wrap_with_feature_space(.group.strip))
+        .panel.heights <- c(track_heights[["group"]] * annotation_track_scale)
+      }
       if (length(.track.plot.panels) > 0) {
         .annotation.stack <- NULL
         .annotation.heights <- numeric()
@@ -2075,8 +2240,13 @@ GroupHeatmap <- function(
         .panel.components <- c(.panel.components, list(.annotation.stack))
         .panel.heights <- c(.panel.heights, sum(.annotation.heights))
       }
-      .panel.components <- c(.panel.components, list(.dot.panel), .position.track.panels)
-      .panel.heights <- c(.panel.heights, track_heights[["dot"]], .position.heights)
+      if (identical(position_tracks_side, "top")) {
+        .panel.components <- c(.panel.components, .position.track.panels, list(.dot.panel))
+        .panel.heights <- c(.panel.heights, .position.heights, track_heights[["dot"]])
+      } else {
+        .panel.components <- c(.panel.components, list(.dot.panel), .position.track.panels)
+        .panel.heights <- c(.panel.heights, track_heights[["dot"]], .position.heights)
+      }
       .aligned.main.parts <- tryCatch(
         do.call(cowplot::align_plots, c(.panel.components, list(align = "v", axis = "lr"))),
         error = function(e) .panel.components
@@ -2101,11 +2271,25 @@ GroupHeatmap <- function(
         .out.plot <- .main.column
       }
     }
-    if (isTRUE(return_data)) return(list(plot = .out.plot, group_meta = .group.meta, dot_data = .dot.df, data = .plot.df))
+    if (isTRUE(return_data)) return(list(
+      plot = .out.plot, group_meta = .group.meta, dot_data = .dot.df, data = .plot.df,
+      layout = list(
+        position_tracks_side = position_tracks_side,
+        column_split_by = column_split_by,
+        column_split_positions = .column_split_positions(),
+        position_label_angle = position_label_angle,
+        position_label_wrap = position_label_wrap,
+        position_label_max_chars = position_label_max_chars
+      )
+    ))
     return(.out.plot)
   }
 
-  .agg <- avgPctExp(.plot.df, cluster = .group.by, threshold = threshold)
+  .agg <- avgPctExp(
+    .plot.df[, unique(c(.group.by, .features)), with = FALSE],
+    cluster = .group.by,
+    threshold = threshold
+  )
   .mean.long <- data.table::melt(
     .agg$mean,
     id.vars = .group.by,
@@ -2122,14 +2306,10 @@ GroupHeatmap <- function(
   )
   .heat.long <- merge(.mean.long, .pct.long, by = c(.group.by, "feature"), all = TRUE)
 
+  .n.cells <- .plot.df[, .(n_cells = .N), by = .group.by]
   .group.meta <- unique(.heat.long[, .group.by, with = FALSE])
   .group.meta[, group_id := do.call(paste, c(.SD, sep = group_sep)), .SDcols = .group.by]
-
-  if (!is.null(group_order)) {
-    .group.meta[, group_id := factor(group_id, levels = unique(group_order))]
-    .group.meta <- .group.meta[order(group_id)]
-    .group.meta[, group_id := as.character(group_id)]
-  }
+  .group.meta <- merge(.group.meta, .n.cells, by = .group.by, all.x = TRUE, sort = FALSE)
 
   if (!is.null(cell_annotation)) {
     .anno.summary <- .plot.df[, lapply(.SD, function(x) {
@@ -2143,14 +2323,53 @@ GroupHeatmap <- function(
     .group.meta <- merge(.group.meta, .anno.summary, by = .group.by, all.x = TRUE, sort = FALSE)
   }
 
-  .heat.long <- merge(.heat.long, .group.meta, by = .group.by, all.x = TRUE, sort = FALSE)
+  if (!is.null(group_order)) {
+    .wanted <- unique(as.character(group_order))
+    .have <- as.character(.group.meta$group_id)
+    .missing.ids <- setdiff(.wanted, .have)
+    if (length(.missing.ids) > 0) {
+      .template <- as.data.frame(.group.meta)[0, , drop = FALSE]
+      .add.rows <- lapply(.missing.ids, function(.id) {
+        .parts <- strsplit(.id, group_sep, fixed = TRUE)[[1]]
+        .row <- as.list(stats::setNames(rep(NA, ncol(.template)), colnames(.template)))
+        for (.i in seq_along(.group.by)) {
+          if (.i <= length(.parts)) .row[[.group.by[.i]]] <- .parts[.i]
+        }
+        .row$group_id <- .id
+        .row$n_cells <- 0L
+        if (!is.null(cell_annotation) && length(.group.by) > 0) {
+          .parent <- .group.by[1]
+          .hit <- which(as.character(.group.meta[[.parent]]) == as.character(.row[[.parent]]))
+          if (length(.hit) > 0) {
+            for (.anno in cell_annotation) {
+              if (.anno %in% colnames(.group.meta)) {
+                .row[[.anno]] <- .group.meta[[.anno]][.hit[1]]
+              }
+            }
+          }
+        }
+        as.data.frame(.row, stringsAsFactors = FALSE)
+      })
+      .group.meta <- data.table::rbindlist(c(list(.group.meta), .add.rows), fill = TRUE)
+    }
+    .group.meta[, group_id := factor(as.character(group_id), levels = .wanted)]
+    .group.meta <- .group.meta[order(group_id)]
+    .group.meta[, group_id := as.character(group_id)]
+  }
 
-  .group.id.levels <- .group.meta$group_id
+  .group.id.levels <- as.character(.group.meta$group_id)
   .feature.levels <- unique(.features)
   if (!is.null(feature_order)) {
     .feature.levels <- unique(c(intersect(feature_order, .features), setdiff(.features, feature_order)))
   }
 
+  .heat.long[, group_id := do.call(paste, c(.SD, sep = group_sep)), .SDcols = .group.by]
+  .heat.long[, group_id := as.character(group_id)]
+  .heat.long[, feature := as.character(feature)]
+  .grid <- data.table::CJ(feature = as.character(.feature.levels), group_id = .group.id.levels, unique = TRUE, sorted = FALSE)
+  .heat.long <- merge(.grid, .heat.long[, c("feature", "group_id", "mean_exp", "pct_exp"), with = FALSE],
+                     by = c("feature", "group_id"), all.x = TRUE, sort = FALSE)
+  .heat.long <- merge(.heat.long, .group.meta, by = "group_id", all.x = TRUE, sort = FALSE)
   .heat.long[, group_id := factor(group_id, levels = .group.id.levels)]
   .heat.long[, feature := factor(feature, levels = .feature.levels)]
   .heat.long <- .heat.long[order(feature, group_id)]
@@ -2160,8 +2379,8 @@ GroupHeatmap <- function(
 
   .mat.mean <- as.data.frame(.mat.mean)
   .mat.pct <- as.data.frame(.mat.pct)
-  rownames(.mat.mean) <- .mat.mean$feature
-  rownames(.mat.pct) <- .mat.pct$feature
+  rownames(.mat.mean) <- as.character(.mat.mean$feature)
+  rownames(.mat.pct) <- as.character(.mat.pct$feature)
   .mat.mean$feature <- NULL
   .mat.pct$feature <- NULL
 
@@ -2170,32 +2389,121 @@ GroupHeatmap <- function(
   .mat.mean <- .mat.mean[.feature.levels, .group.id.levels, drop = FALSE]
   .mat.pct <- .mat.pct[.feature.levels, .group.id.levels, drop = FALSE]
 
-  .mat.plot <- switch(
-    .summary,
-    mean = .mat.mean,
-    log1p = log1p(.mat.mean),
-    zscore = t(scale(t(.mat.mean)))
-  )
-  .mat.plot[is.na(.mat.plot)] <- 0
+  .zscore_rows <- function(.mat) {
+    .out <- t(apply(.mat, 1, function(.x) {
+      .sd <- stats::sd(.x, na.rm = TRUE)
+      if (is.na(.sd) || .sd == 0) {
+        ifelse(is.na(.x), NA_real_, 0)
+      } else {
+        (.x - mean(.x, na.rm = TRUE)) / .sd
+      }
+    }))
+    dimnames(.out) <- dimnames(.mat)
+    .out
+  }
+  .within_zscore_mat <- function(.mat, .parent) {
+    .out <- .mat
+    .out[,] <- NA_real_
+    .parent <- as.character(.parent)
+    names(.parent) <- colnames(.mat)
+    for (.feat in rownames(.mat)) {
+      for (.pg in unique(.parent)) {
+        .idx <- which(.parent == .pg)
+        .x <- .mat[.feat, .idx, drop = TRUE]
+        .sd <- stats::sd(.x, na.rm = TRUE)
+        if (length(.x) < 2L || is.na(.sd) || .sd == 0) {
+          .out[.feat, .idx] <- ifelse(is.na(.x), NA_real_, 0)
+        } else {
+          .out[.feat, .idx] <- (.x - mean(.x, na.rm = TRUE)) / .sd
+        }
+      }
+    }
+    .out
+  }
+
+  if (identical(.summary, "within_group_zscore")) {
+    if (is.null(within_group_by) || length(within_group_by) != 1L) {
+      stop("`summary = 'within_group_zscore'` requires exactly one `within_group_by` metadata column.")
+    }
+    .wg <- as.character(within_group_by)[1]
+    if (!(.wg %in% colnames(.group.meta))) {
+      stop("`within_group_by` must be present in the plotted group metadata.")
+    }
+    .parent.vec <- stats::setNames(as.character(.group.meta[[.wg]]), as.character(.group.meta$group_id))
+    .parent.vec <- .parent.vec[colnames(.mat.mean)]
+    .mat.plot <- .within_zscore_mat(.mat.mean, .parent.vec)
+  } else {
+    .mat.plot <- switch(
+      .summary,
+      mean = .mat.mean,
+      log1p = log1p(.mat.mean),
+      zscore = .zscore_rows(.mat.mean)
+    )
+  }
+  .mat.zscore <- .zscore_rows(.mat.mean)
+  .mat.log1p <- log1p(.mat.mean)
+  .mat.within <- if (!is.null(within_group_by) && length(within_group_by) == 1L && as.character(within_group_by)[1] %in% colnames(.group.meta)) {
+    .parent.vec2 <- stats::setNames(as.character(.group.meta[[as.character(within_group_by)[1]]]), as.character(.group.meta$group_id))
+    .within_zscore_mat(.mat.mean, .parent.vec2[colnames(.mat.mean)])
+  } else {
+    matrix(NA_real_, nrow = nrow(.mat.mean), ncol = ncol(.mat.mean), dimnames = dimnames(.mat.mean))
+  }
 
   .heat.cols <- .safe_palette(
-    as.numeric(.mat.plot),
+    seq(-1, 1, length.out = 101),
     n = 101,
     palette = heatmap_palette,
     palcolor = heatmap_palcolor,
     type = "continuous"
   )
-  .heat.breaks <- seq(min(.mat.plot, na.rm = TRUE), max(.mat.plot, na.rm = TRUE), length.out = length(.heat.cols))
-  if (diff(range(.heat.breaks)) == 0) {
-    .heat.breaks <- seq(.heat.breaks[1] - 1, .heat.breaks[1] + 1, length.out = length(.heat.cols))
+  .finite.plot <- .mat.plot[is.finite(.mat.plot)]
+  if (length(.finite.plot) == 0) .finite.plot <- c(-1, 1)
+  if (.summary %in% c("zscore", "within_group_zscore")) {
+    .heat.limits <- as.numeric(dot_zscore_limits)[1:2]
+  } else if (!is.null(dot_fill_limits)) {
+    .heat.limits <- as.numeric(dot_fill_limits)[1:2]
+  } else {
+    .heat.limits <- range(.finite.plot, na.rm = TRUE)
   }
-  .col.fun <- circlize::colorRamp2(.heat.breaks, .heat.cols)
+  if (length(.heat.limits) < 2 || any(!is.finite(.heat.limits)) || .heat.limits[1] >= .heat.limits[2]) {
+    .heat.limits <- range(.finite.plot, na.rm = TRUE)
+    if (!is.finite(.heat.limits[1]) || .heat.limits[1] == .heat.limits[2]) {
+      .heat.limits <- c(.heat.limits[1] - 1, .heat.limits[2] + 1)
+    }
+  }
+  .heat.breaks <- seq(.heat.limits[1], .heat.limits[2], length.out = length(.heat.cols))
+  .col.fun <- circlize::colorRamp2(.heat.breaks, .heat.cols, transparency = 0)
 
   .column.meta <- as.data.frame(.group.meta)
   rownames(.column.meta) <- .column.meta$group_id
   .column.meta <- .column.meta[colnames(.mat.plot), , drop = FALSE]
 
+  .col.split <- NULL
+  if (!is.null(column_split_by)) {
+    .split.col <- column_split_by
+    if (!(.split.col %in% colnames(.column.meta)) && !is.null(top_annotation_labels)) {
+      .lab.map <- top_annotation_labels
+      if (!is.null(names(.lab.map)) && column_split_by %in% names(.lab.map)) {
+        .split.col <- unname(.lab.map[[column_split_by]])
+      }
+    }
+    if (.split.col %in% colnames(.column.meta)) {
+      .col.split <- .column.meta[[.split.col]]
+      if (column_split_by %in% colnames(.plot.df) && is.factor(.plot.df[[column_split_by]])) {
+        .col.split <- factor(as.character(.col.split), levels = levels(.plot.df[[column_split_by]]))
+      } else if (!is.factor(.col.split)) {
+        .col.split <- factor(.col.split, levels = unique(.col.split))
+      }
+    }
+  }
+
   .anno.names <- unique(c(.group.by, cell_annotation))
+  .anno.names <- .anno.names[vapply(.anno.names, function(.nm) {
+    if (is.null(.column.meta[[.nm]])) return(FALSE)
+    if (!is.null(cell_annotation) && .nm %in% cell_annotation) return(TRUE)
+    .nlev <- length(unique(as.character(.column.meta[[.nm]])))
+    .nlev <= 16
+  }, logical(1))]
   if (!is.null(top_annotation_labels)) {
     .anno.labels <- top_annotation_labels
     if (is.null(names(.anno.labels))) {
@@ -2225,14 +2533,14 @@ GroupHeatmap <- function(
         .anno.cols[[.nm]] <- circlize::colorRamp2(
           seq(.x.range[1], .x.range[2], length.out = 101),
           tryCatch(
-            paletteCustomize(x = .x, n = 101, palette = .anno.palette[i], palcolor = cell_annotation_palcolor, type = "continuous"),
+            paletteCustomize(x = .x, n = 101, palette = .anno.palette[i], palcolor = .anno_palcolor(i, .nm), type = "continuous"),
             error = function(e) colorRampPalette(c("white", "steelblue"))(101)
           )
         )
       } else {
         .x <- as.character(.x)
         .anno.cols[[.nm]] <- tryCatch(
-          paletteCustomize(x = factor(.x, levels = unique(.x)), palette = .anno.palette[i], palcolor = cell_annotation_palcolor, type = "discrete"),
+          paletteCustomize(x = factor(.x, levels = unique(.x)), palette = .anno.palette[i], palcolor = .anno_palcolor(i, .nm), type = "discrete"),
           error = function(e) {
             .cols <- grDevices::hcl.colors(length(unique(.x)), palette = "Dark 3")
             stats::setNames(.cols, unique(.x))
@@ -2245,15 +2553,22 @@ GroupHeatmap <- function(
   .top.anno <- NULL
   if (length(.anno.names) > 0) {
     .anno.df <- .column.meta[, .anno.names, drop = FALSE]
+    .show.anno.legend <- vapply(.anno.names, function(.nm) {
+      .x <- .anno.df[[.nm]]
+      if (is.numeric(.x)) return(TRUE)
+      length(unique(as.character(.x))) <= 16
+    }, logical(1))
     .top.anno <- ComplexHeatmap::HeatmapAnnotation(
       df = .anno.df,
       col = .anno.cols,
       which = "column",
-      border = FALSE,
+      border = TRUE,
+      gap = grid::unit(1, "mm"),
+      show_legend = unname(.show.anno.legend),
       show_annotation_name = show_top_annotation_name,
       annotation_name_side = "left",
       annotation_name_rot = top_annotation_name_rot,
-      annotation_name_gp = grid::gpar(fontsize = top_annotation_name_fontsize)
+      annotation_name_gp = grid::gpar(fontsize = top_annotation_name_fontsize, fontface = "bold")
     )
   }
 
@@ -2394,18 +2709,16 @@ GroupHeatmap <- function(
     .clustered.dotplot.row.names.gp <- grid::gpar(fontsize = .row.fontsize)
     .clustered.dotplot.column.names.gp <- grid::gpar(fontsize = .col.fontsize)
     .pct.breaks <- c(0.2, 0.4, 0.6, 0.8, 1)
-    .pct.sizes <- dot_range[1] + (.pct.breaks - min(.pct.breaks)) / diff(range(.pct.breaks)) * diff(dot_range)
+    .pct.sizes <- dot_range[1] + .pct.breaks * diff(dot_range)
     .lgd.pct <- ComplexHeatmap::Legend(
       title = "Percent",
       type = "points",
-      pch = 16,
-      legend_gp = grid::gpar(col = "grey30"),
+      pch = 21,
+      legend_gp = grid::gpar(col = "#555555", fill = "grey70"),
       size = grid::unit(.pct.sizes, "mm"),
-      labels = scales::percent(.pct.breaks)
+      labels = scales::percent(.pct.breaks),
+      background = "white"
     )
-    .pct.range <- range(.mat.pct, na.rm = TRUE)
-    .pct.span <- diff(.pct.range)
-    if (.pct.span == 0) .pct.span <- 1
     .cell.fun <- function(j, i, x, y, width, height, fill) {
       grid::grid.rect(
         x = x, y = y, width = width, height = height,
@@ -2413,21 +2726,22 @@ GroupHeatmap <- function(
       )
       grid::grid.segments(
         x0 = x - width / 2, x1 = x + width / 2, y0 = y, y1 = y,
-        gp = grid::gpar(col = "#D0D0D0", lwd = 0.6)
+        gp = grid::gpar(col = "#D8D8D8", lwd = 0.5)
       )
       grid::grid.segments(
         x0 = x, x1 = x, y0 = y - height / 2, y1 = y + height / 2,
-        gp = grid::gpar(col = "#D0D0D0", lwd = 0.6)
+        gp = grid::gpar(col = "#D8D8D8", lwd = 0.5)
       )
       .pct <- .mat.pct[i, j]
-      if (is.na(.pct) || .pct <= 0) return(invisible(NULL))
-      .size <- dot_range[1] + ((.pct - .pct.range[1]) / .pct.span) * diff(dot_range)
+      .val <- .mat.plot[i, j]
+      if (is.na(.pct) || .pct <= 0 || is.na(.val)) return(invisible(NULL))
+      .size <- dot_range[1] + pmin(1, pmax(0, .pct)) * diff(dot_range)
       grid::grid.points(
         x = x, y = y, pch = 21, size = grid::unit(.size, "mm"),
         gp = grid::gpar(
-          fill = .col.fun(.mat.plot[i, j]),
-          col = "#555555",
-          lwd = 0.6
+          fill = .col.fun(.val),
+          col = "#4A4A4A",
+          lwd = 0.5
         )
       )
     }
@@ -2469,30 +2783,53 @@ GroupHeatmap <- function(
     }
   }
 
+  .legend.title <- switch(
+    .summary,
+    mean = "Mean expression",
+    log1p = "log1p average expression",
+    zscore = "Scaled average expression",
+    within_group_zscore = "Within-group scaled expression"
+  )
+  .legend.at <- if (.summary %in% c("zscore", "within_group_zscore")) {
+    pretty(.heat.limits, n = 5)
+  } else {
+    pretty(.finite.plot, n = 5)
+  }
   .ht <- ComplexHeatmap::Heatmap(
     matrix = .mat.plot,
-    name = switch(.summary, mean = "Mean expression", log1p = "log1p(mean)", zscore = "zscore(normalized counts)"),
-    col = if (identical(.plot_type, "clustered_dotplot")) .col.fun else .col.fun,
+    name = .legend.title,
+    col = .col.fun,
+    na_col = "grey95",
     top_annotation = .top.anno,
     left_annotation = .left.anno,
     row_split = .row.split,
     row_title = .row.split.title,
     row_title_rot = feature_split_title_rot,
     row_title_gp = .row.split.title.gp,
+    column_split = .col.split,
     cluster_rows = cluster_rows,
     cluster_columns = cluster_columns,
+    cluster_row_slices = FALSE,
+    cluster_column_slices = FALSE,
+    show_row_dend = isTRUE(cluster_rows),
+    show_column_dend = isTRUE(cluster_columns),
     show_row_names = show_row_names,
     show_column_names = show_column_names,
     row_labels = .row.labels,
     row_names_gp = if (identical(.plot_type, "clustered_dotplot")) .clustered.dotplot.row.names.gp else .default.row.names.gp,
     column_names_gp = if (identical(.plot_type, "clustered_dotplot")) .clustered.dotplot.column.names.gp else .default.column.names.gp,
     row_names_side = row_names_side,
+    column_names_rot = 90,
+    column_gap = grid::unit(2.4, "mm"),
+    row_gap = grid::unit(1, "mm"),
     rect_gp = grid::gpar(col = if (identical(.plot_type, "clustered_dotplot")) NA else if (isTRUE(border)) "white" else NA),
     border = if (identical(.plot_type, "clustered_dotplot")) TRUE else border,
     cell_fun = .cell.fun,
     heatmap_legend_param = list(
-      at = pretty(range(.mat.plot, na.rm = TRUE), n = 5),
-      color_bar = "continuous"
+      title = .legend.title,
+      at = .legend.at,
+      color_bar = "continuous",
+      legend_height = grid::unit(40, "mm")
     ),
     width = if (identical(.plot_type, "clustered_dotplot")) .clustered.dotplot.width else NULL,
     height = if (identical(.plot_type, "clustered_dotplot")) .clustered.dotplot.height else NULL,
@@ -2500,13 +2837,47 @@ GroupHeatmap <- function(
   )
 
   if (isTRUE(return_data)) {
+    .dot.export <- data.frame(
+      gene = as.character(.heat.long$feature),
+      group_id = as.character(.heat.long$group_id),
+      n_cells = .heat.long$n_cells,
+      mean_exp = .heat.long$mean_exp,
+      pct_exp = .heat.long$pct_exp,
+      stringsAsFactors = FALSE
+    )
+    for (.g in .group.by) {
+      if (.g %in% names(.heat.long)) .dot.export[[.g]] <- as.character(.heat.long[[.g]])
+    }
+    if (!is.null(cell_annotation)) {
+      for (.a in cell_annotation) {
+        if (.a %in% names(.heat.long)) .dot.export[[.a]] <- as.character(.heat.long[[.a]])
+      }
+    }
+    .key <- paste(.dot.export$gene, .dot.export$group_id, sep = "||")
+    .z.vec <- as.vector(.mat.zscore)
+    names(.z.vec) <- paste(rep(rownames(.mat.zscore), ncol(.mat.zscore)), rep(colnames(.mat.zscore), each = nrow(.mat.zscore)), sep = "||")
+    .l.vec <- as.vector(.mat.log1p)
+    names(.l.vec) <- names(.z.vec)
+    .w.vec <- as.vector(.mat.within)
+    names(.w.vec) <- names(.z.vec)
+    .p.vec <- as.vector(.mat.plot)
+    names(.p.vec) <- names(.z.vec)
+    .dot.export$zscore <- unname(.z.vec[.key])
+    .dot.export$log1p_mean_exp <- unname(.l.vec[.key])
+    .dot.export$within_group_zscore <- unname(.w.vec[.key])
+    .dot.export$plot_value <- unname(.p.vec[.key])
     return(list(
       heatmap = .ht,
       matrix = .mat.plot,
       mean = .mat.mean,
       pct = .mat.pct,
+      zscore = .mat.zscore,
+      log1p = .mat.log1p,
+      within_group_zscore = .mat.within,
       column_meta = .column.meta,
       row_split = .row.split,
+      column_split = .col.split,
+      dot_data = .dot.export,
       percent_legend = if (exists(".lgd.pct")) .lgd.pct else NULL
     ))
   }

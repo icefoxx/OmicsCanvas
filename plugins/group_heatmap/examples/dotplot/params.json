@@ -13,7 +13,7 @@
   "plot_type": "dotplot",
   "style": "merge",
   "orientation": "vertical",
-  "summary": "mean",
+  "summary": "zscore",
   "threshold": 0.6,
   "heatmap_palette": "YlOrRd",
   "group_palette": "Paired",

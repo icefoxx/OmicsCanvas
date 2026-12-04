@@ -5,6 +5,10 @@ classicVlnPlot <- function(seu, features = NULL, assay = 'RNA', slot = "data",
                            color.use = NULL, rotate.x = FALSE, plot.legend = FALSE, 
                            psize = 0.5, force = T, plot.title = '',
                            plot.ylab = 'Expression level',plot.y.anno = '', ...) {
+  ## Long format needs names: gene in keyvar, expression in valvar.
+  keyvar <- keyvar %||% "feature"
+  valvar <- valvar %||% "expression"
+  long.var <- long.var %||% features
   .df <- ckFeas(seu, features = features, assay = assay, slot = slot, 
                 group.by = group.by, force = force, return.matrix = TRUE,
                 keyvar = keyvar, valvar = valvar, add.anno = add.anno,
@@ -24,13 +28,13 @@ classicVlnPlot <- function(seu, features = NULL, assay = 'RNA', slot = "data",
     if (add.stat == 'boxplot') {
       .layer.vln <- .layer.vln + geom_boxplot(width = 0.1, position = position_dodge(0.9), outlier.size = psize)
     } else if (add.stat == 'median') {
-      .layer.vln <- .layer.vln + stat_summary(fun.y=median.quartile, geom='point', size = psize) 
+      .layer.vln <- .layer.vln + stat_summary(fun.data = function(x) as.list(.median.quartile(x)), geom='point', size = psize) 
     } else {
       cli_abort(message = "The {.code add.stat} parameter must be either 'boxplot' or 'median'.")
     }
   }
   if (isTRUE(add.dot)){
-    .layer.vln <- .layer.vln + geom_quasirandom(dodge.width = 0.9, varwidth = TRUE, size = 0.1)
+    .layer.vln <- .layer.vln + ggbeeswarm::geom_quasirandom(dodge.width = 0.9, varwidth = TRUE, size = 0.1)
   } 
   .p <- .layer.vln + 
     scale_y_continuous(expand = c(0, 0), position="right", labels = function(x)

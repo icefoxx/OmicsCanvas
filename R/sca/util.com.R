@@ -1,13 +1,13 @@
 toUpperX <- function(x, n = 1, force = T){
   invisible(requireNamespace('stringr'))
   .UpperX.nth <- function(string, n) {
-    if (n > str_length(string)) {
-      if (isFALSE(force)) clin::cli_abort("n is greater than the length of the string")
+    if (n > stringr::str_length(string)) {
+      if (isFALSE(force)) cli::cli_abort("n is greater than the length of the string")
       return(string)
     }
-    .string.before <- str_sub(string, 1, n - 1)
-    .nth.letter <- str_to_upper(str_sub(string, n, n))
-    .string.after <- str_sub(string, n + 1, str_length(string))
+    .string.before <- stringr::str_sub(string, 1, n - 1)
+    .nth.letter <- stringr::str_to_upper(stringr::str_sub(string, n, n))
+    .string.after <- stringr::str_sub(string, n + 1, stringr::str_length(string))
     return(paste0(.string.before, .nth.letter, .string.after))
   }
   sapply(x, .UpperX.nth, n = n)
