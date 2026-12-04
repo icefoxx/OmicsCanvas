@@ -370,6 +370,50 @@
             "stat_panel"
           ],
           "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/stat_panel.png"
+        },
+        {
+          "id": "group_names_insitu",
+          "name": "Group Names On The Map",
+          "description": "Cell-type names drawn at each group centre; names near the panel edge stay inside it.",
+          "preview_asset": null,
+          "recommended_for": [],
+          "parameter_groups": [
+            "data_mapping",
+            "marks",
+            "colors",
+            "labels",
+            "legend",
+            "axes",
+            "theme",
+            "layout",
+            "statistics",
+            "export"
+          ],
+          "legacy_ids": [
+            "group_names_insitu"
+          ]
+        },
+        {
+          "id": "numbered_from_zero",
+          "name": "Numbered Groups From 0",
+          "description": "Numbers on the map and 'n: name' legend keys starting at 0, matching zero-based cluster ids.",
+          "preview_asset": null,
+          "recommended_for": [],
+          "parameter_groups": [
+            "data_mapping",
+            "marks",
+            "colors",
+            "labels",
+            "legend",
+            "axes",
+            "theme",
+            "layout",
+            "statistics",
+            "export"
+          ],
+          "legacy_ids": [
+            "numbered_from_zero"
+          ]
         }
       ],
       "demos": [
@@ -752,6 +796,28 @@
           "example_id": "stat_panel",
           "plugin_id": "advanced_dim_plot",
           "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/stat_panel.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "group_names_insitu",
+          "name": "Group names on the map",
+          "variant": "group_names_insitu",
+          "preset": "recommended",
+          "example_id": "group_names_insitu",
+          "plugin_id": "advanced_dim_plot",
+          "preview_asset": null,
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "numbered_from_zero",
+          "name": "Numbered groups from 0",
+          "variant": "numbered_from_zero",
+          "preset": "recommended",
+          "example_id": "numbered_from_zero",
+          "plugin_id": "advanced_dim_plot",
+          "preview_asset": null,
           "parameters": {},
           "gallery_visible": true
         }
@@ -5806,6 +5872,50 @@
             "clustered_dotplot"
           ],
           "preview_asset": "plugins/group_heatmap/all_examples_gallery/clustered_dotplot.png"
+        },
+        {
+          "id": "hierarchical_dotplot",
+          "name": "Treatment Within Cell Type",
+          "description": "Cell type x treatment dot plot; each gene is z-scored across treatments inside each cell type, with separators and label tracks.",
+          "preview_asset": null,
+          "recommended_for": [],
+          "parameter_groups": [
+            "data_mapping",
+            "marks",
+            "colors",
+            "labels",
+            "legend",
+            "axes",
+            "theme",
+            "layout",
+            "statistics",
+            "export"
+          ],
+          "legacy_ids": [
+            "hierarchical_dotplot"
+          ]
+        },
+        {
+          "id": "dotplot_annotation_colors",
+          "name": "Per-Annotation Colours",
+          "description": "Each annotation track gets its own colours; z-score colours fixed to [-2, 2] on a diverging palette.",
+          "preview_asset": null,
+          "recommended_for": [],
+          "parameter_groups": [
+            "data_mapping",
+            "marks",
+            "colors",
+            "labels",
+            "legend",
+            "axes",
+            "theme",
+            "layout",
+            "statistics",
+            "export"
+          ],
+          "legacy_ids": [
+            "dotplot_annotation_colors"
+          ]
         }
       ],
       "demos": [
@@ -5850,6 +5960,28 @@
           "example_id": "heatmap",
           "plugin_id": "group_heatmap",
           "preview_asset": "plugins/group_heatmap/all_examples_gallery/heatmap.png",
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "hierarchical_dotplot",
+          "name": "Treatment within cell type",
+          "variant": "hierarchical_dotplot",
+          "preset": "recommended",
+          "example_id": "hierarchical_dotplot",
+          "plugin_id": "group_heatmap",
+          "preview_asset": null,
+          "parameters": {},
+          "gallery_visible": true
+        },
+        {
+          "id": "dotplot_annotation_colors",
+          "name": "Per-annotation colours",
+          "variant": "dotplot_annotation_colors",
+          "preset": "recommended",
+          "example_id": "dotplot_annotation_colors",
+          "plugin_id": "group_heatmap",
+          "preview_asset": null,
           "parameters": {},
           "gallery_visible": true
         }
@@ -14281,6 +14413,45 @@
       "preview_asset": "plugins/advanced_dim_plot/all_examples_gallery/stat_panel.png"
     },
     {
+      "plugin_id": "advanced_dim_plot",
+      "family_id": "umap_tsne",
+      "example_id": "group_names_insitu",
+      "label": "Group names on the map",
+      "plot_type": "group_names_insitu",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "group_names_insitu",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": null
+    },
+    {
+      "plugin_id": "advanced_dim_plot",
+      "family_id": "umap_tsne",
+      "example_id": "numbered_from_zero",
+      "label": "Numbered groups from 0",
+      "plot_type": "numbered_from_zero",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "numbered_from_zero",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": null
+    },
+    {
+      "plugin_id": "advanced_dim_plot",
+      "family_id": "umap_tsne",
+      "example_id": "background_legend_off",
+      "label": "Background without legend key",
+      "plot_type": "background_legend_off",
+      "classification": "parameter",
+      "maps_to": null,
+      "parameter_group": "labels",
+      "preview_asset": null
+    },
+    {
       "plugin_id": "advanced_feature_plot",
       "family_id": "feature_embedding",
       "example_id": "pdf_repro_basic_two_features",
@@ -15727,6 +15898,34 @@
       "maps_to": null,
       "parameter_group": "marks",
       "preview_asset": "plugins/group_heatmap/all_examples_gallery/violin.png"
+    },
+    {
+      "plugin_id": "group_heatmap",
+      "family_id": "grouped_heatmap",
+      "example_id": "hierarchical_dotplot",
+      "label": "Treatment within cell type",
+      "plot_type": "dotplot",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "hierarchical_dotplot",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": null
+    },
+    {
+      "plugin_id": "group_heatmap",
+      "family_id": "grouped_heatmap",
+      "example_id": "dotplot_annotation_colors",
+      "label": "Per-annotation colours",
+      "plot_type": "dotplot",
+      "classification": "variant",
+      "maps_to": {
+        "variant": "dotplot_annotation_colors",
+        "preset": "recommended"
+      },
+      "parameter_group": null,
+      "preview_asset": null
     },
     {
       "plugin_id": "gsea_pathway_heatmap",

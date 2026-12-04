@@ -1,6 +1,6 @@
 # Classification report
 
-Counts: demo=99, export=2, legacy_alias=21, parameter=24, preset=2, rendering=1, variant=141
+Counts: demo=99, export=2, legacy_alias=21, parameter=25, preset=2, rendering=1, variant=145
 
 | plugin | example | class | maps_to | notes |
 |---|---|---|---|---|
@@ -36,6 +36,9 @@ Counts: demo=99, export=2, legacy_alias=21, parameter=24, preset=2, rendering=1,
 | `advanced_dim_plot` | `split_highlight` | variant | split_highlight/recommended | split_highlight |
 | `advanced_dim_plot` | `split_samples` | legacy_alias | split_samples/recommended | split_samples |
 | `advanced_dim_plot` | `stat_panel` | demo | stat_panel/recommended | stat_panel |
+| `advanced_dim_plot` | `group_names_insitu` | variant | group_names_insitu/recommended | Group names on the map |
+| `advanced_dim_plot` | `numbered_from_zero` | variant | numbered_from_zero/recommended | Numbered groups from 0 |
+| `advanced_dim_plot` | `background_legend_off` | parameter | labels | Background without legend key |
 | `advanced_feature_plot` | `pdf_repro_basic_two_features` | demo | feature_expression/recommended | Basic · Atoh1 + Neurod1 |
 | `advanced_feature_plot` | `pdf_repro_multi_feature_scaled` | demo | feature_expression/recommended | Multi · 4 genes scaled |
 | `advanced_feature_plot` | `pdf_repro_split_by_sample` | demo | split_feature_expression/recommended | Split by sample |
@@ -138,6 +141,8 @@ Counts: demo=99, export=2, legacy_alias=21, parameter=24, preset=2, rendering=1,
 | `group_heatmap` | `dotplot` | demo | dotplot/recommended | dotplot |
 | `group_heatmap` | `heatmap` | demo | heatmap/recommended | heatmap |
 | `group_heatmap` | `violin` | parameter | marks | violin |
+| `group_heatmap` | `hierarchical_dotplot` | variant | hierarchical_dotplot/recommended | Treatment within cell type |
+| `group_heatmap` | `dotplot_annotation_colors` | variant | dotplot_annotation_colors/recommended | Per-annotation colours |
 | `gsea_pathway_heatmap` | `basic` | demo | basic/recommended | basic |
 | `gsea_pathway_heatmap` | `precomputed` | variant | precomputed/recommended | precomputed |
 | `gsea_pathway_heatmap` | `with_annotation` | variant | with_annotation/recommended | with_annotation |

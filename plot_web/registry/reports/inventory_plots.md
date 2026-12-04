@@ -2,7 +2,7 @@
 
 Families: 66
 
-- `umap_tsne` — UMAP / t-SNE (engine `advanced_dim_plot`, 12 variants, 32 demos)
+- `umap_tsne` — UMAP / t-SNE (engine `advanced_dim_plot`, 14 variants, 34 demos)
 - `feature_embedding` — Feature embedding (engine `advanced_feature_plot`, 4 variants, 13 demos)
 - `alluvial` — Alluvial / Sankey / Chord Plot (engine `alluvial_plot`, 3 variants, 4 demos)
 - `annotated_tree_plot` — Annotated Tree (engine `annotated_tree_plot`, 2 variants, 2 demos)
@@ -25,7 +25,7 @@ Families: 66
 - `gsea` — GSEA / enrichment running plots (engine `fgsea_enrichment_plot`, 6 variants, 9 demos)
 - `forest_plot` — Forest Plot (engine `forest_plot`, 3 variants, 3 demos)
 - `go_kegg_enrichment_bar_bubble` — GO / KEGG Enrichment (engine `go_kegg_enrichment_bar_bubble`, 1 variants, 1 demos)
-- `grouped_heatmap` — Group heatmap (engine `group_heatmap`, 4 variants, 4 demos)
+- `grouped_heatmap` — Group heatmap (engine `group_heatmap`, 6 variants, 6 demos)
 - `hierarchical_marker_panel` — Hierarchical Marker Panel (engine `hierarchical_marker_panel`, 12 variants, 11 demos)
 - `highlight_effect_plot` — Highlight Effect (Focus + Other Cloud) (engine `highlight_effect_plot`, 2 variants, 3 demos)
 - `interactive_3d_scatter` — 3D Embedding (engine `interactive_3d_scatter`, 2 variants, 2 demos)
