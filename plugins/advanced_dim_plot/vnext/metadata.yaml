@@ -114,5 +114,5 @@ generated:
   by: vnext.migrate
   generator_version: '1.0'
   curated: true
-  n_examples_scanned: 32
+  n_examples_scanned: 35
   warnings: []

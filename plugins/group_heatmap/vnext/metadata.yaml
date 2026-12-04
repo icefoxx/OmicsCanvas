@@ -23,8 +23,9 @@ roles:
     param: group_columns
     canonical: false
     kind: any
-    multiple: false
+    multiple: true
     evidence:
+    - example_values
     - name
   id:
     param: id_column
@@ -34,6 +35,22 @@ roles:
     evidence:
     - example_values
     - name
+  column_split:
+    param: column_split_column
+    canonical: false
+    kind: any
+    multiple: false
+    evidence:
+    - example_values
+    - schema_type
+  within_group:
+    param: within_group_column
+    canonical: false
+    kind: any
+    multiple: false
+    evidence:
+    - example_values
+    - schema_type
 role_aliases: {}
 required_roles: []
 statistics: {}
@@ -51,5 +68,5 @@ generated:
   by: vnext.migrate
   generator_version: '1.0'
   curated: false
-  n_examples_scanned: 5
+  n_examples_scanned: 7
   warnings: []

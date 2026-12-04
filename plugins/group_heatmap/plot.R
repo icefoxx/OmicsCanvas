@@ -113,6 +113,25 @@ as_named_vector <- function(x, default = NULL) {
   out
 }
 
+# annotation_colors: one flat map {level: colour} for every annotation, or a map of maps
+# {annotation: {level: colour}} giving each annotation its own colours.
+as_annotation_colors <- function(x) {
+  if (is.null(x) || length(x) == 0) return(NULL)
+  if (is.list(x) && !is.null(names(x)) && all(vapply(x, function(v) is.list(v) || length(v) > 1, logical(1)))) {
+    return(lapply(x, function(v) as_named_vector(v)))
+  }
+  as_named_vector(x)
+}
+
+# Empty or missing limits mean the data range.
+as_limits <- function(x) {
+  if (is.null(x)) return(NULL)
+  v <- suppressWarnings(as.numeric(unlist(x)))
+  v <- v[is.finite(v)]
+  if (length(v) < 2) return(NULL)
+  v[1:2]
+}
+
 validate_columns <- function(df, cols, label = 'input') {
   cols <- cols[!is.na(cols) & nzchar(cols)]
   missing_cols <- setdiff(cols, colnames(df))
@@ -224,7 +243,8 @@ build_groupheatmap_args <- function(df, params) {
   if (length(group_by) == 0) {
     group_by <- intersect(c('cluster', 'Cluster', 'group', 'Group', 'condition', 'orig.ident'), colnames(df))[1]
   }
-  if (is.na(group_by) || length(group_by) == 0) write_error_and_exit('No group column selected', '', 'Set group_column or group_columns.')
+  group_by <- group_by[!is.na(group_by) & nzchar(group_by)]
+  if (length(group_by) == 0) write_error_and_exit('No group column selected', '', 'Set group_column or group_columns.')
   cell_annotation <- as_string_vector(get_param_any(params, c('cell_annotation', 'annotation_columns', 'top_annotation_columns'), NULL))
   validate_columns(df, unique(c(group_by, cell_annotation)), 'metadata')
   features <- select_features(df, params, unique(c(group_by, cell_annotation)))
@@ -249,11 +269,21 @@ build_groupheatmap_args <- function(df, params) {
     violin_cluster_features = as_bool(get_param_any(params, c('violin_cluster_features'), FALSE)),
     style = get_param_any(params, c('style'), 'merge'),
     summary = get_param_any(params, c('summary', 'summary_method'), 'mean'),
+    within_group_by = { .wg <- get_param_any(params, c('within_group_column', 'within_group_by'), ''); if (is.null(.wg) || !nzchar(.wg)) NULL else .wg },
+    column_split_by = { .cs <- get_param_any(params, c('column_split_column', 'column_split_by'), ''); if (is.null(.cs) || !nzchar(.cs)) NULL else .cs },
+    column_split_lwd = num_param_any(params, c('column_split_width', 'column_split_lwd'), 1),
+    column_split_color = get_param_any(params, c('column_split_color'), '#4D4D4D'),
+    position_tracks_side = get_param_any(params, c('position_tracks_side'), 'bottom'),
+    position_label_angle = as.character(get_param_any(params, c('position_label_angle'), 'auto')),
+    position_label_wrap = as_bool(get_param_any(params, c('position_label_wrap'), TRUE), TRUE),
+    position_label_max_chars = int_param_any(params, c('position_label_max_chars'), 18L),
+    position_label_size = num_param_any(params, c('position_label_size'), 3),
+    dot_fill_limits = as_limits(get_param_any(params, c('dot_fill_limits'), NULL)),
     group_heatmap_split_by_annotation = as_bool(get_param_any(params, c('group_heatmap_split_by_annotation'), FALSE)),
     heatmap_palette = get_param_any(params, c('heatmap_palette', 'palette'), 'YlOrRd'),
     heatmap_palcolor = as_string_vector(get_param_any(params, c('heatmap_palcolor', 'heatmap_colors', 'palcolor'), NULL), NULL),
     cell_annotation_palette = get_param_any(params, c('cell_annotation_palette', 'annotation_palette'), NULL),
-    cell_annotation_palcolor = as_named_vector(get_param_any(params, c('cell_annotation_palcolor', 'annotation_colors'), NULL), NULL),
+    cell_annotation_palcolor = as_annotation_colors(get_param_any(params, c('cell_annotation_palcolor', 'annotation_colors'), NULL)),
     group_palette = get_param_any(params, c('group_palette'), 'Paired'),
     group_palcolor = as_named_vector(get_param_any(params, c('group_palcolor', 'group_colors'), NULL), NULL),
     show_row_names = as_bool(get_param_any(params, c('show_row_names', 'row_names_show'), TRUE), TRUE),
@@ -300,7 +330,7 @@ build_groupheatmap_args <- function(df, params) {
     annotation_pie_mode = get_param_any(params, c('annotation_pie_mode'), 'flush'),
     show_group_strip = as_bool(get_param_any(params, c('show_group_strip'), TRUE), TRUE),
     # NULL keeps the data range for z-score colours (pre-merge look); e.g. [-2, 2] fixes it.
-    dot_zscore_limits = { .zl <- get_param_any(params, c('dot_zscore_limits'), NULL); if (is.null(.zl)) NULL else as.numeric(unlist(.zl)) },
+    dot_zscore_limits = as_limits(get_param_any(params, c('dot_zscore_limits'), NULL)),
     annotation_attach = as_bool(get_param_any(params, c('annotation_attach'), TRUE), TRUE),
     annotation_row_frame = as_bool(get_param_any(params, c('annotation_row_frame'), FALSE), FALSE),
     show_annotation_frame = as_bool(get_param_any(params, c('show_annotation_frame'), TRUE), TRUE),
@@ -348,7 +378,18 @@ draw_object <- function(plot_obj, file, params, device = c('pdf', 'png', 'svg'))
   if (device == 'svg') grDevices::svg(file, width = width, height = height)
   on.exit(grDevices::dev.off(), add = TRUE)
   if (inherits(plot_obj, c('gg', 'ggplot', 'patchwork'))) {
-    print(plot_obj)
+    # Same padding as the ComplexHeatmap path (top, right, bottom, left in mm), so text never touches the edge.
+    pad <- as_numeric_vector(get_param_any(params, c('padding', 'plot_padding'), c(2, 2, 2, 2)), c(2, 2, 2, 2))
+    pad <- rep_len(pad, 4)
+    grob <- if (inherits(plot_obj, 'patchwork')) patchwork::patchworkGrob(plot_obj) else ggplot2::ggplotGrob(plot_obj)
+    grid::grid.newpage()
+    grid::pushViewport(grid::viewport(
+      x = grid::unit(pad[4], 'mm'), y = grid::unit(pad[3], 'mm'), just = c('left', 'bottom'),
+      width = grid::unit(1, 'npc') - grid::unit(pad[2] + pad[4], 'mm'),
+      height = grid::unit(1, 'npc') - grid::unit(pad[1] + pad[3], 'mm')
+    ))
+    grid::grid.draw(grob)
+    grid::popViewport()
   } else {
     ComplexHeatmap::draw(
       plot_obj,

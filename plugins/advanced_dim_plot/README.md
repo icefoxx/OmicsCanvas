@@ -143,6 +143,15 @@ Rscript plugins/advanced_dim_plot/plot.R --input plugins/advanced_dim_plot/examp
 Rscript plugins/advanced_dim_plot/plot.R --input plugins/advanced_dim_plot/example_input.csv --params plugins/advanced_dim_plot/example_raster_params.json --output /tmp/advanced_dim_raster_out
 ```
 
+## Group labels and legend keys
+
+- `label_groups: true` with `advdim_numbered_legend: true` (default) puts numbers on the map and `n: name` keys in the legend; `cluster_idx_start` sets the first number (e.g. 0 to match zero-based cluster ids).
+- `label_insitu: true` writes the group names on the map instead of numbers.
+- Labels stay at the group centre and are pushed inside the panel when a group lies on the edge.
+- `bg_legend: false` keeps cells masked by `background_column`/`background_cutoff` grey but drops the "Background" legend key.
+
+Examples: `group_names_insitu`, `numbered_from_zero`, `background_legend_off`.
+
 ## Core Params
 
 ```json

@@ -1,0 +1,15 @@
+{
+  "id": "group_names_insitu",
+  "label": "Group names on the map",
+  "plugin_id": "advanced_dim_plot",
+  "plot_type": "group_names_insitu",
+  "mode": "group",
+  "params": "params.json",
+  "inputs": {
+    "input": "input/example_input.csv"
+  },
+  "expected": "expected/result.png",
+  "reproduce": {
+    "command": "Rscript plugins/advanced_dim_plot/plot.R --input plugins/advanced_dim_plot/examples/group_names_insitu/input/example_input.csv --params plugins/advanced_dim_plot/examples/group_names_insitu/params.json --output /tmp/advanced_dim_plot_group_names_insitu_out"
+  }
+}

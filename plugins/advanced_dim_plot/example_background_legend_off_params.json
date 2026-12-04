@@ -1,0 +1,23 @@
+{
+  "plot_mode": "group",
+  "x_column": "dim1",
+  "y_column": "dim2",
+  "id_column": "cell",
+  "group_column": "cell_type",
+  "group_palette": "Set2",
+  "point_size": 0.9,
+  "point_alpha": 0.85,
+  "label_groups": true,
+  "label_size": 3.4,
+  "legend_position": "right",
+  "theme_use": "classic",
+  "panel_border_show": true,
+  "width": 8.4,
+  "height": 6.2,
+  "background_column": "quality_score",
+  "background_cutoff": 0.5,
+  "background_color": "#D6D6D6",
+  "bg_legend": false,
+  "title": "Low-quality cells as background",
+  "subtitle": "Quality score below 0.5 is grey and not listed in the legend"
+}

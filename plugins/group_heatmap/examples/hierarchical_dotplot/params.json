@@ -1,0 +1,68 @@
+{
+  "id_column": "cell",
+  "group_columns": [
+    "cluster",
+    "condition"
+  ],
+  "features": [
+    "CD3D",
+    "IL7R",
+    "MS4A1",
+    "CD79A",
+    "LYZ",
+    "LST1",
+    "GNLY",
+    "NKG7",
+    "MKI67",
+    "TOP2A",
+    "ISG15",
+    "IFIT1",
+    "IFIT3",
+    "FOS",
+    "JUN"
+  ],
+  "feature_groups": {
+    "T cell": [
+      "CD3D",
+      "IL7R"
+    ],
+    "B cell": [
+      "MS4A1",
+      "CD79A"
+    ],
+    "Myeloid": [
+      "LYZ",
+      "LST1"
+    ],
+    "NK": [
+      "GNLY",
+      "NKG7"
+    ],
+    "Cycling": [
+      "MKI67",
+      "TOP2A"
+    ],
+    "Interferon": [
+      "ISG15",
+      "IFIT1",
+      "IFIT3"
+    ],
+    "Stress": [
+      "FOS",
+      "JUN"
+    ]
+  },
+  "plot_type": "dotplot",
+  "summary": "within_group_zscore",
+  "within_group_column": "cluster",
+  "column_split_column": "cluster",
+  "position_tracks_side": "bottom",
+  "dot_zscore_limits": [
+    -1.5,
+    1.5
+  ],
+  "heatmap_palette": "RdBu",
+  "width": 11,
+  "height": 7.5,
+  "show_column_names": false
+}

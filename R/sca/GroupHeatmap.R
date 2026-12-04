@@ -11,6 +11,12 @@
 # New arguments: `dot_zscore_limits` (default c(-2,2)) and `dot_fill_limits`.
 
 .safe_palette <- function(x, palette = "Paired", palcolor = NULL, type = "discrete", n = 101, color.na = "grey80") {
+  # Diverging names that are not in palettes.rds (vlag, rdbu, rdbu_r) map to blue-white-red;
+  # paletteCustomize would otherwise fall back to Spectral with a warning.
+  if (identical(type, "continuous") && is.null(palcolor) &&
+      as.character(palette)[1] %in% c("vlag", "rdbu", "rdbu_r")) {
+    return(colorRampPalette(c("#3B4CC0", "white", "#B40426"))(n))
+  }
   tryCatch(
     paletteCustomize(x = x, palette = palette, palcolor = palcolor, type = type, n = n, matched = FALSE, color.na = color.na),
     error = function(e) {
@@ -1106,6 +1112,12 @@ GroupHeatmap <- function(
     }
 
     .safe_palette <- function(x, palette = "Paired", palcolor = NULL, type = "discrete", n = 101, color.na = "grey80") {
+      # Diverging names that are not in palettes.rds (vlag, rdbu, rdbu_r) map to blue-white-red;
+      # paletteCustomize would otherwise fall back to Spectral with a warning.
+      if (identical(type, "continuous") && is.null(palcolor) &&
+          as.character(palette)[1] %in% c("vlag", "rdbu", "rdbu_r")) {
+        return(colorRampPalette(c("#3B4CC0", "white", "#B40426"))(n))
+      }
       tryCatch(
         paletteCustomize(x = x, palette = palette, palcolor = palcolor, type = type, n = n, matched = FALSE, color.na = color.na),
         error = function(e) {
@@ -1436,12 +1448,12 @@ GroupHeatmap <- function(
       }
       list(
         limits = .limits,
-        breaks = pretty(.limits, n = 5),
+        breaks = { .b <- pretty(.limits, n = 4); .b[.b >= .limits[1] & .b <= .limits[2]] },
         name = switch(.summary,
           mean = "Mean expression",
           log1p = "log1p(mean expression)",
-          zscore = "Scaled average expression",
-          within_group_zscore = "Within-group scaled expression"
+          zscore = "Scaled average\nexpression",
+          within_group_zscore = "Within-group\nscaled expression"
         )
       )
     }
@@ -2203,8 +2215,9 @@ GroupHeatmap <- function(
       .position.track.panels <- lapply(.position.tracks, .wrap_with_feature_space)
       .panel.components <- list()
       .panel.heights <- numeric()
-      if (isTRUE(show_group_strip)) {
-        ## Optional colour strip of the plotted groups above the annotation tracks.
+      if (isTRUE(show_group_strip) && length(.group.by) == 1) {
+        ## Optional colour strip of the plotted groups above the annotation tracks. With several
+        ## grouping columns the position tracks name the groups, so no strip is drawn.
         .group.strip.df <- data.frame(group = factor(.group.levels, levels = .group.levels), x = seq_along(.group.levels), y = 1)
         .group.strip <- ggplot2::ggplot(.group.strip.df, ggplot2::aes(x = .data$x, y = .data$y, fill = .data$group)) +
           ggplot2::geom_tile(width = 1, height = 1, color = "black", linewidth = 0.45) +
@@ -2592,6 +2605,12 @@ GroupHeatmap <- function(
   }
 
   .safe_palette <- function(x, palette = "Paired", palcolor = NULL, type = "discrete", n = 101, color.na = "grey80") {
+    # Diverging names that are not in palettes.rds (vlag, rdbu, rdbu_r) map to blue-white-red;
+    # paletteCustomize would otherwise fall back to Spectral with a warning.
+    if (identical(type, "continuous") && is.null(palcolor) &&
+        as.character(palette)[1] %in% c("vlag", "rdbu", "rdbu_r")) {
+      return(colorRampPalette(c("#3B4CC0", "white", "#B40426"))(n))
+    }
     tryCatch(
       paletteCustomize(x = x, palette = palette, palcolor = palcolor, type = type, n = n, matched = FALSE, color.na = color.na),
       error = function(e) {
@@ -2787,8 +2806,8 @@ GroupHeatmap <- function(
     .summary,
     mean = "Mean expression",
     log1p = "log1p average expression",
-    zscore = "Scaled average expression",
-    within_group_zscore = "Within-group scaled expression"
+    zscore = "Scaled average\nexpression",
+    within_group_zscore = "Within-group\nscaled expression"
   )
   .legend.at <- if (.summary %in% c("zscore", "within_group_zscore")) {
     pretty(.heat.limits, n = 5)

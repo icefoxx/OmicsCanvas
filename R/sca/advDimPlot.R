@@ -418,7 +418,7 @@ advDimPlot <- function (data, group.by = NULL, split.by = NULL, stat.plot.by = N
                                  aes(x = .data[["x"]], y = .data[["y"]], 
                                      label = .data[["label"]]), fontface = "bold", 
                                  min.segment.length = 0, segment.color = label.seg.color, 
-                                 point.size = NA, max.overlaps = 100, force = 0, 
+                                 point.size = NA, max.overlaps = 100, force = 1e-6, force_pull = 10,  # tiny force: labels stay at the group centre but inside the panel 
                                  color = label.fg, bg.color = label.bg, bg.r = label.bg.r, 
                                  size = label.size, inherit.aes = FALSE)
       }

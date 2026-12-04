@@ -1,0 +1,21 @@
+{
+  "plot_mode": "group",
+  "x_column": "dim1",
+  "y_column": "dim2",
+  "id_column": "cell",
+  "group_column": "cell_type",
+  "group_palette": "Set2",
+  "point_size": 0.9,
+  "point_alpha": 0.85,
+  "label_groups": true,
+  "label_size": 3.4,
+  "legend_position": "right",
+  "theme_use": "classic",
+  "panel_border_show": true,
+  "width": 8.4,
+  "height": 6.2,
+  "advdim_numbered_legend": true,
+  "cluster_idx_start": 0,
+  "title": "Numbered groups starting at 0",
+  "subtitle": "Map numbers and legend keys match zero-based cluster ids"
+}

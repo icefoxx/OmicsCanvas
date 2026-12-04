@@ -90,6 +90,46 @@
       "bundle": "../examples/violin",
       "gallery_png": "violin.png",
       "params_filename": "example_violin_params.json"
+    },
+    {
+      "id": "hierarchical_dotplot",
+      "label": "Treatment within cell type",
+      "plugin_id": "group_heatmap",
+      "plot_type": "dotplot",
+      "mode": "",
+      "params": "../examples/hierarchical_dotplot/params.json",
+      "inputs": {
+        "input": "input/example_input.csv"
+      },
+      "expected": "../examples/hierarchical_dotplot/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/group_heatmap/plot.R --input plugins/group_heatmap/examples/hierarchical_dotplot/input/example_input.csv --params plugins/group_heatmap/examples/hierarchical_dotplot/params.json --output /tmp/group_heatmap_hierarchical_dotplot_out"
+      },
+      "bundle": "../examples/hierarchical_dotplot",
+      "gallery_png": "hierarchical_dotplot.png",
+      "params_filename": "example_hierarchical_dotplot_params.json",
+      "blurb": "Cell type x treatment dot plot; each gene is z-scored across treatments inside each cell type, with separators and label tracks.",
+      "howto": "group_columns=[cluster, condition] \u00b7 summary=within_group_zscore \u00b7 within_group_column=cluster \u00b7 column_split_column=cluster"
+    },
+    {
+      "id": "dotplot_annotation_colors",
+      "label": "Per-annotation colours",
+      "plugin_id": "group_heatmap",
+      "plot_type": "dotplot",
+      "mode": "",
+      "params": "../examples/dotplot_annotation_colors/params.json",
+      "inputs": {
+        "input": "input/example_input.csv"
+      },
+      "expected": "../examples/dotplot_annotation_colors/expected/result.png",
+      "reproduce": {
+        "command": "Rscript plugins/group_heatmap/plot.R --input plugins/group_heatmap/examples/dotplot_annotation_colors/input/example_input.csv --params plugins/group_heatmap/examples/dotplot_annotation_colors/params.json --output /tmp/group_heatmap_dotplot_annotation_colors_out"
+      },
+      "bundle": "../examples/dotplot_annotation_colors",
+      "gallery_png": "dotplot_annotation_colors.png",
+      "params_filename": "example_dotplot_annotation_colors_params.json",
+      "blurb": "Each annotation track gets its own colours; z-score colours fixed to [-2, 2] on a diverging palette.",
+      "howto": "annotation_colors={condition:{\u2026}, batch:{\u2026}} \u00b7 dot_zscore_limits=[-2, 2] \u00b7 heatmap_palette=RdBu"
     }
   ]
 }

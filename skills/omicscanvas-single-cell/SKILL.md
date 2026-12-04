@@ -16,6 +16,8 @@ Use `dot_plot` or `hierarchical_marker_panel` for marker summaries, `group_heatm
 
 For a hierarchy around an embedding, read `skills/circular-tree-embedding/SKILL.md` after selecting `circular_tree_embedding`. Confirm class/subclass/leaf relationships, coordinate columns and the desired annotation level for colors. Topology inferred from expression similarity is different from a supplied annotation hierarchy.
 
+For group names or numbered keys on a cluster map, masked cells without a legend key, or a treatment-within-cell-type dot plot (within-group z-score, column separators, label tracks, per-annotation colours), read `skills/sca-labels-and-nested-dotplots/SKILL.md`.
+
 `lineage_plot` displays trajectories; `embedding_vector_plot` displays supplied vectors. Neither should be described as inferred biological lineage or RNA velocity without upstream evidence. Keep group colors and identifiers consistent across panels; avoid treating cells from one donor as independent biological replicates in comparisons.
 
 ## Available engines

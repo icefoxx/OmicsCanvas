@@ -421,6 +421,21 @@
       "help": "",
       "default": false
     },
+    "label_insitu": {
+      "type": "boolean",
+      "label": "Group names on the map",
+      "default": false,
+      "help": "Draw each group name at its centre. When false, numbers are drawn and the legend reads \"n: name\" (see Numbered legend labels)."
+    },
+    "cluster_idx_start": {
+      "type": "integer",
+      "label": "First group number",
+      "default": 1,
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "help": "Number given to the first group when numbers are drawn; 0 matches zero-based cluster ids."
+    },
     "selected_labels": {
       "type": "string_array",
       "label": "Selected label ids",
@@ -675,7 +690,14 @@
     "advdim_numbered_legend": {
       "type": "boolean",
       "label": "Numbered legend labels",
-      "default": true
+      "default": true,
+      "help": "Prefix legend keys with the group number (\"1: name\") and draw numbers on the map. Off: names on the map and plain legend keys. Ignored when Group names on the map is on."
+    },
+    "bg_legend": {
+      "type": "boolean",
+      "label": "Background legend key",
+      "default": true,
+      "help": "List cells outside the shown groups (background, masked or other split) as \"Background\" in the legend. Off: only real groups are listed."
     }
   },
   "theme_export": {

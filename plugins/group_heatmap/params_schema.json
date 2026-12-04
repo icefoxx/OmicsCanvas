@@ -13,7 +13,80 @@
     "group_order": "Manual group order.",
     "group_sep": "Separator for combined group names.",
     "cell_annotation": "Metadata columns shown as top/side annotations.",
-    "top_annotation_labels": "Named map from annotation column to display label."
+    "top_annotation_labels": "Named map from annotation column to display label.",
+    "column_split_column": {
+      "type": "column",
+      "label": "Separate columns by",
+      "default": "",
+      "help": "Draw a vertical separator between blocks of this group or annotation column (dotplot). Empty: no separators."
+    },
+    "column_split_color": {
+      "type": "color",
+      "label": "Separator color",
+      "default": "#4D4D4D",
+      "help": "Colour of the column separators."
+    },
+    "column_split_width": {
+      "type": "number",
+      "label": "Separator width",
+      "default": 1,
+      "min": 0.1,
+      "max": 5,
+      "step": 0.1,
+      "help": "Line width of the column separators (ggplot units)."
+    },
+    "position_tracks_side": {
+      "type": "select",
+      "label": "Group label tracks",
+      "default": "bottom",
+      "options": [
+        "bottom",
+        "top"
+      ],
+      "help": "With several group columns, one labelled track per column names the groups; placed under or above the dots (dotplot)."
+    },
+    "position_label_angle": {
+      "type": "select",
+      "label": "Track label angle",
+      "default": "auto",
+      "options": [
+        "auto",
+        "0",
+        "45",
+        "90"
+      ],
+      "help": "Angle of the group names in the label tracks; auto rotates when names do not fit."
+    },
+    "position_label_wrap": {
+      "type": "boolean",
+      "label": "Wrap track labels",
+      "default": true,
+      "help": "Wrap long group names in the label tracks."
+    },
+    "position_label_max_chars": {
+      "type": "integer",
+      "label": "Track label width",
+      "default": 18,
+      "min": 4,
+      "max": 80,
+      "step": 1,
+      "help": "Characters per line when wrapping track labels."
+    },
+    "position_label_size": {
+      "type": "number",
+      "label": "Track label size",
+      "default": 3,
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "help": "Font size of the track labels (ggplot units)."
+    },
+    "show_group_strip": {
+      "type": "boolean",
+      "label": "Group colour strip",
+      "default": true,
+      "help": "Colour strip with group names above a dotplot; drawn only with a single group column."
+    }
   },
   "feature_groups": {
     "feature_groups": "Named list of feature sets or feature-to-group map.",
@@ -29,7 +102,13 @@
     "heatmap_mode": "group or cell.",
     "violin_mode": "plain or blocks.",
     "style": "merge or seperate.",
-    "summary": "mean, zscore, or log1p.",
+    "summary": "mean, zscore, log1p or within_group_zscore (z-score of each feature across the subgroups of one parent group; dotplot and clustered_dotplot only).",
+    "within_group_column": {
+      "type": "column",
+      "label": "Parent group for within-group z-score",
+      "default": "",
+      "help": "One of the group columns (e.g. cluster). Required when summary is within_group_zscore; each feature is scaled across the subgroups inside each parent group."
+    },
     "threshold": "Expression threshold for percent/dot calculations.",
     "group_heatmap_split_by_annotation": "Split group heatmap by categorical annotations."
   },
@@ -61,7 +140,7 @@
     "group_palette": "Discrete group palette.",
     "group_colors": "Named group color map.",
     "annotation_palette": "Annotation palette(s).",
-    "annotation_colors": "Named annotation color map."
+    "annotation_colors": "Annotation colours: one map {level: colour} for every annotation, or a map per annotation {annotation: {level: colour}}."
   },
   "annotations": {
     "annotation_pie_scale": "Relative pie diameter in one group column (0–1). 1.0 nearly fills the column width.",
@@ -83,6 +162,18 @@
     "add_dot": "Overlay percent-size dots in heatmap modes.",
     "add_reticle": "Draw reticle grid in cells.",
     "dot_range": "Minimum and maximum dot size.",
+    "dot_zscore_limits": {
+      "type": "number_array",
+      "label": "Z-score colour limits",
+      "default": [],
+      "help": "Two numbers fixing the colour scale for z-score summaries, e.g. [-2, 2], so panels are comparable. Empty: data range."
+    },
+    "dot_fill_limits": {
+      "type": "number_array",
+      "label": "Colour limits",
+      "default": [],
+      "help": "Two numbers fixing the colour scale for mean or log1p summaries. Empty: data range."
+    },
     "clustered_dotplot_row_mm": "Per-row mm size.",
     "clustered_dotplot_col_mm": "Per-column mm size.",
     "clustered_dotplot_max_height_mm": "Maximum auto height.",

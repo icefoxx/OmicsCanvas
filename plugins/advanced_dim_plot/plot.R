@@ -798,11 +798,11 @@ params_to_advdim_args <- function(params, df, x_col, y_col, id_col, group_col, s
       label = as_bool(get_param(params, 'label_show', get_param(params, 'label', TRUE)), TRUE),
       label.size = num_param(params, 'label_size', num_param(params, 'label.size', 4)),
       label.insitu = as_bool(get_param_any(params, c('label.insitu', 'label_insitu'), FALSE), FALSE),
-      # Numbered map labels with 'n: name' legend keys unless names are drawn in situ (pre-merge default).
-      show_cluster_idx = as_bool(get_param_any(params, c('show_cluster_idx', 'show.cluster.idx'), !as_bool(get_param_any(params, c('label.insitu', 'label_insitu'), FALSE), FALSE)), TRUE),
+      # Numbers on the map and 'n: name' legend keys; names are drawn instead when label_insitu is true.
+      show_cluster_idx = as_bool(get_param(params, 'advdim_numbered_legend', TRUE), TRUE),
       cluster_idx_start = num_param(params, 'cluster_idx_start', 1),
-      # Keep a 'Background' legend key for masked cells.
-      bg.legend = as_bool(get_param_any(params, c('bg_legend', 'bg.legend'), TRUE), TRUE),
+      # Legend key 'Background' for masked (NA) cells.
+      bg.legend = as_bool(get_param(params, 'bg_legend', TRUE), TRUE),
       label.repel = as_bool(get_param_any(params, c('label.repel', 'label_repel'), FALSE), FALSE),
       label.repulsion = num_param(params, 'label_force', num_param(params, 'label.repulsion', 20)),
       label.pt.size = num_param(params, 'label_point_size', num_param(params, 'label.pt.size', 1)),
@@ -1051,7 +1051,7 @@ make_label_df <- function(plot_df, params, group_col, id_col, feature_col = NULL
     med <- aggregate(usable[, c('.__x', '.__y')], by = list(label = usable[[group_col]]), FUN = stats::median)
     med$.__label_name <- as.character(med$label)
     if (!as_bool(get_param(params, 'label_insitu', get_param(params, 'label.insitu', FALSE)), FALSE)) {
-      med$.__label_name <- as.character(seq_len(nrow(med)))
+      med$.__label_name <- as.character(seq_len(nrow(med)) + num_param(params, 'cluster_idx_start', 1) - 1)
     }
     med[[id_col]] <- med$label
     return(med)
@@ -1090,7 +1090,9 @@ add_labels <- function(p, label_df, params, id_col, label_col = NULL) {
       segment.color = get_param(params, 'label_line_color', 'black'),
       point.size = NA,
       max.overlaps = num_param(params, 'label_max_overlaps', 100),
-      force = 0,
+      # A tiny force keeps labels at the group centre but moves them inside the panel.
+      force = 1e-6,
+      force_pull = 10,
       inherit.aes = FALSE
     ))
   }
@@ -1207,9 +1209,10 @@ make_group_plot <- function(plot_df, params, x_col, y_col, group_col, id_col, sp
     if (as_bool(get_param(params, 'advdim_numbered_legend', TRUE), TRUE)) {
       counts <- table(plot_df[[group_col]][!plot_df$.__forced_bg])
       counts <- counts[levels]
-      legend_labels <- paste0(seq_along(levels), ': ', levels)
+      idx <- seq_along(levels) + num_param(params, 'cluster_idx_start', 1) - 1
+      legend_labels <- paste0(idx, ': ', levels)
       if (as_bool(get_param_any(params, c('show_stat', 'show.stat'), FALSE), FALSE)) {
-        legend_labels <- paste0(seq_along(levels), ': ', levels, '(', as.integer(counts), ')')
+        legend_labels <- paste0(idx, ': ', levels, '(', as.integer(counts), ')')
       }
     }
     p <- p + scale_color_manual(values = colors, name = get_param_any(params, c('legend_name', 'legend_title'), paste0(group_col, ':')), labels = legend_labels, drop = FALSE, na.value = get_param(params, 'background_color', '#D0D0D0'), guide = color_legend_guide(params))
