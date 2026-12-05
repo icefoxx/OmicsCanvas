@@ -369,7 +369,7 @@ function renderPlotCards() {
     card.className = "plot-card";
     card.innerHTML = `
       <div class="plot-thumb">
-        ${plugin.preview ? `<img src="${escapeHtml(plugin.preview)}" alt="${escapeHtml(plugin.name)} preview" />` : `<span>${escapeHtml(plugin.name.slice(0, 1))}</span>`}
+        ${plugin.preview ? `<img src="${escapeHtml(thumbSrc(plugin.preview))}" alt="${escapeHtml(plugin.name)} preview" loading="lazy" decoding="async" />` : `<span>${escapeHtml(plugin.name.slice(0, 1))}</span>`}
       </div>
       <div class="plot-body">
         <strong>${escapeHtml(plugin.name)}</strong>
@@ -1929,7 +1929,7 @@ function renderPlotCards() {
       <div class="card-thumb-box">
         <span class="card-badge">${escapeHtml(meta.badge)}</span>
         <span class="card-like-count">♡ ${escapeHtml(likeCount)}</span>
-        ${plugin.preview ? `<img src="${escapeHtml(plugin.preview)}" alt="${escapeHtml(meta.name)} preview" />` : `<div class="card-fallback-icon">${escapeHtml(meta.icon)}</div>`}
+        ${plugin.preview ? `<img src="${escapeHtml(thumbSrc(plugin.preview))}" alt="${escapeHtml(meta.name)} preview" loading="lazy" decoding="async" />` : `<div class="card-fallback-icon">${escapeHtml(meta.icon)}</div>`}
       </div>
       <div class="card-content-body">
         <h4>${escapeHtml(meta.name)}</h4>

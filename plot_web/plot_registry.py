@@ -416,6 +416,21 @@ def get_plot(plot_id: str, registry: dict[str, Any] | None = None) -> dict[str, 
     return None
 
 
+def plot_index(registry: dict[str, Any] | None = None) -> dict[str, dict[str, Any]]:
+    """Map lower-case ids, engine plugin ids and aliases to listed plots.
+
+    Gives the same answer as ``get_plot`` for every key, but reads the registry
+    and overrides once; use it when looking up many plots in one request.
+    """
+    index: dict[str, dict[str, Any]] = {}
+    for plot in get_all_plots(registry):
+        keys = [plot.get("id"), plot.get("engine_plugin_id"), *(plot.get("aliases") or [])]
+        for key in keys:
+            if key is not None:
+                index.setdefault(str(key).lower(), plot)
+    return index
+
+
 def get_variants(plot_id: str, registry: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     plot = get_plot(plot_id, registry)
     return list((plot or {}).get("variants") or [])

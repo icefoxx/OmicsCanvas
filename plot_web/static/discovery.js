@@ -179,7 +179,7 @@ function familyCard(plot, options = {}) {
       <div class="family-thumb">
         ${rec ? `<span class="card-badge rec-badge">Recommended</span>` : ""}
         <button type="button" class="fav-btn ${fav ? "is-fav" : ""}" data-fav="${plot.id}" aria-label="Favorite">★</button>
-        ${thumb ? `<img src="${escapeHtml(thumb)}" alt="${escapeHtml(plot.name)} preview">` : `<div class="card-fallback-icon">▣</div>`}
+        ${thumb ? `<img src="${escapeHtml(thumbSrc(thumb))}" alt="${escapeHtml(plot.name)} preview" loading="lazy" decoding="async">` : `<div class="card-fallback-icon">▣</div>`}
       </div>
       <div class="family-body">
         <h4>${escapeHtml(plot.name)}</h4>
@@ -540,7 +540,7 @@ function styleCard(plot, style) {
     <article class="plot-card style-card" data-plot-id="${escapeHtml(plot.id)}" data-style-id="${escapeHtml(style.id)}" data-example-id="${escapeHtml(openId)}" data-variant-id="${escapeHtml(variantId)}" data-engine="${escapeHtml(engineId)}">
       <div class="card-thumb-box">
         <span class="card-badge">${escapeHtml(styleBadge(style))}</span>
-        ${thumb ? `<img src="${thumb}" alt="${escapeHtml(style.label)} preview">` : `<div class="card-fallback-icon">▣</div>`}
+        ${thumb ? `<img src="${escapeHtml(thumbSrc(thumb))}" alt="${escapeHtml(style.label)} preview" loading="lazy" decoding="async">` : `<div class="card-fallback-icon">▣</div>`}
       </div>
       <div class="card-content-body">
         <h4>${escapeHtml(style.label)}</h4>

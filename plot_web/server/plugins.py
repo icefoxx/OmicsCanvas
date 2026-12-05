@@ -45,7 +45,8 @@ def plugin_config_path(plugin_id: str) -> Path:
     return path
 
 
-def plugin_summary(plugin_id: str, config: dict[str, Any]) -> dict[str, Any]:
+def plugin_summary(plugin_id: str, config: dict[str, Any], index: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+    """Summarise one plugin. Pass ``index`` (from ``plot_index``) when summarising many plugins."""
     category = normalized_category(plugin_id, config.get("category"))
     examples = list_example_params(plugin_id)
     gallery = PLUGIN_DIR / plugin_id / "all_examples_gallery"
@@ -74,7 +75,7 @@ def plugin_summary(plugin_id: str, config: dict[str, Any]) -> dict[str, Any]:
         "has_schema": (PLUGIN_DIR / plugin_id / "params_schema.json").exists(),
         "has_examples": bool(examples),
         "preview": preview,
-        "registry_family": (get_plot(plugin_id) or {}).get("id"),
+        "registry_family": ((index.get(plugin_id.strip().lower()) if index is not None else get_plot(plugin_id)) or {}).get("id"),
     }
 
 

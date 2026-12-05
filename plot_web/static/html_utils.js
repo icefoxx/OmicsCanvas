@@ -13,6 +13,14 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+// Card thumbnails: ask the gallery route for a scaled WebP instead of the
+// full-resolution PNG. Other URLs are returned unchanged.
+function thumbSrc(url, width = 480) {
+  const value = String(url || "");
+  if (!/^\/api\/plugins\/[^/]+\/gallery\/[^?]+\.png$/i.test(value)) return value;
+  return `${value}?w=${width}`;
+}
+
 // Static pages and example previews do not need to download a charting runtime.
 let plotlyLoadPromise = null;
 function ensurePlotly() {

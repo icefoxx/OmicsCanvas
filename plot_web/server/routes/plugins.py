@@ -14,6 +14,7 @@ from fastapi.responses import FileResponse, JSONResponse
 
 from plot_web.plot_registry import (
     get_plot,
+    plot_index,
     plot_is_listed,
 )
 from plot_web.server.plugins import (
@@ -41,6 +42,7 @@ from plot_web.server.settings import (
     PREVIEWS_DIR,
     RESULTS_DIR,
     ROOT_DIR,
+    STORAGE_DIR,
     UPLOADS_DIR,
 )
 from plot_web.server.storage import (
@@ -61,13 +63,14 @@ router = APIRouter()
 @router.get("/api/plugins")
 def list_plugins() -> dict[str, Any]:
     hidden = _hidden_plugin_ids()
+    index = plot_index()
     plugins = []
     for config_path in sorted(PLUGIN_DIR.glob("*/config.yaml")):
         plugin_id = config_path.parent.name
         if plugin_id.lower() in hidden:
             continue
-        summary = plugin_summary(plugin_id, read_yaml(config_path))
-        if not plot_is_listed(get_plot(plugin_id) or {"id": plugin_id, "engine_plugin_id": plugin_id}, hidden):
+        summary = plugin_summary(plugin_id, read_yaml(config_path), index)
+        if not plot_is_listed(index.get(plugin_id.lower()) or {"id": plugin_id, "engine_plugin_id": plugin_id}, hidden):
             continue
         plugins.append(summary)
     return {"plugins": plugins}
@@ -77,11 +80,12 @@ def list_plugins() -> dict[str, Any]:
 def plugin_tree() -> dict[str, Any]:
     category_map: dict[str, dict[str, Any]] = {}
     hidden = _hidden_plugin_ids()
+    index = plot_index()
     for config_path in sorted(PLUGIN_DIR.glob("*/config.yaml")):
         plugin_id = config_path.parent.name
         if plugin_id.lower() in hidden:
             continue
-        summary = plugin_summary(plugin_id, read_yaml(config_path))
+        summary = plugin_summary(plugin_id, read_yaml(config_path), index)
         category = summary.get("category") or "Plot"
         subcategory = summary.get("subcategory") or "General"
         category_node = category_map.setdefault(category, {"name": category, "subcategories": {}})
@@ -118,8 +122,9 @@ def get_plugin(plugin_id: str) -> dict[str, Any]:
     config.setdefault("id", plugin_id)
     config.setdefault("entrypoint", "plot.R")
     config.setdefault("language", infer_language(config))
-    config.setdefault("category", plugin_summary(plugin_id, config)["category"])
-    config.setdefault("subcategory", plugin_summary(plugin_id, config)["subcategory"])
+    summary = plugin_summary(plugin_id, config)
+    config.setdefault("category", summary["category"])
+    config.setdefault("subcategory", summary["subcategory"])
     config["params_schema"] = effective_params_schema(plugin_id, config)
     config["examples"] = list_example_params(plugin_id)
     config["galleries"] = [str(path.relative_to(ROOT_DIR)) for path in gallery_files(plugin_id)]
@@ -194,14 +199,47 @@ def get_plugin_example_file(plugin_id: str, example_id: str, filename: str) -> F
     return FileResponse(path, media_type=media_type, filename=path.name)
 
 
+THUMB_WIDTHS = (240, 480, 960)
+
+
+def gallery_thumbnail(path: Path, plugin_id: str, width: int) -> Path:
+    """Return a cached WebP copy of ``path`` scaled to ``width`` pixels (never enlarged)."""
+    from PIL import Image
+
+    st = path.stat()
+    out = STORAGE_DIR / "thumbs" / plugin_id / f"{path.stem}_w{width}_{st.st_mtime_ns}_{st.st_size}.webp"
+    if out.is_file():
+        return out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    for old in out.parent.glob(f"{path.stem}_w{width}_*.webp"):
+        old.unlink(missing_ok=True)
+    with Image.open(path) as image:
+        image = image.convert("RGBA") if image.mode in ("P", "LA", "RGBA") else image.convert("RGB")
+        if image.width > width:
+            image = image.resize((width, max(1, round(image.height * width / image.width))), Image.LANCZOS)
+        tmp = out.with_name(f"{out.stem}.{uuid.uuid4().hex}.tmp")
+        image.save(tmp, format="WEBP", quality=85, method=4)
+    tmp.replace(out)
+    return out
+
+
 @router.get("/api/plugins/{plugin_id}/gallery/{filename}")
-def plugin_gallery_image(plugin_id: str, filename: str) -> FileResponse:
+def plugin_gallery_image(plugin_id: str, filename: str, w: int | None = None) -> FileResponse:
+    """Serve a gallery PNG; ``?w=240|480|960`` returns a cached, scaled WebP for cards."""
     safe_id(plugin_id)
     safe_name = Path(filename).name
     path = PLUGIN_DIR / plugin_id / "all_examples_gallery" / safe_name
     if not path.is_file() or path.suffix.lower() != ".png":
         raise HTTPException(status_code=404, detail="Gallery image not found")
-    return FileResponse(path, media_type="image/png")
+    headers = {"Cache-Control": "public, max-age=3600"}
+    if w is not None:
+        width = min(THUMB_WIDTHS, key=lambda size: abs(size - w))
+        try:
+            thumb = gallery_thumbnail(path, plugin_id, width)
+        except Exception:
+            return FileResponse(path, media_type="image/png", headers=headers)
+        return FileResponse(thumb, media_type="image/webp", headers=headers)
+    return FileResponse(path, media_type="image/png", headers=headers)
 
 
 @router.post("/api/plugins/{plugin_id}/preview-input")
